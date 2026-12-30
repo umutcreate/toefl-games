@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frekans Avcısı: TOEFL iBT 2026 Listening (Choose a Response)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #0B0D10;
+      --bg-panel: #13171E;
+      --bg-elevated: #1A202A;
+      --bg-well: #0E1117;
+      --border: #222834;
+      --border-strong: #323B4C;
+      --text-primary: #F3F5F8;
+      --text-secondary: #8B95A5;
+      --text-muted: #5F697A;
+      --cyan: #22D3EE;
+      --lime: #A3E635;
+      --amber: #F59E0B;
+      --crimson: #EF4444;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #F3F5F8;
+      --bg-panel: #FFFFFF;
+      --bg-elevated: #EEF2F6;
+      --bg-well: #F8FAFC;
+      --border: #DDE3EC;
+      --border-strong: #C5CFDD;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --cyan: #0891B2;
+      --lime: #65A30D;
+      --amber: #D97706;
+      --crimson: #DC2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .studio-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .studio-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-dim { color: var(--text-muted); }
+
+    /* Option Card Tactile Style */
+    .option-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.16s ease,
+                  background-color 0.16s ease,
+                  opacity 0.2s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      background-color: var(--bg-elevated);
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    /* Card Reveal Animation */
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-reveal {
+      animation: cardPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Wrong Flash Border */
+    @keyframes wrongPulse {
+      0% { box-shadow: inset 0 0 0 3px rgba(239, 68, 68, 0.85); }
+      100% { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .flash-crimson {
+      animation: wrongPulse 0.55s ease-out forwards;
+    }
+
+    /* Fast Bonus Bar Glow */
+    .fast-zone-bar {
+      background: linear-gradient(90deg, #F59E0B, #A3E635);
+      box-shadow: 0 0 14px rgba(163, 230, 53, 0.45);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased">
+
+  <!-- Particle Canvas Overlay for Celebrations -->
+  <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- Wrong Answer Screen Border Flash -->
+  <div id="wrongFlashOverlay" class="fixed inset-0 pointer-events-none z-40"></div>
+
+  <!-- TOP BROADCAST BAR -->
+  <header class="w-full studio-panel border-x-0 border-t-0 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Brand & Frequency Progress -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg studio-elevated flex items-center justify-center text-[#22D3EE] shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h3l2-6 4 12 3-8 2 2h6" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-main leading-none">
+              FREKANS AVCISI
+            </h1>
+            <span class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/30">
+              TOEFL iBT 2026
+            </span>
+          </div>
+          <p class="font-mono-tech text-[10px] font-medium tracking-wider text-sub mt-1">
+            LISTENING // CHOOSE A RESPONSE
+          </p>
+        </div>
+      </div>
+
+      <!-- Center: Question Progress + Speed Pills + Voice Selector -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="font-mono-tech text-xs font-bold px-3 py-1.5 rounded-lg studio-elevated text-main flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#22D3EE]"></span>
+          <span id="qProgressText">1 / 18</span>
+        </div>
+
+        <!-- Speed Selector Pills -->
+        <div class="inline-flex items-center p-0.5 rounded-lg studio-elevated font-mono-tech text-[11px] font-bold">
+          <button onclick="setSpeechRate(0.9)" data-rate="0.9" class="rate-btn px-2 py-1 rounded text-sub hover:text-main transition">0.9x</button>
+          <button onclick="setSpeechRate(1.0)" data-rate="1.0" class="rate-btn px-2 py-1 rounded bg-[#22D3EE]/20 text-[#22D3EE] transition">1.0x</button>
+          <button onclick="setSpeechRate(1.15)" data-rate="1.15" class="rate-btn px-2 py-1 rounded text-sub hover:text-main transition">1.15x</button>
+        </div>
+
+        <!-- English Voice Selector -->
+        <div class="relative flex items-center">
+          <select id="voiceSelect" onchange="onVoiceChange()" aria-label="İngilizce Ses Seçimi" class="font-mono-tech text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[#22D3EE] text-main rounded-lg pl-2.5 pr-7 py-1.5 max-w-[190px] truncate focus:outline-none cursor-pointer">
+            <option value="">Ses Yükleniyor...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right: Finish Match + Sound FX + Theme -->
+      <div class="flex items-center gap-2">
+        <button onclick="finishMatchEarly()" class="px-3 py-1.5 rounded-lg studio-elevated hover:border-[#EF4444] text-xs font-bold text-sub hover:text-main transition">
+          Maçı Bitir
+        </button>
+
+        <button onclick="toggleSoundFX()" title="Ses Efektleri" class="p-2 rounded-lg studio-elevated hover:border-[#22D3EE] text-main transition">
+          <svg id="sfxOnIcon" class="w-4 h-4 text-[#A3E635]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="sfxOffIcon" class="w-4 h-4 text-sub hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button onclick="toggleTheme()" title="Koyu / Açık Tema" class="p-2 rounded-lg studio-elevated hover:border-[#22D3EE] text-main transition">
+          <svg id="sunIcon" class="w-4 h-4 text-[#F59E0B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 text-[#0891B2] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TEAM SCOREBOARD BAR -->
+  <section class="w-full max-w-[1440px] mx-auto px-4 pt-3.5">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+
+      <!-- Team A (5 cols) -->
+      <div id="teamACard" onclick="setActiveTeam('A')" class="md:col-span-5 cursor-pointer studio-panel rounded-xl px-4 py-2.5 border-2 border-[#22D3EE] bg-[#22D3EE]/5 flex items-center justify-between gap-3 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="teamADot" class="w-2.5 h-2.5 rounded-full bg-[#22D3EE] shrink-0"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="teamAName" onclick="editTeamName(event, 'A')" title="İsmi düzenlemek için tıklayın" class="text-xs font-extrabold uppercase tracking-wider text-[#22D3EE] hover:underline cursor-text truncate">Takım A</span>
+              <svg onclick="editTeamName(event, 'A')" class="w-3 h-3 text-sub hover:text-main cursor-pointer shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <div class="flex items-center gap-2 mt-0.5 font-mono-tech text-[10px] text-sub">
+              <span id="teamATurnLabel" class="text-[#22D3EE] font-bold">AKTİF SIRA</span>
+              <span>|</span>
+              <span>SERİ: <strong id="teamAStreak" class="text-main">0</strong></span>
+            </div>
+          </div>
+        </div>
+        <div id="teamAScore" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-main tabular-nums">0</div>
+      </div>
+
+      <!-- Manual Switch Team Button (2 cols) -->
+      <div class="md:col-span-2 flex justify-center">
+        <button onclick="switchActiveTeamManual()" class="w-full md:w-auto px-3.5 py-2 rounded-xl studio-panel hover:border-[#22D3EE] text-xs font-bold text-sub hover:text-main flex items-center justify-center gap-2 transition" title="Aktif takımı değiştir">
+          <svg class="w-4 h-4 text-[#22D3EE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" />
+            <polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" />
+          </svg>
+          <span>Sıra Değiştir</span>
+        </button>
+      </div>
+
+      <!-- Team B (5 cols) -->
+      <div id="teamBCard" onclick="setActiveTeam('B')" class="md:col-span-5 cursor-pointer studio-panel rounded-xl px-4 py-2.5 border-2 border-transparent hover:border-[var(--border-strong)] flex items-center justify-between gap-3 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="teamBDot" class="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)] shrink-0"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="teamBName" onclick="editTeamName(event, 'B')" title="İsmi düzenlemek için tıklayın" class="text-xs font-extrabold uppercase tracking-wider text-[#F59E0B] hover:underline cursor-text truncate">Takım B</span>
+              <svg onclick="editTeamName(event, 'B')" class="w-3 h-3 text-sub hover:text-main cursor-pointer shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <div class="flex items-center gap-2 mt-0.5 font-mono-tech text-[10px] text-sub">
+              <span id="teamBTurnLabel">BEKLİYOR</span>
+              <span>|</span>
+              <span>SERİ: <strong id="teamBStreak" class="text-main">0</strong></span>
+            </div>
+          </div>
+        </div>
+        <div id="teamBScore" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-main tabular-nums">0</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAIN BROADCAST CONSOLE & OPTIONS -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 py-3.5 flex flex-col gap-3.5">
+
+    <!-- AUDIO SIGNAL ANALYZER CONSOLE -->
+    <section class="studio-panel rounded-xl p-4 sm:p-5 flex flex-col gap-4">
+
+      <!-- Console Telemetry Top Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="signalLed" class="w-2.5 h-2.5 rounded-full bg-[#8B95A5]"></span>
+          <span id="signalStatusText" class="font-mono-tech text-xs font-bold uppercase tracking-wider text-sub">
+            KANAL HAZIR // SİNYAL BEKLENİYOR
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Live Fast Bonus Badge (Visible in first 3.0s) -->
+          <div id="fastBonusBadge" class="hidden font-mono-tech text-[11px] font-extrabold px-2.5 py-1 rounded-md bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/50 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span>HIZLI TEPKİ BONUSU (+50)</span>
+          </div>
+
+          <span id="freqReadout" class="font-mono-tech text-xs font-semibold text-dim">
+            FREQ: 104.2 MHz
+          </span>
+        </div>
+      </div>
+
+      <!-- Waveform Visualizer Viewport -->
+      <div class="relative w-full h-32 sm:h-36 rounded-xl bg-[var(--bg-well)] border border-[var(--border)] overflow-hidden flex items-center justify-center">
+        <canvas id="waveCanvas" class="w-full h-full block"></canvas>
+
+        <!-- Teacher Fallback Text Overlay (Only if "TTS Yoksa Metni Göster" is clicked) -->
+        <div id="fallbackTextOverlay" class="hidden absolute inset-0 bg-[var(--bg-well)]/95 p-5 flex-col items-center justify-center text-center gap-2">
+          <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[#F59E0B]">
+            YEDEK METİN MODU (4 SANİYE)
+          </span>
+          <p id="fallbackPromptText" class="text-lg sm:text-xl font-bold text-main max-w-3xl leading-snug"></p>
+        </div>
+
+        <!-- Ready State Center Trigger -->
+        <div id="readyOverlay" class="absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-[var(--bg-well)]/45">
+          <button id="startSignalBtn" onclick="startSignal()" class="px-7 py-3 rounded-xl bg-[#22D3EE] hover:opacity-95 text-[#0B0D10] font-extrabold text-sm sm:text-base flex items-center gap-2.5 shadow-lg transition cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+            <span>Sinyali Başlat (Space)</span>
+          </button>
+          <button onclick="triggerFallbackText()" class="font-mono-tech text-[11px] font-semibold text-sub hover:text-[#F59E0B] underline underline-offset-4 transition">
+            TTS Yoksa Metni Göster
+          </button>
+        </div>
+      </div>
+
+      <!-- 10-Second Precision Response Bar + Replay Control -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex-1 min-w-[240px] flex flex-col gap-1.5">
+          <div class="flex items-center justify-between font-mono-tech text-xs font-bold">
+            <span id="timerPhaseLabel" class="text-sub uppercase">YANIT SÜRESİ</span>
+            <span id="timerDigital" class="text-base text-main tabular-nums">10.0s</span>
+          </div>
+          <div class="relative w-full h-2.5 rounded-full studio-elevated overflow-hidden">
+            <!-- 3-Second Fast Bonus Marker at 70% -->
+            <div class="absolute top-0 bottom-0 left-[70%] w-0.5 bg-[var(--text-primary)]/40 z-10" title="İlk 3 saniye Hızlı Tepki sınırı"></div>
+            <div id="timerBarFill" class="h-full bg-[#22D3EE] transition-none" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <button id="replayPenaltyBtn" onclick="replayWithPenalty()" disabled class="px-4 py-2 rounded-lg studio-elevated hover:border-[#F59E0B] disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-[#F59E0B] flex items-center gap-2 transition shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
+          </svg>
+          <span>Tekrar Dinle (-10 Puan) [R]</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 RESPONSE OPTION CARDS (2x2 Grid) -->
+    <section id="optionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- INLINE ROUND ANALYSIS CARD (Shown immediately after answering or timeout) -->
+    <section id="analysisCard" class="hidden studio-panel rounded-xl p-5 border-[#22D3EE]/50 flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-3">
+          <div id="analysisIcon" class="w-9 h-9 rounded-lg bg-[#A3E635]/15 border border-[#A3E635]/40 text-[#A3E635] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <div>
+            <h2 id="analysisHeadline" class="text-base sm:text-lg font-extrabold text-main">Doğru Frekans Yakalandı</h2>
+            <p id="analysisSubline" class="font-mono-tech text-xs font-bold text-[#A3E635]">Takım A +150 Puan Kazandı</p>
+          </div>
+        </div>
+
+        <!-- Score Breakdown Pills -->
+        <div id="scoreBreakdownRow" class="flex items-center gap-2 flex-wrap font-mono-tech text-[11px] font-bold"></div>
+      </div>
+
+      <!-- Transcript & Free Classroom Replay -->
+      <div class="p-3.5 rounded-lg bg-[var(--bg-well)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex-1 min-w-[240px]">
+          <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#22D3EE] mb-1">
+            DUYULAN SİNYAL (TRANSKRİPT)
+          </div>
+          <p id="analysisTranscript" class="text-sm sm:text-base font-bold text-main leading-snug"></p>
+        </div>
+        <button onclick="replayFreeReview()" class="px-3.5 py-2 rounded-lg studio-elevated hover:border-[#22D3EE] text-xs font-bold text-main flex items-center gap-1.5 transition shrink-0">
+          <svg class="w-3.5 h-3.5 text-[#22D3EE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+          <span>Tekrar Dinle</span>
+        </button>
+      </div>
+
+      <!-- Turkish Pedagogical Note & Next Button -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex-1 p-3.5 rounded-lg studio-elevated border-l-4 border-[#22D3EE]">
+          <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#22D3EE] mb-1">
+            TOEFL ANALİZ NOTU
+          </div>
+          <p id="analysisNoteTR" class="text-xs sm:text-sm text-main leading-relaxed"></p>
+        </div>
+
+        <button onclick="nextFrequency()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#22D3EE] hover:opacity-95 text-[#0B0D10] font-extrabold text-sm flex items-center justify-center gap-2 transition shrink-0">
+          <span id="nextFreqBtnText">Sonraki Frekans (Enter)</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- END SCREEN VICTORY MODAL -->
+  <div id="victoryModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 p-4">
+    <div class="studio-panel rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl text-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#A3E635]/15 border border-[#A3E635]/40 text-[#A3E635] flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+      </div>
+
+      <div class="font-mono-tech text-xs font-bold uppercase tracking-widest text-sub">YAYIN TAMAMLANDI</div>
+      <h2 id="vicWinnerTitle" class="text-2xl sm:text-3xl font-extrabold text-main mt-1">Takım A Kazandı</h2>
+
+      <div class="grid grid-cols-2 gap-3 my-5">
+        <div class="p-4 rounded-xl studio-elevated border border-[#22D3EE]/40 text-left">
+          <div id="vicNameA" class="font-mono-tech text-xs font-bold text-[#22D3EE]">Takım A</div>
+          <div id="vicScoreA" class="font-mono-tech text-3xl font-extrabold text-main mt-1">0</div>
+          <div class="font-mono-tech text-[10px] text-sub mt-2 space-y-0.5">
+            <div>Hızlı Bonus: <strong id="vicFastA" class="text-[#A3E635]">0</strong></div>
+            <div>Doğruluk: <strong id="vicAccA" class="text-main">0%</strong></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl studio-elevated border border-[#F59E0B]/40 text-left">
+          <div id="vicNameB" class="font-mono-tech text-xs font-bold text-[#F59E0B]">Takım B</div>
+          <div id="vicScoreB" class="font-mono-tech text-3xl font-extrabold text-main mt-1">0</div>
+          <div class="font-mono-tech text-[10px] text-sub mt-2 space-y-0.5">
+            <div>Hızlı Bonus: <strong id="vicFastB" class="text-[#A3E635]">0</strong></div>
+            <div>Doğruluk: <strong id="vicAccB" class="text-main">0%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="restartMatch()" class="w-full py-3.5 rounded-xl bg-[#22D3EE] hover:opacity-95 text-[#0B0D10] font-extrabold text-sm transition">
+        Yeniden Başlat
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg studio-panel text-main font-semibold text-xs shadow-xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"></div>
+
+  <script>
+    /* =========================================================================
+       18 ORIGINAL B1-B2 CAMPUS & DAILY LIFE TOEFL iBT 2026 ITEMS
+       ========================================================================= */
+    const ITEMS = [
+      {
+        id: 1, freq: "101.4 MHz",
+        prompt: "Do you happen to know if the computer lab stays open past six today?",
+        options: [
+          "Yes, I bought a new laptop last week.",
+          "I think it closes early on Fridays, around five.",
+          "No, I have never stayed at that hotel.",
+          "The professor gave us six pages to read."
+        ],
+        correct: 1,
+        note: "Kütüphane veya laboratuvar saatlerini soran kibar bir soruya doğrudan kapanış saatiyle ilgili bilgi veren en doğal yanıt B seçeneğidir. A ve D kelime tekrarı tuzağıdır."
+      },
+      {
+        id: 2, freq: "102.8 MHz",
+        prompt: "Would you mind turning down the volume a little? I am trying to review my biology notes.",
+        options: [
+          "Sure, sorry about that. Let me grab my headphones.",
+          "Yes, biology is definitely my favorite subject.",
+          "I already turned in my assignment yesterday.",
+          "No, I do not mind studying in the cafeteria."
+        ],
+        correct: 0,
+        note: "'Would you mind...' rica kalıbına olumlu ve kibar bir karşılık veren A şıkkı doğrudur. C şıkkındaki 'turned in' (teslim etmek), 'turning down' (sesi kısmak) ifadesiyle ses benzerliği tuzağı kurar."
+      },
+      {
+        id: 3, freq: "103.5 MHz",
+        prompt: "I cannot find the link to upload our group presentation. Did Professor Miller send it by email?",
+        options: [
+          "He usually presents his lectures on Monday mornings.",
+          "No, I forgot to bring my charger to class.",
+          "Actually, she posted it on the course portal under Week Four.",
+          "Yes, our group has four students in total."
+        ],
+        correct: 2,
+        note: "Yükleme linkinin nerede olduğunu açıklayan C şıkkı doğrudan soruyu yanıtlar. Diğer şıklar metindeki 'presentation' veya 'group' kelimelerini tekrarlayan çeldiricilerdir."
+      },
+      {
+        id: 4, freq: "104.2 MHz",
+        prompt: "Are we still meeting at the student center before the chemistry quiz, or should we go straight to the lab?",
+        options: [
+          "The chemistry textbook is sold out at the bookstore.",
+          "I met the new lab assistant this morning.",
+          "You should take the bus straight to the north gate.",
+          "Let us just head directly to the lab so we can get good seats."
+        ],
+        correct: 3,
+        note: "İki seçenekli ('or') bir plan sorusuna net bir tercih ve gerekçe sunan D şıkkı en doğal cevaptır."
+      },
+      {
+        id: 5, freq: "105.1 MHz",
+        prompt: "Excuse me, is this seat taken, or can I sit here while I wait for my advisor?",
+        options: [
+          "My advisor recommended taking statistics next semester.",
+          "Go right ahead, my friend just left.",
+          "Yes, I took the morning train to campus.",
+          "Please wait outside until the bell rings."
+        ],
+        correct: 1,
+        note: "Bir koltuğun boş olup olmadığını soran ifadeye 'Go right ahead' (Buyurun oturun) yanıtı günlük kampüs İngilizcesinde en doğal kalıptır."
+      },
+      {
+        id: 6, freq: "105.9 MHz",
+        prompt: "How did you manage to finish that history essay so quickly? I am still stuck on the introduction.",
+        options: [
+          "I started outlining my main points right after class on Tuesday.",
+          "The history museum is closed for renovations this month.",
+          "Yes, the introduction was very interesting to watch.",
+          "You should introduce yourself to the club president."
+        ],
+        correct: 0,
+        note: "'How did you manage to...' (Nasıl başardın?) sorusuna yöntemini açıklayarak cevap veren A şıkkı doğrudur. D şıkkı 'introduction/introduce' kelime tuzağıdır."
+      },
+      {
+        id: 7, freq: "106.4 MHz",
+        prompt: "You look exhausted. Did you stay up late studying for the math midterm again?",
+        options: [
+          "No, I actually finished the exam last week.",
+          "Yes, the math building is on the other side of campus.",
+          "Not really, I just had to cover a late shift at the campus cafe.",
+          "I prefer studying in the morning when it is quiet."
+        ],
+        correct: 2,
+        note: "Yorgunluğun sebebini tahmin eden soruya 'Not really' diyerek gerçek sebebi açıklayan C seçeneği en doğal diyalog akışıdır."
+      },
+      {
+        id: 8, freq: "107.2 MHz",
+        prompt: "Do we need to bring our student ID cards to enter the auditorium for the guest lecture?",
+        options: [
+          "The guest speaker arrived from Chicago yesterday.",
+          "Yes, they are scanning them at the main entrance.",
+          "No, I already brought my umbrella just in case.",
+          "The lecture is mostly about renewable energy."
+        ],
+        correct: 1,
+        note: "Giriş kuralını soran evet/hayır sorusuna doğrudan doğrulama ve detay veren B seçeneği doğrudur."
+      },
+      {
+        id: 9, freq: "108.0 MHz",
+        prompt: "I was thinking about joining the robotics club this term, but I have zero coding experience.",
+        options: [
+          "They run a beginner workshop every Thursday, so you will fit right in.",
+          "My phone battery is almost at zero percent.",
+          "The robotics competition was held in the gym last year.",
+          "No, I have never joined a sports team before."
+        ],
+        correct: 0,
+        note: "Bir endişeyi dile getiren arkadaşa rahatlatıcı ve çözüm odaklı bir yanıt veren A şıkkı en uygun karşılıktır."
+      },
+      {
+        id: 10, freq: "108.6 MHz",
+        prompt: "Could you possibly lend me a pen? Mine just ran out of ink right in the middle of the worksheet.",
+        options: [
+          "I ran two miles around the track this morning.",
+          "The worksheet is due before Friday afternoon.",
+          "Of course, I have an extra one in my backpack.",
+          "No, I do not think the printer has enough ink."
+        ],
+        correct: 2,
+        note: "Kalem ödünç isteyen kişiye 'Of course' ile olumlu yanıt veren C şıkkı doğrudur. A şıkkı 'ran out / ran' kelime oyunu tuzağıdır."
+      },
+      {
+        id: 11, freq: "109.3 MHz",
+        prompt: "Did you hear that the campus shuttle schedule changed starting this Monday?",
+        options: [
+          "Yes, I heard the concert tickets are already sold out.",
+          "No, I always sit near the window on the bus.",
+          "My schedule is really busy on Monday mornings.",
+          "Really? I had no idea. Does it run less often now?"
+        ],
+        correct: 3,
+        note: "Yeni bir haberi aktaran soruya şaşkınlık ve devam sorusuyla karşılık veren D şıkkı en doğal TOEFL yanıtıdır."
+      },
+      {
+        id: 12, freq: "110.1 MHz",
+        prompt: "Why did you decide to switch your seminar from Tuesday afternoon to Thursday morning?",
+        options: [
+          "Because it clashed with my part-time job at the library.",
+          "I think Thursday is going to be very rainy.",
+          "Yes, the seminar room has a new projector now.",
+          "Please switch off the lights before you leave."
+        ],
+        correct: 0,
+        note: "'Why' ile sorulan sebep sorusuna doğrudan 'Because...' ile mantıklı bir gerekçe sunan A seçeneği doğrudur. D şıkkı 'switch' kelimesiyle tuzak kurar."
+      },
+      {
+        id: 13, freq: "110.8 MHz",
+        prompt: "The printer on the second floor is jammed again. Is there another one nearby we can use?",
+        options: [
+          "I printed my boarding pass at home this morning.",
+          "Try the study lounge downstairs; it is usually less crowded anyway.",
+          "No, the second floor is only for quiet reading.",
+          "Yes, strawberry jam is my favorite for breakfast."
+        ],
+        correct: 1,
+        note: "Alternatif bir yazıcı soran kişiye yer öneren B şıkkı doğrudur. D şıkkındaki 'jam' (reçel vs. kağıt sıkışması) klasik eş sesli kelime tuzağıdır."
+      },
+      {
+        id: 14, freq: "111.5 MHz",
+        prompt: "Would you like to grab some coffee after class, or do you have to rush straight home?",
+        options: [
+          "The coffee shop closes at eight every evening.",
+          "I rushed to finish my breakfast before the bus came.",
+          "I would love to, as long as we keep it quick. I have soccer practice at five.",
+          "Yes, I usually drink tea instead of coffee."
+        ],
+        correct: 2,
+        note: "Bir davete zaman kısıtını belirterek olumlu yanıt veren C seçeneği en doğal konuşma karşılığıdır."
+      },
+      {
+        id: 15, freq: "112.4 MHz",
+        prompt: "I am sorry I missed your call earlier. Was it something urgent about the science fair?",
+        options: [
+          "No worries at all. I just wanted to check what size poster board we need.",
+          "Yes, the science fair won first place last spring.",
+          "You should call the registration desk before noon.",
+          "I missed the train by only two minutes today."
+        ],
+        correct: 0,
+        note: "Cevapsız çağrı için özür dileyen kişiyi rahatlatıp arama sebebini söyleyen A şıkkı doğrudur."
+      },
+      {
+        id: 16, freq: "113.2 MHz",
+        prompt: "Do you think Professor Davis will mind if I submit my lab report a few hours after the deadline?",
+        options: [
+          "The lab report should be at least three pages long.",
+          "He is pretty strict about deadlines, so I would email him right away.",
+          "Yes, I already submitted mine before lunch.",
+          "No, Professor Davis teaches physics, not chemistry."
+        ],
+        correct: 1,
+        note: "Hocanın geç teslim konusundaki tavrını soran soruya doğrudan bilgi ve tavsiye veren B şıkkı en uygun yanıttır."
+      },
+      {
+        id: 17, freq: "114.0 MHz",
+        prompt: "Have you had a chance to look over the study guide for tomorrow's psychology test yet?",
+        options: [
+          "Tomorrow's weather looks much warmer than today.",
+          "Yes, I glanced at it last night, and the vocabulary section looks pretty tough.",
+          "No, I have never visited the psychology department.",
+          "The tour guide showed us around the main library."
+        ],
+        correct: 1,
+        note: "'Have you had a chance to...' sorusuna deneyimini paylaşarak yanıt veren B şıkkı doğrudur. D şıkkı 'study guide / tour guide' kelime tuzağıdır."
+      },
+      {
+        id: 18, freq: "114.9 MHz",
+        prompt: "Is this the right line for picking up reserved textbooks, or do I need to go to the main counter?",
+        options: [
+          "I reserved a table for dinner near the station.",
+          "Yes, those textbooks are much heavier than last year.",
+          "You are in the right spot, just have your order number ready.",
+          "No, the bookstore is right across from the dining hall."
+        ],
+        correct: 2,
+        note: "Doğru sırada olup olmadığını soran kişiye onay ve pratik bilgi veren C seçeneği en doğal yanıttır."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    /* =========================================================================
+       GAME STATE
+       ========================================================================= */
+    let currentIndex = 0;
+    let phase = "ready"; // 'ready' | 'listening' | 'responding' | 'replaying' | 'analysis' | 'ended'
+
+    let teams = {
+      A: { name: "Takım A", score: 0, streak: 0, fastCount: 0, attempts: 0, correct: 0 },
+      B: { name: "Takım B", score: 0, streak: 0, fastCount: 0, attempts: 0, correct: 0 }
+    };
+    let activeTeam = "A";
+
+    let speechRate = 1.0;
+    let availableVoices = [];
+    let selectedVoiceURI = "";
+    let speechSafetyTimer = null;
+    let fallbackTextTimer = null;
+
+    let timeLeft = 10.0;
+    let lastFrameTs = null;
+    let timerRaf = null;
+    let lastTickSec = 10;
+    let roundReplayPenalty = 0;
+    let chosenOptionIndex = null;
+
+    let sfxEnabled = true;
+    let isEditingName = false;
+
+    /* =========================================================================
+       WEB AUDIO API SYNTHESIZER
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playOsc(freq, dur, type = "sine", vol = 0.16, delay = 0, endFreq = null) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + delay + dur);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      sonarPing: () => {
+        playOsc(1320, 0.24, "sine", 0.2, 0, 1318);
+        playOsc(2640, 0.14, "sine", 0.08, 0.02);
+      },
+      tick: () => playOsc(920, 0.04, "triangle", 0.12),
+      fastChime: () => {
+        playOsc(587.33, 0.14, "triangle", 0.18, 0);
+        playOsc(880, 0.16, "triangle", 0.18, 0.08);
+        playOsc(1174.66, 0.22, "sine", 0.2, 0.16);
+        playOsc(1760, 0.36, "sine", 0.16, 0.24);
+      },
+      correctChime: () => {
+        playOsc(523.25, 0.14, "triangle", 0.16, 0);
+        playOsc(659.25, 0.16, "triangle", 0.16, 0.08);
+        playOsc(783.99, 0.28, "sine", 0.18, 0.16);
+      },
+      buzzer: () => {
+        playOsc(165, 0.24, "sawtooth", 0.18, 0, 110);
+        playOsc(125, 0.3, "square", 0.14, 0.08, 85);
+      }
+    };
+
+    /* =========================================================================
+       WEB SPEECH API ENGINE (VOICES, SPEAKING, SAFETY FALLBACK)
+       ========================================================================= */
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) {
+        const sel = document.getElementById("voiceSelect");
+        sel.innerHTML = `<option value="">TTS Desteklenmiyor</option>`;
+        return;
+      }
+      const all = window.speechSynthesis.getVoices();
+      const english = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      availableVoices = english.length > 0 ? english : all;
+
+      const sel = document.getElementById("voiceSelect");
+      if (availableVoices.length === 0) {
+        sel.innerHTML = `<option value="">Varsayılan İngilizce</option>`;
+        return;
+      }
+
+      sel.innerHTML = "";
+      availableVoices.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name.replace(/Microsoft |Google /g, "")} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+
+      // Auto-select best en-US or en-GB voice
+      if (!selectedVoiceURI || !availableVoices.some(v => v.voiceURI === selectedVoiceURI)) {
+        const preferred =
+          availableVoices.find(v => v.lang === "en-US" && /Google|Natural|Aria|Guy|Samantha/i.test(v.name)) ||
+          availableVoices.find(v => v.lang === "en-US") ||
+          availableVoices.find(v => v.lang === "en-GB") ||
+          availableVoices[0];
+        if (preferred) {
+          selectedVoiceURI = preferred.voiceURI;
+          sel.value = selectedVoiceURI;
+        }
+      } else {
+        sel.value = selectedVoiceURI;
+      }
+    }
+
+    function onVoiceChange() {
+      selectedVoiceURI = document.getElementById("voiceSelect").value;
+    }
+
+    function cancelSpeech() {
+      clearTimeout(speechSafetyTimer);
+      clearTimeout(fallbackTextTimer);
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakText(text, onFinish) {
+      cancelSpeech();
+
+      // Safety timeout in case speechSynthesis is blocked or onend does not fire
+      const wordCount = text.split(/\s+/).length;
+      const estimatedMs = Math.max(2500, Math.round((wordCount / 2.2) * 1000 / speechRate) + 1800);
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(speechSafetyTimer);
+        if (onFinish) onFinish();
+      };
+
+      if (!("speechSynthesis" in window)) {
+        showToast("Tarayıcı ses sentezini desteklemiyor. Yedek metin modu açılıyor.");
+        triggerFallbackText();
+        return;
+      }
+
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = speechRate;
+        const voice = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+        if (voice) utter.voice = voice;
+
+        utter.onend = done;
+        utter.onerror = done;
+
+        speechSafetyTimer = setTimeout(done, estimatedMs);
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        done();
+      }
+    }
+
+    /* =========================================================================
+       HTML5 CANVAS WAVEFORM / SPECTRUM VISUALIZER & PARTICLES
+       ========================================================================= */
+    const waveCanvas = document.getElementById("waveCanvas");
+    const waveCtx = waveCanvas.getContext("2d");
+    const particleCanvas = document.getElementById("particleCanvas");
+    const pCtx = particleCanvas.getContext("2d");
+
+    let wavePhase = 0;
+    let barHeights = Array(36).fill(4);
+    let particles = [];
+
+    function resizeCanvases() {
+      const rect = waveCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      waveCanvas.width = Math.max(300, Math.floor(rect.width)) * dpr;
+      waveCanvas.height = Math.max(100, Math.floor(rect.height)) * dpr;
+      waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    }
+
+    function animateWaveAndParticles() {
+      // 1. Waveform Visualizer
+      const w = waveCanvas.parentElement.clientWidth;
+      const h = waveCanvas.parentElement.clientHeight;
+      waveCtx.clearRect(0, 0, w, h);
+
+      const isSpeaking = phase === "listening" || phase === "replaying";
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const cyanColor = isDark ? "#22D3EE" : "#0891B2";
+      const gridColor = isDark ? "rgba(34, 40, 52, 0.5)" : "rgba(203, 213, 225, 0.65)";
+
+      // Subtle center baseline
+      waveCtx.strokeStyle = gridColor;
+      waveCtx.lineWidth = 1;
+      waveCtx.beginPath();
+      waveCtx.moveTo(0, h / 2);
+      waveCtx.lineTo(w, h / 2);
+      waveCtx.stroke();
+
+      // Multi-bar frequency spectrum
+      const barCount = barHeights.length;
+      const barSpacing = w / barCount;
+      const barWidth = Math.max(4, barSpacing * 0.48);
+
+      for (let i = 0; i < barCount; i++) {
+        const distFromCenter = Math.abs(i - barCount / 2) / (barCount / 2);
+        const envelope = 1 - distFromCenter * 0.65;
+        const targetH = isSpeaking
+          ? (14 + Math.random() * (h * 0.66) * envelope)
+          : (4 + Math.sin(wavePhase + i * 0.35) * 3);
+
+        barHeights[i] += (targetH - barHeights[i]) * (isSpeaking ? 0.32 : 0.12);
+        const bh = Math.max(3, barHeights[i]);
+        const x = i * barSpacing + (barSpacing - barWidth) / 2;
+
+        waveCtx.fillStyle = isSpeaking ? "rgba(34, 211, 238, 0.22)" : "rgba(139, 149, 165, 0.14)";
+        waveCtx.fillRect(x, h / 2 - bh / 2, barWidth, bh);
+      }
+
+      // Oscilloscope Sine Wave
+      wavePhase += isSpeaking ? 0.18 : 0.04;
+      waveCtx.beginPath();
+      waveCtx.strokeStyle = isSpeaking ? cyanColor : (isDark ? "rgba(34, 211, 238, 0.38)" : "rgba(8, 145, 178, 0.38)");
+      waveCtx.lineWidth = isSpeaking ? 2.5 : 1.6;
+
+      for (let x = 0; x <= w; x += 4) {
+        const norm = x / w;
+        const edgeFade = Math.sin(norm * Math.PI);
+        const amp = isSpeaking ? (h * 0.28 * edgeFade) : (h * 0.07 * edgeFade);
+        const y = h / 2
+          + Math.sin(norm * 14 + wavePhase) * amp
+          + (isSpeaking ? Math.sin(norm * 29 - wavePhase * 1.6) * (amp * 0.35) : 0);
+        if (x === 0) waveCtx.moveTo(x, y);
+        else waveCtx.lineTo(x, y);
+      }
+      waveCtx.stroke();
+
+      // 2. Celebration Particles
+      if (particles.length > 0) {
+        pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+        particles = particles.filter(p => p.life > 0);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.g;
+          p.life -= p.decay;
+          pCtx.globalAlpha = Math.max(0, p.life);
+          pCtx.fillStyle = p.color;
+          pCtx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        pCtx.globalAlpha = 1;
+        if (particles.length === 0) pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      }
+
+      requestAnimationFrame(animateWaveAndParticles);
+    }
+
+    function spawnBurst(x, y, isFast) {
+      const colors = isFast
+        ? ["#A3E635", "#F59E0B", "#22D3EE", "#F3F5F8"]
+        : ["#A3E635", "#22D3EE", "#F3F5F8"];
+      const count = isFast ? 68 : 34;
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2.5 + Math.random() * (isFast ? 11 : 7);
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 2.5,
+          size: 3 + Math.random() * 3.5,
+          color: colors[i % colors.length],
+          life: 1,
+          decay: 0.02 + Math.random() * 0.015,
+          g: 0.2
+        });
+      }
+    }
+
+    /* =========================================================================
+       CORE ROUND FLOW
+       ========================================================================= */
+    function loadQuestion(idx) {
+      cancelSpeech();
+      stopTimer();
+      currentIndex = idx;
+      phase = "ready";
+      timeLeft = 10.0;
+      lastTickSec = 10;
+      roundReplayPenalty = 0;
+      chosenOptionIndex = null;
+
+      const item = ITEMS[currentIndex];
+      document.getElementById("qProgressText").textContent = `${currentIndex + 1} / ${ITEMS.length}`;
+      document.getElementById("freqReadout").textContent = `FREQ: ${item.freq}`;
+
+      document.getElementById("readyOverlay").classList.remove("hidden");
+      document.getElementById("fallbackTextOverlay").classList.add("hidden");
+      document.getElementById("fallbackTextOverlay").classList.remove("flex");
+      document.getElementById("analysisCard").classList.add("hidden");
+      document.getElementById("analysisCard").classList.remove("flex");
+      document.getElementById("fastBonusBadge").classList.add("hidden");
+      document.getElementById("replayPenaltyBtn").disabled = true;
+
+      setSignalStatus("KANAL HAZIR // SİNYAL BEKLENİYOR", "#8B95A5");
+      updateTimerUI();
+      renderOptions();
+      renderScoreboard();
+    }
+
+    function setSignalStatus(text, colorHex) {
+      const led = document.getElementById("signalLed");
+      const label = document.getElementById("signalStatusText");
+      led.style.backgroundColor = colorHex;
+      label.textContent = text;
+    }
+
+    function startSignal() {
+      if (phase !== "ready") return;
+      phase = "listening";
+      document.getElementById("readyOverlay").classList.add("hidden");
+      setSignalStatus("YAYIN AKTİF // DİKKATLE DİNLEYİN", "#22D3EE");
+
+      const item = ITEMS[currentIndex];
+      speakText(item.prompt, () => {
+        if (phase === "listening") {
+          enterResponsePhase();
+        }
+      });
+    }
+
+    function triggerFallbackText() {
+      if (phase !== "ready" && phase !== "listening") return;
+      cancelSpeech();
+      phase = "listening";
+      document.getElementById("readyOverlay").classList.add("hidden");
+
+      const overlay = document.getElementById("fallbackTextOverlay");
+      document.getElementById("fallbackPromptText").textContent = `"${ITEMS[currentIndex].prompt}"`;
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      setSignalStatus("YEDEK METİN MODU // 4 SANİYE", "#F59E0B");
+
+      fallbackTextTimer = setTimeout(() => {
+        overlay.classList.add("hidden");
+        overlay.classList.remove("flex");
+        if (phase === "listening") {
+          enterResponsePhase();
+        }
+      }, 4000);
+    }
+
+    function enterResponsePhase() {
+      phase = "responding";
+      timeLeft = 10.0;
+      lastTickSec = 10;
+      SFX.sonarPing();
+      setSignalStatus("SİNYAL BİTTİ // EN DOĞAL YANITI SEÇİN", "#A3E635");
+      document.getElementById("replayPenaltyBtn").disabled = false;
+
+      renderOptions(true);
+      lastFrameTs = performance.now();
+      timerRaf = requestAnimationFrame(timerTick);
+    }
+
+    function replayWithPenalty() {
+      if (phase !== "responding") return;
+      stopTimer();
+      phase = "replaying";
+      roundReplayPenalty += 10;
+      teams[activeTeam].score = Math.max(0, teams[activeTeam].score - 10);
+      renderScoreboard();
+
+      document.getElementById("replayPenaltyBtn").disabled = true;
+      setSignalStatus("TEKRAR YAYINI (-10 PUAN)", "#F59E0B");
+      showToast(`${teams[activeTeam].name}: Tekrar dinleme (-10 Puan)`);
+
+      speakText(ITEMS[currentIndex].prompt, () => {
+        if (phase === "replaying") {
+          phase = "responding";
+          document.getElementById("replayPenaltyBtn").disabled = false;
+          setSignalStatus("SÜRE DEVAM EDİYOR // YANIT SEÇİN", "#22D3EE");
+          lastFrameTs = performance.now();
+          timerRaf = requestAnimationFrame(timerTick);
+        }
+      });
+    }
+
+    function replayFreeReview() {
+      const item = ITEMS[currentIndex];
+      speakText(item.prompt, null);
+    }
+
+    /* =========================================================================
+       OPTIONS RENDERING & ANSWER HANDLING
+       ========================================================================= */
+    function renderOptions(animateIn = false) {
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+      const item = ITEMS[currentIndex];
+      const isLocked = phase === "ready" || phase === "listening";
+      const isAnalysis = phase === "analysis";
+
+      item.options.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.id = `optCard${i}`;
+        btn.disabled = isLocked || isAnalysis || phase === "replaying";
+        btn.onclick = (e) => selectOption(i, e);
+
+        let cls = "option-card w-full text-left p-4 sm:p-5 rounded-xl flex items-start gap-3.5 ";
+        if (animateIn) cls += "card-reveal ";
+
+        if (isLocked) {
+          cls += "opacity-55 cursor-not-allowed";
+        } else if (isAnalysis) {
+          if (i === item.correct) {
+            cls += "border-2 border-[#A3E635] bg-[#A3E635]/10";
+          } else if (i === chosenOptionIndex && i !== item.correct) {
+            cls += "border-2 border-[#EF4444] bg-[#EF4444]/10";
+          } else {
+            cls += "opacity-45";
+          }
+        } else {
+          cls += "cursor-pointer";
+        }
+
+        btn.className = cls;
+
+        const badgeClass = isAnalysis && i === item.correct
+          ? "bg-[#A3E635] text-[#0B0D10]"
+          : isAnalysis && i === chosenOptionIndex && i !== item.correct
+            ? "bg-[#EF4444] text-white"
+            : "studio-elevated text-[#22D3EE]";
+
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-lg font-mono-tech font-extrabold text-sm flex items-center justify-center shrink-0 ${badgeClass}">
+            ${LETTERS[i]}
+          </span>
+          <div class="flex-1 pt-0.5">
+            ${isLocked
+              ? `<span class="font-mono-tech text-xs text-dim tracking-wider uppercase">Sinyal bekleniyor...</span>`
+              : `<p class="text-sm sm:text-base font-semibold text-main leading-snug">${optText}</p>`
+            }
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectOption(optIdx, event) {
+      if (phase !== "responding") return;
+      stopTimer();
+      cancelSpeech();
+      phase = "analysis";
+      chosenOptionIndex = optIdx;
+
+      const item = ITEMS[currentIndex];
+      const team = teams[activeTeam];
+      team.attempts++;
+
+      document.getElementById("replayPenaltyBtn").disabled = true;
+      document.getElementById("fastBonusBadge").classList.add("hidden");
+
+      const isCorrect = optIdx === item.correct;
+      let basePts = 0, fastPts = 0, streakPts = 0, totalEarned = 0;
+
+      if (isCorrect) {
+        team.correct++;
+        team.streak++;
+        basePts = 100;
+        if (timeLeft >= 7.0) {
+          fastPts = 50;
+          team.fastCount++;
+        }
+        if (team.streak >= 2) {
+          streakPts = 25;
+        }
+        totalEarned = basePts + fastPts + streakPts;
+        team.score += totalEarned;
+
+        if (fastPts > 0) SFX.fastChime();
+        else SFX.correctChime();
+
+        let bx = window.innerWidth / 2, by = window.innerHeight * 0.45;
+        if (event && event.clientX) { bx = event.clientX; by = event.clientY; }
+        spawnBurst(bx, by, fastPts > 0);
+        setSignalStatus(fastPts > 0 ? "HIZLI TEPKİ! DOĞRU FREKANS" : "DOĞRU FREKANS YAKALANDI", "#A3E635");
+      } else {
+        team.streak = 0;
+        SFX.buzzer();
+        triggerWrongFlash();
+        setSignalStatus("YANLIŞ FREKANS // SİNYAL KAYBEDİLDİ", "#EF4444");
+      }
+
+      renderScoreboard();
+      renderOptions();
+      showAnalysisCard(isCorrect, false, basePts, fastPts, streakPts, totalEarned);
+    }
+
+    function handleTimeout() {
+      stopTimer();
+      cancelSpeech();
+      phase = "analysis";
+      chosenOptionIndex = null;
+
+      teams[activeTeam].attempts++;
+      teams[activeTeam].streak = 0;
+
+      document.getElementById("replayPenaltyBtn").disabled = true;
+      document.getElementById("fastBonusBadge").classList.add("hidden");
+
+      SFX.buzzer();
+      triggerWrongFlash();
+      setSignalStatus("SÜRE DOLDU // SİNYAL KESİLDİ", "#EF4444");
+
+      renderScoreboard();
+      renderOptions();
+      showAnalysisCard(false, true, 0, 0, 0, 0);
+    }
+
+    function triggerWrongFlash() {
+      const ov = document.getElementById("wrongFlashOverlay");
+      ov.classList.remove("flash-crimson");
+      void ov.offsetWidth;
+      ov.classList.add("flash-crimson");
+    }
+
+    function showAnalysisCard(isCorrect, isTimeout, basePts, fastPts, streakPts, totalEarned) {
+      const item = ITEMS[currentIndex];
+      const card = document.getElementById("analysisCard");
+      const icon = document.getElementById("analysisIcon");
+      const headline = document.getElementById("analysisHeadline");
+      const subline = document.getElementById("analysisSubline");
+      const breakdown = document.getElementById("scoreBreakdownRow");
+
+      document.getElementById("analysisTranscript").textContent = `"${item.prompt}"`;
+      document.getElementById("analysisNoteTR").textContent = item.note;
+
+      if (isCorrect) {
+        icon.className = "w-9 h-9 rounded-lg bg-[#A3E635]/15 border border-[#A3E635]/40 text-[#A3E635] flex items-center justify-center shrink-0";
+        icon.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>`;
+        headline.textContent = fastPts > 0 ? "Hızlı Tepki ile Doğru Yanıt!" : "Doğru Yanıt!";
+        subline.textContent = `${teams[activeTeam].name} +${totalEarned} Puan Kazandı`;
+        subline.className = "font-mono-tech text-xs font-bold text-[#A3E635]";
+      } else {
+        icon.className = "w-9 h-9 rounded-lg bg-[#EF4444]/15 border border-[#EF4444]/40 text-[#EF4444] flex items-center justify-center shrink-0";
+        icon.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>`;
+        headline.textContent = isTimeout ? "Süre Doldu" : "Yanlış Seçenek";
+        subline.textContent = `Doğru Cevap: ${LETTERS[item.correct]} seçeneği`;
+        subline.className = "font-mono-tech text-xs font-bold text-[#EF4444]";
+      }
+
+      // Score Breakdown Pills
+      let pillsHtml = `<span class="px-2.5 py-1 rounded studio-elevated text-main">Temel: +${basePts}</span>`;
+      if (fastPts > 0) pillsHtml += `<span class="px-2.5 py-1 rounded bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/40">Hızlı Bonus: +${fastPts}</span>`;
+      if (streakPts > 0) pillsHtml += `<span class="px-2.5 py-1 rounded bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/40">Seri: +${streakPts}</span>`;
+      if (roundReplayPenalty > 0) pillsHtml += `<span class="px-2.5 py-1 rounded bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/40">Tekrar: -${roundReplayPenalty}</span>`;
+      breakdown.innerHTML = pillsHtml;
+
+      document.getElementById("nextFreqBtnText").textContent =
+        currentIndex >= ITEMS.length - 1 ? "Sonuçları Gör (Enter)" : "Sonraki Frekans (Enter)";
+
+      card.classList.remove("hidden");
+      card.classList.add("flex");
+    }
+
+    function nextFrequency() {
+      cancelSpeech();
+      if (currentIndex >= ITEMS.length - 1) {
+        showEndScreen();
+        return;
+      }
+      activeTeam = activeTeam === "A" ? "B" : "A";
+      loadQuestion(currentIndex + 1);
+    }
+
+    /* =========================================================================
+       10.0-SECOND PRECISION TIMER
+       ========================================================================= */
+    function stopTimer() {
+      if (timerRaf) {
+        cancelAnimationFrame(timerRaf);
+        timerRaf = null;
+      }
+    }
+
+    function timerTick(now) {
+      if (phase !== "responding") return;
+      const dt = (now - lastFrameTs) / 1000;
+      lastFrameTs = now;
+      timeLeft = Math.max(0, timeLeft - dt);
+
+      const secCeil = Math.ceil(timeLeft);
+      if (secCeil < lastTickSec && secCeil > 0 && secCeil <= 3) {
+        lastTickSec = secCeil;
+        SFX.tick();
+      }
+
+      updateTimerUI();
+      if (timeLeft <= 0) {
+        handleTimeout();
+        return;
+      }
+      timerRaf = requestAnimationFrame(timerTick);
+    }
+
+    function updateTimerUI() {
+      const digital = document.getElementById("timerDigital");
+      const bar = document.getElementById("timerBarFill");
+      const fastBadge = document.getElementById("fastBonusBadge");
+
+      digital.textContent = `${timeLeft.toFixed(1)}s`;
+      const pct = Math.max(0, Math.min(100, (timeLeft / 10.0) * 100));
+      bar.style.width = `${pct}%`;
+
+      if (phase === "responding" && timeLeft >= 7.0) {
+        bar.className = "h-full fast-zone-bar transition-none";
+        digital.className = "text-base text-[#A3E635] tabular-nums";
+        fastBadge.classList.remove("hidden");
+      } else if (phase === "responding" && timeLeft <= 3.0) {
+        bar.className = "h-full bg-[#EF4444] transition-none";
+        digital.className = "text-base text-[#EF4444] tabular-nums";
+        fastBadge.classList.add("hidden");
+      } else {
+        bar.className = "h-full bg-[#22D3EE] transition-none";
+        digital.className = "text-base text-main tabular-nums";
+        fastBadge.classList.add("hidden");
+      }
+    }
+
+    /* =========================================================================
+       SCOREBOARD, CONTROLS & END SCREEN
+       ========================================================================= */
+    function renderScoreboard() {
+      ["A", "B"].forEach(t => {
+        const team = teams[t];
+        const isActive = activeTeam === t;
+        document.getElementById(`team${t}Score`).textContent = team.score;
+        document.getElementById(`team${t}Streak`).textContent = team.streak;
+        if (!isEditingName) {
+          document.getElementById(`team${t}Name`).textContent = team.name;
+        }
+
+        const card = document.getElementById(`team${t}Card`);
+        const dot = document.getElementById(`team${t}Dot`);
+        const lbl = document.getElementById(`team${t}TurnLabel`);
+
+        if (isActive) {
+          const borderClr = t === "A" ? "border-[#22D3EE] bg-[#22D3EE]/5" : "border-[#F59E0B] bg-[#F59E0B]/5";
+          card.className = `md:col-span-5 cursor-pointer studio-panel rounded-xl px-4 py-2.5 border-2 ${borderClr} flex items-center justify-between gap-3 transition`;
+          dot.style.backgroundColor = t === "A" ? "#22D3EE" : "#F59E0B";
+          lbl.textContent = "AKTİF SIRA";
+          lbl.style.color = t === "A" ? "#22D3EE" : "#F59E0B";
+        } else {
+          card.className = "md:col-span-5 cursor-pointer studio-panel rounded-xl px-4 py-2.5 border-2 border-transparent hover:border-[var(--border-strong)] flex items-center justify-between gap-3 transition";
+          dot.style.backgroundColor = "var(--border-strong)";
+          lbl.textContent = "BEKLİYOR";
+          lbl.style.color = "";
+        }
+      });
+    }
+
+    function setActiveTeam(t) {
+      activeTeam = t;
+      renderScoreboard();
+    }
+
+    function switchActiveTeamManual() {
+      activeTeam = activeTeam === "A" ? "B" : "A";
+      renderScoreboard();
+      showToast(`Aktif sıra: ${teams[activeTeam].name}`);
+    }
+
+    function editTeamName(e, t) {
+      e.stopPropagation();
+      const span = document.getElementById(`team${t}Name`);
+      if (span.querySelector("input")) return;
+      isEditingName = true;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = teams[t].name;
+      input.maxLength = 18;
+      input.className = "bg-[var(--bg-well)] border border-[#22D3EE] rounded px-1.5 py-0.5 text-xs font-bold text-main w-28 focus:outline-none";
+
+      const save = () => {
+        const val = input.value.trim();
+        teams[t].name = val || (t === "A" ? "Takım A" : "Takım B");
+        span.textContent = teams[t].name;
+        isEditingName = false;
+        renderScoreboard();
+      };
+
+      input.onblur = save;
+      input.onkeydown = (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); input.blur(); }
+        if (ev.key === "Escape") { input.value = teams[t].name; input.blur(); }
+      };
+
+      span.textContent = "";
+      span.appendChild(input);
+      input.focus();
+      input.select();
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      document.querySelectorAll(".rate-btn").forEach(btn => {
+        const active = parseFloat(btn.dataset.rate) === rate;
+        btn.className = active
+          ? "rate-btn px-2 py-1 rounded bg-[#22D3EE]/20 text-[#22D3EE] transition"
+          : "rate-btn px-2 py-1 rounded text-sub hover:text-main transition";
+      });
+      showToast(`Ses hızı: ${rate}x`);
+    }
+
+    function toggleSoundFX() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById("sfxOnIcon").classList.toggle("hidden", !sfxEnabled);
+      document.getElementById("sfxOffIcon").classList.toggle("hidden", sfxEnabled);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("sunIcon").classList.toggle("hidden", isDark);
+      document.getElementById("moonIcon").classList.toggle("hidden", !isDark);
+    }
+
+    function finishMatchEarly() {
+      cancelSpeech();
+      stopTimer();
+      showEndScreen();
+    }
+
+    function showEndScreen() {
+      phase = "ended";
+      const title = document.getElementById("vicWinnerTitle");
+      if (teams.A.score > teams.B.score) {
+        title.textContent = `${teams.A.name} Kazandı!`;
+        title.style.color = "#22D3EE";
+      } else if (teams.B.score > teams.A.score) {
+        title.textContent = `${teams.B.name} Kazandı!`;
+        title.style.color = "#F59E0B";
+      } else {
+        title.textContent = "Berabere!";
+        title.style.color = "";
+      }
+
+      ["A", "B"].forEach(t => {
+        const team = teams[t];
+        const acc = team.attempts > 0 ? Math.round((team.correct / team.attempts) * 100) : 0;
+        document.getElementById(`vicName${t}`).textContent = team.name;
+        document.getElementById(`vicScore${t}`).textContent = team.score;
+        document.getElementById(`vicFast${t}`).textContent = team.fastCount;
+        document.getElementById(`vicAcc${t}`).textContent = `${acc}%`;
+      });
+
+      spawnBurst(window.innerWidth / 2, window.innerHeight * 0.35, true);
+      const m = document.getElementById("victoryModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function restartMatch() {
+      cancelSpeech();
+      stopTimer();
+      teams.A = { ...teams.A, score: 0, streak: 0, fastCount: 0, attempts: 0, correct: 0 };
+      teams.B = { ...teams.B, score: 0, streak: 0, fastCount: 0, attempts: 0, correct: 0 };
+      activeTeam = "A";
+
+      const m = document.getElementById("victoryModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      loadQuestion(0);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-2");
+      t.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add("opacity-0", "translate-y-2");
+        t.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS & INIT
+       ========================================================================= */
+    window.addEventListener("keydown", (e) => {
+      if (isEditingName) return;
+      if (phase === "ended") return;
+
+      const k = e.key.toLowerCase();
+
+      if (phase === "ready") {
+        if (e.code === "Space") {
+          e.preventDefault();
+          startSignal();
+        }
+        return;
+      }
+
+      if (phase === "responding") {
+        if (k === "1" || k === "a") selectOption(0);
+        else if (k === "2" || k === "b") selectOption(1);
+        else if (k === "3" || k === "c") selectOption(2);
+        else if (k === "4" || k === "d") selectOption(3);
+        else if (k === "r") {
+          e.preventDefault();
+          replayWithPenalty();
+        }
+        return;
+      }
+
+      if (phase === "analysis") {
+        if (e.key === "Enter" || k === "n" || e.code === "Space") {
+          e.preventDefault();
+          nextFrequency();
+        }
+      }
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    window.addEventListener("resize", resizeCanvases);
+    window.onload = function () {
+      resizeCanvases();
+      loadVoices();
+      loadQuestion(0);
+      requestAnimationFrame(animateWaveAndParticles);
+    };
+  </script>
+</body>
+</html>

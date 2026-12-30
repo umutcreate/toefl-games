@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampüs Santrali: TOEFL iBT 2026 Listening (Choose a Response)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-base: #F5F5F0;
+      --bg-card: #FFFFFF;
+      --bg-well: #ECECE5;
+      --bg-hover: #F0F0EA;
+      --border: #DFDFD7;
+      --border-strong: #C8C8BE;
+      --ink: #18181B;
+      --ink-sub: #52525B;
+      --ink-muted: #71717A;
+      --accent: #EA580C;
+      --accent-soft: rgba(234, 88, 12, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --crimson: #DC2626;
+      --crimson-soft: rgba(220, 38, 38, 0.1);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05), 0 4px 12px rgba(24, 24, 27, 0.03);
+      --shadow-btn: 0 2px 0 rgba(24, 24, 27, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #0F1115;
+      --bg-card: #171A21;
+      --bg-well: #101318;
+      --bg-hover: #1E222B;
+      --border: #262B36;
+      --border-strong: #363D4D;
+      --ink: #F4F4F5;
+      --ink-sub: #A1A1AA;
+      --ink-muted: #71717A;
+      --accent: #F97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --crimson: #EF4444;
+      --crimson-soft: rgba(239, 68, 68, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-btn: 0 2px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .hw-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hw-well {
+      background-color: var(--bg-well);
+      border: 1px solid var(--border);
+    }
+
+    .text-ink { color: var(--ink); }
+    .text-sub { color: var(--ink-sub); }
+    .text-muted { color: var(--ink-muted); }
+
+    /* Tactile Hardware Switch Button */
+    .hw-btn {
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .hw-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    /* Option Card Slide-In */
+    @keyframes slideInOpt {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .opt-slide {
+      animation: slideInOpt 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Steal Alert Pulse */
+    @keyframes stealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(234, 88, 12, 0); }
+    }
+    .steal-banner-pulse {
+      animation: stealPulse 1.2s infinite;
+    }
+
+    /* Wrong Shake */
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .shake-wrong {
+      animation: wrongShake 0.32s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased">
+
+  <!-- TOP HARDWARE CONTROL BAR -->
+  <header class="w-full hw-card border-x-0 border-t-0 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Brand & Hardware Unit ID -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--accent); color: #FFFFFF;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-ink leading-none">
+              KAMPÜS SANTRALİ
+            </h1>
+            <span class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded hw-well text-sub">
+              TOEFL iBT 2026
+            </span>
+          </div>
+          <p class="font-mono-tech text-[10px] font-semibold tracking-wider text-muted mt-1">
+            LISTENING | CHOOSE A RESPONSE (B1-B2)
+          </p>
+        </div>
+      </div>
+
+      <!-- Center Controls: Speed, Steal Mode, Fallback Subtitle -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Speed Selector -->
+        <div class="inline-flex items-center p-0.5 rounded-lg hw-well font-mono-tech text-[11px] font-bold">
+          <button onclick="setSpeed(0.9)" data-speed="0.9" class="speed-btn px-2 py-1 rounded text-sub hover:text-ink transition">0.9x</button>
+          <button onclick="setSpeed(1.0)" data-speed="1.0" class="speed-btn px-2 py-1 rounded transition" style="background-color: var(--bg-card); color: var(--accent);">1.0x</button>
+          <button onclick="setSpeed(1.15)" data-speed="1.15" class="speed-btn px-2 py-1 rounded text-sub hover:text-ink transition">1.15x</button>
+        </div>
+
+        <!-- Steal Mode Toggle -->
+        <button id="stealModeBtn" onclick="toggleStealMode()" class="hw-btn px-2.5 py-1.5 rounded-lg hw-well text-xs font-bold flex items-center gap-1.5 transition">
+          <span id="stealDot" class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+          <span id="stealModeLabel" class="text-ink">Çalma Modu: Açık</span>
+        </button>
+
+        <!-- Fallback Subtitle Toggle -->
+        <button id="fallbackToggleBtn" onclick="toggleFallbackMode()" class="hw-btn px-2.5 py-1.5 rounded-lg hw-well text-xs font-bold flex items-center gap-1.5 transition">
+          <span id="fallbackDot" class="w-2 h-2 rounded-full" style="background-color: var(--border-strong);"></span>
+          <span id="fallbackLabel" class="text-sub">Ses Yoksa Altyazı: Kapalı</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: Call Counter, SFX, Theme, Reset -->
+      <div class="flex items-center gap-2">
+        <span id="headerCallCounter" class="font-mono-tech text-xs font-extrabold px-2.5 py-1.5 rounded-lg hw-well text-ink">
+          #01 / 18
+        </span>
+
+        <button onclick="toggleSfx()" title="Ses Efektleri" class="hw-btn p-2 rounded-lg hw-well text-ink transition">
+          <svg id="sfxOnIcon" class="w-4 h-4" style="color: var(--emerald);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="sfxOffIcon" class="w-4 h-4 text-muted hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button onclick="toggleTheme()" title="Tema Değiştir (Açık / Koyu)" class="hw-btn p-2 rounded-lg hw-well text-ink transition">
+          <svg id="moonIcon" class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="sunIcon" class="w-4 h-4 hidden" style="color: var(--amber);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <button onclick="restartGame()" title="Oyunu Sıfırla" class="hw-btn p-2 rounded-lg hw-well text-sub hover:text-ink transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- TEAM SCOREBOARD STRIP -->
+  <section class="w-full max-w-[1440px] mx-auto px-4 pt-3.5">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+
+      <!-- Team A (5 cols) -->
+      <div id="cardTeamA" onclick="setActiveTeam('A')" class="md:col-span-5 cursor-pointer hw-card rounded-xl px-4 py-2.5 border-2 flex items-center justify-between gap-3 transition" style="border-color: var(--accent);">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="ledTeamA" class="w-3 h-3 rounded-full shrink-0" style="background-color: var(--accent);"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="nameTeamA" onclick="editTeamName(event, 'A')" title="İsmi düzenlemek için tıklayın" class="text-xs font-extrabold uppercase tracking-wider text-ink hover:underline cursor-text truncate">Takım A</span>
+              <svg onclick="editTeamName(event, 'A')" class="w-3 h-3 text-muted hover:text-ink cursor-pointer shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <div id="statusTeamA" class="font-mono-tech text-[10px] font-bold uppercase mt-0.5" style="color: var(--accent);">AKTİF HAT</div>
+          </div>
+        </div>
+        <div id="scoreTeamA" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">0</div>
+      </div>
+
+      <!-- Center Switch Button (2 cols) -->
+      <div class="md:col-span-2 flex justify-center">
+        <button onclick="manualSwitchTeam()" class="hw-btn w-full md:w-auto px-3.5 py-2 rounded-xl hw-card text-xs font-bold text-sub hover:text-ink flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" />
+            <polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" />
+          </svg>
+          <span>Hat Değiştir</span>
+        </button>
+      </div>
+
+      <!-- Team B (5 cols) -->
+      <div id="cardTeamB" onclick="setActiveTeam('B')" class="md:col-span-5 cursor-pointer hw-card rounded-xl px-4 py-2.5 border-2 border-transparent flex items-center justify-between gap-3 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="ledTeamB" class="w-3 h-3 rounded-full shrink-0" style="background-color: var(--border-strong);"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="nameTeamB" onclick="editTeamName(event, 'B')" title="İsmi düzenlemek için tıklayın" class="text-xs font-extrabold uppercase tracking-wider text-ink hover:underline cursor-text truncate">Takım B</span>
+              <svg onclick="editTeamName(event, 'B')" class="w-3 h-3 text-muted hover:text-ink cursor-pointer shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <div id="statusTeamB" class="font-mono-tech text-[10px] font-bold uppercase text-muted mt-0.5">BEKLEMEDE</div>
+          </div>
+        </div>
+        <div id="scoreTeamB" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">0</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAIN INTERCOM WORKSPACE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 py-3.5 flex flex-col gap-3.5">
+
+    <!-- STEAL ALERT BANNER (Phase 4) -->
+    <div id="stealBanner" class="hidden steal-banner-pulse rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3" style="background-color: var(--accent); color: #FFFFFF;">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <span id="stealBannerText" class="font-mono-tech text-sm font-extrabold uppercase tracking-wide">
+          HATTI ÇAL! Takım B için 7 saniye! (+75 Bonus)
+        </span>
+      </div>
+      <span id="stealTimerBadge" class="font-mono-tech text-base font-extrabold px-3 py-0.5 rounded-md bg-black/25 tabular-nums">
+        7.0s
+      </span>
+    </div>
+
+    <!-- INTERCOM CONSOLE UNIT -->
+    <section class="hw-card rounded-2xl p-5 flex flex-col gap-4">
+
+      <!-- Call Metadata Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b" style="border-color: var(--border);">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="callIdBadge" class="font-mono-tech text-xs font-extrabold px-2.5 py-1 rounded-md hw-well text-ink">
+            ÇAĞRI #01
+          </span>
+          <span id="callerRoleBadge" class="text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1.5" style="background-color: var(--accent-soft); color: var(--accent);">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
+            </svg>
+            <span id="callerRoleText">Sınıf Arkadaşı</span>
+          </span>
+          <span id="skillTagBadge" class="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-md hw-well text-sub">
+            Dolaylı İstek
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span id="betBadge" class="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-md hw-well text-sub">
+            GÜVENLİ HAT (1x)
+          </span>
+          <span id="unitStateText" class="font-mono-tech text-xs font-bold uppercase tracking-wider text-muted">
+            GELEN ÇAĞRI
+          </span>
+        </div>
+      </div>
+
+      <!-- PHASE 1: INCOMING CALL & CONFIDENCE SELECTION -->
+      <div id="phase1Panel" class="py-3 flex flex-col items-center text-center gap-5">
+        <div>
+          <div class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-muted mb-1">
+            GELEN KAMPÜS ÇAĞRISI
+          </div>
+          <h2 id="incomingHeadline" class="text-xl sm:text-2xl font-extrabold text-ink">
+            Takım A: Hat güven seviyenizi seçin ve çağrıyı açın
+          </h2>
+        </div>
+
+        <!-- Confidence Bet Selector (1x vs 2x) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
+          <button id="betSafeBtn" onclick="selectConfidence(1)" class="hw-btn text-left p-4 rounded-xl border-2 transition cursor-pointer" style="border-color: var(--emerald); background-color: var(--emerald-soft);">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-extrabold text-ink">Güvenli Hat (1x)</span>
+              <span class="font-mono-tech text-xs font-extrabold px-2 py-0.5 rounded" style="background-color: var(--emerald); color: #FFFFFF;">+100p</span>
+            </div>
+            <p class="text-xs text-sub">Doğru yanıtta +100 puan. Yanlışta puan kaybı yok.</p>
+          </button>
+
+          <button id="betRiskBtn" onclick="selectConfidence(2)" class="hw-btn text-left p-4 rounded-xl border-2 border-transparent hw-well transition cursor-pointer">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-extrabold text-ink">Riskli Hat (2x)</span>
+              <span class="font-mono-tech text-xs font-extrabold px-2 py-0.5 rounded" style="background-color: var(--accent); color: #FFFFFF;">+200p / -75p</span>
+            </div>
+            <p class="text-xs text-sub">Doğru yanıtta +200 puan. Yanlışta anında -75 puan ceza.</p>
+          </button>
+        </div>
+
+        <!-- Pick Up Call Button -->
+        <button id="pickupBtn" onclick="pickUpCall()" class="hw-btn px-8 py-3.5 rounded-xl font-extrabold text-base text-white flex items-center gap-2.5 shadow-md cursor-pointer" style="background-color: var(--accent);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Çağrıyı Aç (Space)</span>
+        </button>
+      </div>
+
+      <!-- PHASE 2 / 3 / 4: LED METER & TIMER CONSOLE -->
+      <div id="activeAudioConsole" class="hidden flex-col gap-3.5">
+        <!-- Minimalist Braun LED Audio Level Meter Viewport -->
+        <div class="relative w-full h-24 rounded-xl hw-well overflow-hidden flex items-center justify-center px-4">
+          <canvas id="ledCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Optional 4-Second Fallback Subtitle Overlay -->
+          <div id="fallbackOverlay" class="hidden absolute inset-0 hw-well p-4 flex-col items-center justify-center text-center">
+            <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest mb-1" style="color: var(--accent);">
+              ALTYAZI YEDEĞİ (4 SANİYE)
+            </span>
+            <p id="fallbackText" class="text-base sm:text-lg font-bold text-ink max-w-3xl leading-snug"></p>
+          </div>
+        </div>
+
+        <!-- Timer Bar & Replay Control -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex-1 min-w-[220px] flex flex-col gap-1.5">
+            <div class="flex items-center justify-between font-mono-tech text-xs font-bold">
+              <span id="timerLabel" class="text-sub uppercase">YANIT SÜRESİ</span>
+              <span id="timerDigits" class="text-base text-ink tabular-nums">15.0s</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full hw-well overflow-hidden">
+              <div id="timerBar" class="h-full transition-none" style="width: 100%; background-color: var(--emerald);"></div>
+            </div>
+          </div>
+
+          <button id="replayBtn" onclick="replayAudioPenalty()" disabled class="hw-btn px-4 py-2 rounded-lg hw-well disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-ink flex items-center gap-2 transition shrink-0">
+            <svg class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
+            </svg>
+            <span>Tekrar Dinle (-15p) [R]</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4 RESPONSE CARDS (2x2 Grid) -->
+    <section id="optionsGrid" class="hidden grid-cols-1 md:grid-cols-2 gap-3">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- PHASE 5: ROUND ANALYSIS PANEL -->
+    <section id="analysisPanel" class="hidden hw-card rounded-2xl p-5 flex-col gap-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b" style="border-color: var(--border);">
+        <div class="flex items-center gap-3">
+          <div id="anIconBox" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--emerald-soft); color: var(--emerald);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <div>
+            <h3 id="anTitle" class="text-base sm:text-lg font-extrabold text-ink">Doğru Yanıt</h3>
+            <p id="anSubtitle" class="font-mono-tech text-xs font-bold" style="color: var(--emerald);">Takım A +100 Puan Kazandı</p>
+          </div>
+        </div>
+
+        <button onclick="freeReplayTranscript()" class="hw-btn px-3.5 py-2 rounded-lg hw-well text-xs font-bold text-ink flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+          <span>Tekrar Dinle</span>
+        </button>
+      </div>
+
+      <!-- Transcript -->
+      <div class="p-3.5 rounded-xl hw-well">
+        <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-muted mb-1">
+          ÇAĞRI METNİ (TRANSKRİPT)
+        </div>
+        <p id="anTranscript" class="text-sm sm:text-base font-bold text-ink leading-snug"></p>
+      </div>
+
+      <!-- Turkish Analysis & Next Call -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex-1 p-3.5 rounded-xl hw-well border-l-4" style="border-left-color: var(--accent);">
+          <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">
+            TOEFL ANALİZ NOTU
+          </div>
+          <p id="anNoteTR" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+        </div>
+
+        <button onclick="nextCall()" class="hw-btn w-full sm:w-auto px-6 py-3.5 rounded-xl font-extrabold text-sm text-white flex items-center justify-center gap-2 shrink-0 cursor-pointer" style="background-color: var(--accent);">
+          <span id="nextCallBtnText">Sıradaki Çağrı (Enter / N)</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VICTORY MODAL -->
+  <div id="victoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="hw-card rounded-2xl max-w-xl w-full p-6 sm:p-7 text-center shadow-2xl">
+      <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background-color: var(--accent-soft); color: var(--accent);">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+      </div>
+
+      <div class="font-mono-tech text-xs font-bold uppercase tracking-widest text-muted">18 ÇAĞRI TAMAMLANDI</div>
+      <h2 id="vicWinner" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Takım A Kazandı</h2>
+
+      <div class="grid grid-cols-2 gap-3 my-5 text-left">
+        <div class="p-4 rounded-xl hw-well">
+          <div id="vicNameA" class="font-mono-tech text-xs font-extrabold uppercase text-ink">Takım A</div>
+          <div id="vicScoreA" class="font-mono-tech text-3xl font-extrabold mt-1" style="color: var(--accent);">0</div>
+          <div class="font-mono-tech text-[11px] text-sub mt-2 space-y-0.5">
+            <div>Doğruluk: <strong id="vicAccA" class="text-ink">0%</strong></div>
+            <div>Hat Çalma: <strong id="vicStealsA" class="text-ink">0</strong></div>
+            <div>Riskli Zafer: <strong id="vicRiskA" class="text-ink">0</strong></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl hw-well">
+          <div id="vicNameB" class="font-mono-tech text-xs font-extrabold uppercase text-ink">Takım B</div>
+          <div id="vicScoreB" class="font-mono-tech text-3xl font-extrabold mt-1" style="color: var(--accent);">0</div>
+          <div class="font-mono-tech text-[11px] text-sub mt-2 space-y-0.5">
+            <div>Doğruluk: <strong id="vicAccB" class="text-ink">0%</strong></div>
+            <div>Hat Çalma: <strong id="vicStealsB" class="text-ink">0</strong></div>
+            <div>Riskli Zafer: <strong id="vicRiskB" class="text-ink">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="restartGame()" class="hw-btn w-full py-3.5 rounded-xl font-extrabold text-sm text-white cursor-pointer" style="background-color: var(--accent);">
+        Yeniden Başlat
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl hw-card text-ink font-semibold text-xs shadow-xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"></div>
+
+  <script>
+    /* =========================================================================
+       18 ORIGINAL B1-B2 TOEFL iBT 2026 "CHOOSE A RESPONSE" CALLS
+       ========================================================================= */
+    const CALLS = [
+      {
+        id: 1, caller: "Sınıf Arkadaşı", tag: "Dolaylı İstek",
+        prompt: "Would you mind lowering the volume on your laptop? I am trying to finish this reading.",
+        options: [
+          { text: "Yes, I mind it a lot, so I will turn it off.", trap: "Kelimesi kelimesine 'Would you mind' tuzağı" },
+          { text: "Not at all, sorry about that. Let me grab my headphones.", trap: "" },
+          { text: "I already finished reading that chapter yesterday.", trap: "Kelime tekrarı: reading/finish" },
+          { text: "The laptop battery is almost completely full.", trap: "Bağlam dışı" }
+        ],
+        correct: 1,
+        analysis: "'Would you mind...?' sorusuna olumlu ve kibar onay verirken 'Not at all' (Hiç sorun değil) kullanılır. 'Yes' demek rahatsız olduğunuz anlamına gelir."
+      },
+      {
+        id: 2, caller: "Kütüphane Görevlisi", tag: "Olumsuz Soru",
+        prompt: "Didn't you already renew these reference books last week?",
+        options: [
+          { text: "Actually, I only renewed the history one, not these two.", trap: "" },
+          { text: "Yes, the library opens at eight every weekday.", trap: "Bağlam dışı" },
+          { text: "I have never read a book in my life.", trap: "Aşırı/alakasız yanıt" },
+          { text: "No, I bought them at the cafeteria this morning.", trap: "Mantık hatası" }
+        ],
+        correct: 0,
+        analysis: "Olumsuz sorulara ('Didn't you...?') gerçek durumu netleştirerek yanıt verilir. Konuşmacı sadece tarih kitabını uzattığını belirterek doğrudan cevap veriyor."
+      },
+      {
+        id: 3, caller: "Kulüp Başkanı", tag: "Öneri & Planlama",
+        prompt: "How about moving Friday's photography club meeting to Thursday afternoon instead?",
+        options: [
+          { text: "My camera lens was quite expensive to repair.", trap: "Kelime tekrarı: photography/camera" },
+          { text: "Friday is the last day of the school week.", trap: "Alakasız genel bilgi" },
+          { text: "That works better for me since I have soccer practice on Friday.", trap: "" },
+          { text: "I didn't move the chairs out of the classroom.", trap: "Eş sesli/yanlış anlam: move" }
+        ],
+        correct: 2,
+        analysis: "'How about...?' bir öneridir. 'That works better for me' ifadesi öneriyi gerekçesiyle kabul eden en doğal yanıt kalıbıdır."
+      },
+      {
+        id: 4, caller: "Proje Ortağı", tag: "Zaman & Teslim",
+        prompt: "Have you had a chance to look over the slides I sent you last night?",
+        options: [
+          { text: "The playground slide was painted blue.", trap: "Eş sesli kelime tuzağı: slide" },
+          { text: "I will send you my email address tomorrow.", trap: "Ters zaman/akış" },
+          { text: "Yes, they look great, though we might want to shorten the third one.", trap: "" },
+          { text: "No, I didn't sleep well at all last night.", trap: "Kelime tekrarı: last night" }
+        ],
+        correct: 2,
+        analysis: "'Have you had a chance to...?' sorusu bir işi yapıp yapmadığını kibar yoldan sorar. C şıkkı hem onaylayıp hem yapıcı bir geri bildirim veriyor."
+      },
+      {
+        id: 5, caller: "Danışman Hoca", tag: "Kibar Uyarı",
+        prompt: "You know the deadline for the science fair application is tomorrow at noon, right?",
+        options: [
+          { text: "Don't worry, I am submitting the final form right after lunch today.", trap: "" },
+          { text: "Yes, I really enjoyed the science fair last summer.", trap: "Yanlış zaman" },
+          { text: "Noon is usually when the cafeteria gets crowded.", trap: "Kelime tekrarı: noon" },
+          { text: "I think the weather will be sunny tomorrow.", trap: "Bağlam dışı" }
+        ],
+        correct: 0,
+        analysis: "Hatırlatma amaçlı sorulan '...right?' sorusuna mevcut hazırlık durumunu bildiren A şıkkı en doğal karşılıktır."
+      },
+      {
+        id: 6, caller: "Kantin Arkadaşı", tag: "Kibar Reddetme",
+        prompt: "We are grabbing iced coffee across the street after fourth period. Want to join us?",
+        options: [
+          { text: "The street is very wide and busy today.", trap: "Kelime tekrarı: street" },
+          { text: "I'd love to, but I have to meet Mr. Demir to review my essay.", trap: "" },
+          { text: "I usually drink tea in the morning at home.", trap: "Soruya doğrudan yanıt vermeme" },
+          { text: "Fourth period was much shorter than third period.", trap: "Kelime tekrarı: fourth period" }
+        ],
+        correct: 1,
+        analysis: "Bir daveti kibar şekilde reddederken 'I'd love to, but...' kalıbı ve kısa bir mazeret kullanılır."
+      },
+      {
+        id: 7, caller: "Bilişim Destek", tag: "Sorun Giderme",
+        prompt: "Did restarting the tablet fix the Wi-Fi connection problem?",
+        options: [
+          { text: "The Wi-Fi password is written on the whiteboard.", trap: "Bağlam dışı detay" },
+          { text: "I started my homework twenty minutes ago.", trap: "Benzer ses: restart/start" },
+          { text: "Yes, it is a brand new tablet from the store.", trap: "Kelime tekrarı: tablet" },
+          { text: "Not really, it still drops the signal every few minutes.", trap: "" }
+        ],
+        correct: 3,
+        analysis: "'Not really' günlük İngilizcede 'Pek sayılmaz / Hayır' anlamına gelir ve sorunun devam ettiğini açıklar."
+      },
+      {
+        id: 8, caller: "Okul Otobüsü / Servis", tag: "Yön & Bilgi",
+        prompt: "Excuse me, does this bus stop anywhere near the central art museum?",
+        options: [
+          { text: "I love modern paintings more than sculptures.", trap: "Bağlam dışı" },
+          { text: "It drops you off right across from the main entrance.", trap: "" },
+          { text: "The museum tickets are free for students on Sundays.", trap: "İlgili ama soruyu yanıtlamıyor" },
+          { text: "No, I missed the bus this morning too.", trap: "Kelime tekrarı: bus" }
+        ],
+        correct: 1,
+        analysis: "Güzergah sorusuna 'It drops you off right across from...' (Seni tam ana girişin karşısında indirir) doğrudan ve doğal bir yanıttır."
+      },
+      {
+        id: 9, caller: "Laboratuvar Görevlisi", tag: "Kural Hatırlatma",
+        prompt: "Are you sure you remembered to lock the equipment cabinet before leaving?",
+        options: [
+          { text: "The clock on the wall is five minutes fast.", trap: "Ses benzerliği: lock/clock" },
+          { text: "I left my jacket on the chair yesterday.", trap: "Kelime tekrarı: leave/left" },
+          { text: "Let me double-check just in case; I was in a bit of a rush.", trap: "" },
+          { text: "The new microscopes arrived earlier this month.", trap: "Bağlam dışı" }
+        ],
+        correct: 2,
+        analysis: "Emin olunmayan bir durumda 'Let me double-check just in case' (Ne olur ne olmaz bir daha kontrol edeyim) en doğal tepkidir."
+      },
+      {
+        id: 10, caller: "Sınıf Arkadaşı", tag: "İma / Yardım Teklifi",
+        prompt: "Those lab textbooks look really heavy. Do you need a hand carrying them upstairs?",
+        options: [
+          { text: "That would be a huge help, thanks. Just take these two.", trap: "" },
+          { text: "My right hand hurts from writing all day.", trap: "Deyimi kelimesi kelimesine anlama: need a hand" },
+          { text: "Yes, the stairs are made of grey stone.", trap: "Kelime tekrarı: upstairs/stairs" },
+          { text: "I bought those textbooks online last semester.", trap: "Bağlam dışı" }
+        ],
+        correct: 0,
+        analysis: "'Need a hand?' bir deyimdir ve 'Yardıma ihtiyacın var mı?' demektir. B şıkkı 'hand' kelimesini gerçek anlamıyla alan klasik TOEFL tuzağıdır."
+      },
+      {
+        id: 11, caller: "Öğretmen", tag: "Anlam Netleştirme",
+        prompt: "Was my explanation of the essay rubric clear, or should I go over it one more time?",
+        options: [
+          { text: "The window glass is completely clear today.", trap: "Eş sesli kelime tuzağı: clear" },
+          { text: "I went over to my cousin's house last weekend.", trap: "Deyim/fiil tuzağı: go over" },
+          { text: "The essays are usually three pages long.", trap: "Sorudan kopuk bilgi" },
+          { text: "Could you briefly explain how the conclusion is graded?", trap: "" }
+        ],
+        correct: 3,
+        analysis: "Öğretmen ek açıklama isteyip istemediklerini soruyor. D şıkkı spesifik bir noktayı sorarak konuşmayı doğal şekilde sürdürür."
+      },
+      {
+        id: 12, caller: "Müzik Kulübü", tag: "Şaşkınlık & Onay",
+        prompt: "Wait, didn't you say you were signing up for the acoustic guitar workshop?",
+        options: [
+          { text: "The sign on the door fell down this morning.", trap: "Benzer kelime: sign up / sign" },
+          { text: "I was going to, but it filled up before I could register.", trap: "" },
+          { text: "Yes, I listen to music while studying math.", trap: "Bağlam dışı" },
+          { text: "The guitar shop is closed on Mondays.", trap: "Kelime tekrarı: guitar/shop" }
+        ],
+        correct: 1,
+        analysis: "'I was going to, but...' (Yapacaktım ama...) planın neden gerçekleşmediğini açıklayan en yaygın konuşma kalıbıdır."
+      },
+      {
+        id: 13, caller: "Kırtasiye / Fotokopi", tag: "Hizmet & Seçenek",
+        prompt: "Would you like these handouts printed in color, or is black and white fine?",
+        options: [
+          { text: "Black and white is totally fine; it's just a draft.", trap: "" },
+          { text: "Yes, I would like twenty copies please.", trap: "'Or' sorusuna sadece 'Yes' demek" },
+          { text: "My favorite color is dark green.", trap: "Kelime tekrarı: color" },
+          { text: "I handed in my paper ten minutes ago.", trap: "Benzer ses: handouts/handed in" }
+        ],
+        correct: 0,
+        analysis: "İki seçenek sunan ('A or B?') sorulara 'Yes/No' ile değil, seçeneklerden birini belirterek yanıt verilir."
+      },
+      {
+        id: 14, caller: "Spor Salonu", tag: "Mazeret & Özür",
+        prompt: "Sorry I am ten minutes late for practice; the bus got stuck in traffic.",
+        options: [
+          { text: "Traffic is always light at midnight.", trap: "Bağlam dışı" },
+          { text: "You should buy a faster bicycle tomorrow.", trap: "Kaba/uyumsuz tepki" },
+          { text: "No worries, we are still warming up. Go ahead and join in.", trap: "" },
+          { text: "Yes, I am also ten minutes late every day.", trap: "Mantıksız yanıt" }
+        ],
+        correct: 2,
+        analysis: "Bir özre verilen en doğal ve destekleyici kampüs yanıtı 'No worries...' (Sorun değil...) ile başlayan C şıkkıdır."
+      },
+      {
+        id: 15, caller: "Okul Gazetesi", tag: "Fikir Sorma",
+        prompt: "What do you think of interviewing the new cafeteria chef for our next issue?",
+        options: [
+          { text: "I don't have any issues with my laptop anymore.", trap: "Eş sesli kelime tuzağı: issue = dergi sayısı vs sorun" },
+          { text: "I ate pasta at the cafeteria yesterday.", trap: "Kelime tekrarı: cafeteria" },
+          { text: "The interview lasted about fifteen minutes.", trap: "Yanlış zaman" },
+          { text: "That sounds like a fun angle; students would definitely read it.", trap: "" }
+        ],
+        correct: 3,
+        analysis: "Burada 'issue' dergi/gazete sayısı anlamındadır. A şıkkı kelimeyi 'sorun' anlamında kullanan klasik bir tuzaktır."
+      },
+      {
+        id: 16, caller: "Ders Çalışma Grubu", tag: "Erteleme / Öneri",
+        prompt: "I am completely exhausted. Should we call it a day and finish the rest tomorrow?",
+        options: [
+          { text: "I already called my parents during the break.", trap: "Deyim tuzağı: call it a day" },
+          { text: "Good idea, I can barely focus on these equations anymore.", trap: "" },
+          { text: "Tomorrow is Wednesday, not Thursday.", trap: "Bağlam dışı" },
+          { text: "Yes, the rest of the students left the building.", trap: "Kelime tekrarı: rest" }
+        ],
+        correct: 1,
+        analysis: "'Call it a day' bugünlük çalışmayı bitirmek anlamına gelen bir deyimdir. B şıkkı yorgunluğa katılarak öneriyi onaylar."
+      },
+      {
+        id: 17, caller: "Etkinlik Komitesi", tag: "Koşullu İzin",
+        prompt: "Is it okay if I borrow the extra projector cables for our debate rehearsal?",
+        options: [
+          { text: "The debate team won first place last winter.", trap: "Bağlam dışı" },
+          { text: "I didn't lend you any books this week.", trap: "Yanlış nesne" },
+          { text: "Sure, just make sure you bring them back before five o'clock.", trap: "" },
+          { text: "Yes, the projector screen is very bright.", trap: "Kelime tekrarı: projector" }
+        ],
+        correct: 2,
+        analysis: "Ödünç isteme sorusuna koşullu onay veren 'Sure, just make sure you bring them back...' en doğal yanıttır."
+      },
+      {
+        id: 18, caller: "Arkadaş", tag: "Tahmin & Tavsiye",
+        prompt: "I can't decide whether to take the robotics elective or creative writing next term.",
+        options: [
+          { text: "Why don't you ask students who took both classes last year?", trap: "" },
+          { text: "I wrote a very creative story in middle school.", trap: "Kelime tekrarı: creative/writing" },
+          { text: "Robots will probably replace many factory jobs.", trap: "Bağlam dışı" },
+          { text: "Next term starts right after the winter holiday.", trap: "Soruya doğrudan tavsiye vermiyor" }
+        ],
+        correct: 0,
+        analysis: "Kararsız kalan bir arkadaşa 'Why don't you...?' kalıbıyla pratik bir tavsiye sunan A şıkkı en uygun yanıttır."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    /* =========================================================================
+       STATE
+       ========================================================================= */
+    let currentIdx = 0;
+    let phase = "incoming"; // 'incoming' | 'playing' | 'responding' | 'replaying' | 'steal' | 'analysis' | 'victory'
+    let confidence = 1; // 1 (Güvenli Hat) | 2 (Riskli Hat)
+    let stealMode = true;
+    let fallbackSubtitle = false;
+    let speechSpeed = 1.0;
+    let sfxOn = true;
+
+    let teams = {
+      A: { name: "Takım A", score: 0, attempts: 0, correct: 0, steals: 0, riskWins: 0 },
+      B: { name: "Takım B", score: 0, attempts: 0, correct: 0, steals: 0, riskWins: 0 }
+    };
+    let activeTeam = "A";
+    let isEditingName = false;
+
+    let timeLeft = 15.0;
+    let maxTime = 15.0;
+    let lastTs = null;
+    let timerRaf = null;
+    let replayUsedThisRound = false;
+    let eliminatedOptions = new Set();
+    let finalPickedOption = null;
+
+    let voices = [];
+    let speechSafetyTimer = null;
+    let fallbackTimer = null;
+
+    /* =========================================================================
+       WEB AUDIO API SYNTHESIZER
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, type = "sine", vol = 0.16, delay = 0, endFreq = null) {
+      if (!sfxOn) return;
+      try {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + delay + dur);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      intercomRing: () => {
+        playTone(660, 0.12, "triangle", 0.18, 0);
+        playTone(880, 0.18, "triangle", 0.18, 0.11);
+      },
+      readyBeep: () => {
+        playTone(1046.5, 0.14, "sine", 0.16, 0);
+      },
+      success: () => {
+        playTone(523.25, 0.12, "triangle", 0.18, 0);
+        playTone(659.25, 0.12, "triangle", 0.18, 0.08);
+        playTone(783.99, 0.24, "sine", 0.2, 0.16);
+      },
+      stealAlert: () => {
+        playTone(440, 0.14, "sawtooth", 0.16, 0, 587);
+        playTone(587, 0.18, "sawtooth", 0.16, 0.15, 740);
+      },
+      wrong: () => {
+        playTone(190, 0.2, "sawtooth", 0.18, 0, 120);
+        playTone(140, 0.24, "square", 0.14, 0.08, 95);
+      }
+    };
+
+    /* =========================================================================
+       WEB SPEECH API ENGINE
+       ========================================================================= */
+    function initVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      voices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    }
+
+    function cancelSpeech() {
+      clearTimeout(speechSafetyTimer);
+      clearTimeout(fallbackTimer);
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakPrompt(text, onDone) {
+      cancelSpeech();
+      let called = false;
+      const finish = () => {
+        if (called) return;
+        called = true;
+        clearTimeout(speechSafetyTimer);
+        if (onDone) onDone();
+      };
+
+      if (fallbackSubtitle || !("speechSynthesis" in window)) {
+        const ov = document.getElementById("fallbackOverlay");
+        document.getElementById("fallbackText").textContent = `"${text}"`;
+        ov.classList.remove("hidden");
+        ov.classList.add("flex");
+        fallbackTimer = setTimeout(() => {
+          ov.classList.add("hidden");
+          ov.classList.remove("flex");
+          finish();
+        }, 4000);
+        return;
+      }
+
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = speechSpeed;
+        const preferred =
+          voices.find(v => v.lang === "en-US" && /Google|Natural|Aria|Guy|Samantha/i.test(v.name)) ||
+          voices.find(v => v.lang === "en-US") ||
+          voices.find(v => v.lang === "en-GB") ||
+          voices[0];
+        if (preferred) utter.voice = preferred;
+
+        utter.onend = finish;
+        utter.onerror = finish;
+
+        const words = text.split(/\s+/).length;
+        const safetyMs = Math.max(2500, Math.round((words / 2.2) * 1000 / speechSpeed) + 1800);
+        speechSafetyTimer = setTimeout(finish, safetyMs);
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        finish();
+      }
+    }
+
+    /* =========================================================================
+       BRAUN LED AUDIO LEVEL METER (HTML5 CANVAS)
+       ========================================================================= */
+    const ledCanvas = document.getElementById("ledCanvas");
+    const ledCtx = ledCanvas.getContext("2d");
+    const BAR_COUNT = 28;
+    let barLevels = Array(BAR_COUNT).fill(0.08);
+    let ledPhase = 0;
+
+    function resizeLedCanvas() {
+      const parent = ledCanvas.parentElement;
+      if (!parent || parent.clientWidth === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      ledCanvas.width = parent.clientWidth * dpr;
+      ledCanvas.height = parent.clientHeight * dpr;
+      ledCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function animateLedMeter() {
+      const parent = ledCanvas.parentElement;
+      if (parent && parent.clientWidth > 0) {
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        ledCtx.clearRect(0, 0, w, h);
+
+        const isActiveAudio = phase === "playing" || phase === "replaying";
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const offColor = isDark ? "rgba(255,255,255,0.06)" : "rgba(24,24,27,0.08)";
+
+        ledPhase += isActiveAudio ? 0.22 : 0.05;
+        const segRows = 8;
+        const colW = w / BAR_COUNT;
+        const barW = Math.max(4, colW * 0.62);
+        const segH = (h - 24) / segRows;
+
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const centerDist = Math.abs(i - BAR_COUNT / 2) / (BAR_COUNT / 2);
+          const env = 1 - centerDist * 0.55;
+          const target = isActiveAudio
+            ? Math.min(1, (0.25 + Math.random() * 0.78) * env)
+            : (0.08 + Math.sin(ledPhase + i * 0.35) * 0.05);
+
+          barLevels[i] += (target - barLevels[i]) * (isActiveAudio ? 0.35 : 0.14);
+          const activeSegs = Math.round(barLevels[i] * segRows);
+          const x = i * colW + (colW - barW) / 2;
+
+          for (let r = 0; r < segRows; r++) {
+            const y = h - 12 - (r + 1) * segH + 2;
+            const lit = r < activeSegs;
+            if (!lit) {
+              ledCtx.fillStyle = offColor;
+            } else if (r >= 6) {
+              ledCtx.fillStyle = "#EA580C"; // Peak orange
+            } else if (r >= 4) {
+              ledCtx.fillStyle = "#F59E0B"; // Mid amber
+            } else {
+              ledCtx.fillStyle = "#059669"; // Base emerald
+            }
+            ledCtx.fillRect(x, y, barW, Math.max(2, segH - 3));
+          }
+        }
+      }
+      requestAnimationFrame(animateLedMeter);
+    }
+
+    /* =========================================================================
+       ROUND LIFECYCLE (PHASES 1 TO 5)
+       ========================================================================= */
+    function loadCall(idx) {
+      cancelSpeech();
+      stopTimer();
+      currentIdx = idx;
+      phase = "incoming";
+      confidence = 1;
+      replayUsedThisRound = false;
+      eliminatedOptions.clear();
+      finalPickedOption = null;
+
+      const call = CALLS[currentIdx];
+      const numStr = `#${String(currentIdx + 1).padStart(2, "0")}`;
+
+      document.getElementById("headerCallCounter").textContent = `${numStr} / ${CALLS.length}`;
+      document.getElementById("callIdBadge").textContent = `ÇAĞRI ${numStr}`;
+      document.getElementById("callerRoleText").textContent = call.caller;
+      document.getElementById("skillTagBadge").textContent = call.tag;
+      document.getElementById("unitStateText").textContent = "GELEN ÇAĞRI";
+      document.getElementById("incomingHeadline").textContent = `${teams[activeTeam].name}: Hat güven seviyenizi seçin ve çağrıyı açın`;
+
+      // Show Phase 1, hide others
+      document.getElementById("phase1Panel").classList.remove("hidden");
+      document.getElementById("activeAudioConsole").classList.add("hidden");
+      document.getElementById("activeAudioConsole").classList.remove("flex");
+      document.getElementById("optionsGrid").classList.add("hidden");
+      document.getElementById("optionsGrid").classList.remove("grid");
+      document.getElementById("analysisPanel").classList.add("hidden");
+      document.getElementById("analysisPanel").classList.remove("flex");
+      document.getElementById("stealBanner").classList.add("hidden");
+      document.getElementById("fallbackOverlay").classList.add("hidden");
+      document.getElementById("fallbackOverlay").classList.remove("flex");
+
+      selectConfidence(1);
+      renderScoreboard();
+    }
+
+    function selectConfidence(level) {
+      if (phase !== "incoming") return;
+      confidence = level;
+      const safeBtn = document.getElementById("betSafeBtn");
+      const riskBtn = document.getElementById("betRiskBtn");
+      const betBadge = document.getElementById("betBadge");
+
+      if (level === 1) {
+        safeBtn.style.borderColor = "var(--emerald)";
+        safeBtn.style.backgroundColor = "var(--emerald-soft)";
+        riskBtn.style.borderColor = "transparent";
+        riskBtn.style.backgroundColor = "var(--bg-well)";
+        betBadge.textContent = "GÜVENLİ HAT (1x)";
+        betBadge.style.color = "var(--emerald)";
+      } else {
+        riskBtn.style.borderColor = "var(--accent)";
+        riskBtn.style.backgroundColor = "var(--accent-soft)";
+        safeBtn.style.borderColor = "transparent";
+        safeBtn.style.backgroundColor = "var(--bg-well)";
+        betBadge.textContent = "RİSKLİ HAT (2x)";
+        betBadge.style.color = "var(--accent)";
+      }
+    }
+
+    function pickUpCall() {
+      if (phase !== "incoming") return;
+      phase = "playing";
+
+      document.getElementById("phase1Panel").classList.add("hidden");
+      document.getElementById("activeAudioConsole").classList.remove("hidden");
+      document.getElementById("activeAudioConsole").classList.add("flex");
+      document.getElementById("unitStateText").textContent = "HAT BAĞLANDI | DİNLEYİN";
+      document.getElementById("replayBtn").disabled = true;
+
+      timeLeft = 15.0;
+      maxTime = 15.0;
+      updateTimerUI();
+      resizeLedCanvas();
+
+      SFX.intercomRing();
+      setTimeout(() => {
+        if (phase !== "playing") return;
+        speakPrompt(CALLS[currentIdx].prompt, () => {
+          if (phase === "playing") {
+            enterResponsePhase();
+          }
+        });
+      }, 320);
+    }
+
+    function enterResponsePhase() {
+      phase = "responding";
+      timeLeft = 15.0;
+      maxTime = 15.0;
+      SFX.readyBeep();
+      document.getElementById("unitStateText").textContent = "YANIT BEKLENİYOR";
+      document.getElementById("timerLabel").textContent = "YANIT SÜRESİ";
+      document.getElementById("replayBtn").disabled = replayUsedThisRound;
+
+      const grid = document.getElementById("optionsGrid");
+      grid.classList.remove("hidden");
+      grid.classList.add("grid");
+      renderOptions(true);
+
+      lastTs = performance.now();
+      timerRaf = requestAnimationFrame(timerTick);
+    }
+
+    function replayAudioPenalty() {
+      if (phase !== "responding" || replayUsedThisRound) return;
+      stopTimer();
+      replayUsedThisRound = true;
+      phase = "replaying";
+      teams[activeTeam].score = Math.max(0, teams[activeTeam].score - 15);
+      renderScoreboard();
+
+      document.getElementById("replayBtn").disabled = true;
+      document.getElementById("unitStateText").textContent = "TEKRAR DİNLENİYOR (-15p)";
+      showToast(`${teams[activeTeam].name}: Tekrar dinleme (-15p)`);
+
+      speakPrompt(CALLS[currentIdx].prompt, () => {
+        if (phase === "replaying") {
+          phase = "responding";
+          document.getElementById("unitStateText").textContent = "YANIT BEKLENİYOR";
+          lastTs = performance.now();
+          timerRaf = requestAnimationFrame(timerTick);
+        }
+      });
+    }
+
+    function renderOptions(animate = false) {
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+      const call = CALLS[currentIdx];
+      const isAnalysis = phase === "analysis";
+
+      call.options.forEach((opt, i) => {
+        const isEliminated = eliminatedOptions.has(i);
+        const isCorrect = i === call.correct;
+        const disabled = isEliminated || isAnalysis || phase === "replaying" || phase === "playing";
+
+        const btn = document.createElement("button");
+        btn.id = `optBtn${i}`;
+        btn.disabled = disabled;
+        btn.onclick = () => handleOptionClick(i);
+
+        let cls = "hw-btn hw-card w-full text-left p-4 sm:p-5 rounded-xl flex items-start gap-3.5 ";
+        if (animate) cls += "opt-slide ";
+        if (!disabled) cls += "cursor-pointer hover:border-[var(--accent)] ";
+        else cls += "cursor-default ";
+
+        let borderStyle = "";
+        let bgStyle = "";
+
+        if (isAnalysis && isCorrect) {
+          borderStyle = "border-color: var(--emerald); border-width: 2px;";
+          bgStyle = "background-color: var(--emerald-soft);";
+        } else if (isEliminated) {
+          borderStyle = "border-color: var(--crimson); opacity: 0.72;";
+          bgStyle = "background-color: var(--crimson-soft);";
+        } else if (isAnalysis && !isCorrect) {
+          borderStyle = "opacity: 0.55;";
+        }
+
+        btn.className = cls;
+        btn.setAttribute("style", borderStyle + bgStyle);
+
+        const badgeStyle = (isAnalysis && isCorrect)
+          ? "background-color: var(--emerald); color: #FFFFFF;"
+          : isEliminated
+            ? "background-color: var(--crimson); color: #FFFFFF;"
+            : "background-color: var(--bg-well); color: var(--ink);";
+
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-lg font-mono-tech font-extrabold text-sm flex items-center justify-center shrink-0" style="${badgeStyle}">
+            ${LETTERS[i]}
+          </span>
+          <div class="flex-1 min-w-0 pt-0.5">
+            <p class="text-sm sm:text-base font-semibold text-ink leading-snug ${isEliminated ? "line-through opacity-75" : ""}">
+              ${opt.text}
+            </p>
+            ${(isEliminated || (isAnalysis && !isCorrect)) && opt.trap ? `
+              <div class="mt-2 inline-block font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded" style="background-color: var(--crimson-soft); color: var(--crimson);">
+                Tuzak: ${opt.trap}
+              </div>
+            ` : ""}
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleOptionClick(optIdx) {
+      if (phase !== "responding" && phase !== "steal") return;
+      if (eliminatedOptions.has(optIdx)) return;
+
+      const call = CALLS[currentIdx];
+      const isCorrect = optIdx === call.correct;
+
+      if (phase === "responding") {
+        stopTimer();
+        cancelSpeech();
+        const team = teams[activeTeam];
+        team.attempts++;
+
+        if (isCorrect) {
+          finalPickedOption = optIdx;
+          const pts = confidence === 2 ? 200 : 100;
+          team.score += pts;
+          team.correct++;
+          if (confidence === 2) team.riskWins++;
+          SFX.success();
+          enterAnalysis(true, `${team.name} +${pts} Puan Kazandı`, confidence === 2 ? "Riskli Hat Başarılı (2x)" : "Doğru Yanıt");
+        } else {
+          eliminatedOptions.add(optIdx);
+          if (confidence === 2) {
+            team.score = Math.max(0, team.score - 75);
+            showToast(`${team.name}: Riskli Hat cezası (-75p)`);
+          }
+          renderScoreboard();
+          SFX.wrong();
+
+          const btn = document.getElementById(`optBtn${optIdx}`);
+          if (btn) btn.classList.add("shake-wrong");
+
+          if (stealMode) {
+            enterStealPhase();
+          } else {
+            enterAnalysis(false, `${team.name} Yanlış Seçenek`, "Yanıt Hatalı");
+          }
+        }
+      } else if (phase === "steal") {
+        stopTimer();
+        const otherTeamKey = activeTeam === "A" ? "B" : "A";
+        const stealer = teams[otherTeamKey];
+        stealer.attempts++;
+
+        if (isCorrect) {
+          stealer.score += 75;
+          stealer.correct++;
+          stealer.steals++;
+          SFX.success();
+          enterAnalysis(true, `${stealer.name} Hattı Çaldı (+75 Puan)`, "Hat Çalma Başarılı");
+        } else {
+          eliminatedOptions.add(optIdx);
+          SFX.wrong();
+          enterAnalysis(false, `${stealer.name} Hattı Çalamadı (Ceza Yok)`, "Doğru Yanıt Bulunamadı");
+        }
+      }
+    }
+
+    function enterStealPhase() {
+      phase = "steal";
+      timeLeft = 7.0;
+      maxTime = 7.0;
+      const otherTeamKey = activeTeam === "A" ? "B" : "A";
+
+      document.getElementById("replayBtn").disabled = true;
+      document.getElementById("unitStateText").textContent = "HATTI ÇAL PENCERESİ";
+      document.getElementById("timerLabel").textContent = `HATTI ÇAL: ${teams[otherTeamKey].name}`;
+
+      const banner = document.getElementById("stealBanner");
+      document.getElementById("stealBannerText").textContent = `HATTI ÇAL! ${teams[otherTeamKey].name} için 7 saniye! (+75 Bonus)`;
+      banner.classList.remove("hidden");
+
+      SFX.stealAlert();
+      renderOptions();
+      updateTimerUI();
+
+      lastTs = performance.now();
+      timerRaf = requestAnimationFrame(timerTick);
+    }
+
+    function handleTimeout() {
+      stopTimer();
+      cancelSpeech();
+
+      if (phase === "responding") {
+        const team = teams[activeTeam];
+        team.attempts++;
+        if (confidence === 2) {
+          team.score = Math.max(0, team.score - 75);
+          showToast(`${team.name}: Süre doldu, Riskli Hat cezası (-75p)`);
+        }
+        renderScoreboard();
+        SFX.wrong();
+        if (stealMode) {
+          enterStealPhase();
+        } else {
+          enterAnalysis(false, `${team.name} için Süre Doldu`, "Süre Doldu");
+        }
+      } else if (phase === "steal") {
+        SFX.wrong();
+        enterAnalysis(false, "Çalma Süresi Doldu", "Doğru Yanıt Bulunamadı");
+      }
+    }
+
+    function enterAnalysis(isPositive, subtitleText, titleText) {
+      phase = "analysis";
+      document.getElementById("stealBanner").classList.add("hidden");
+      document.getElementById("replayBtn").disabled = true;
+      document.getElementById("unitStateText").textContent = "ÇAĞRI ANALİZİ";
+
+      const call = CALLS[currentIdx];
+      const iconBox = document.getElementById("anIconBox");
+      const titleEl = document.getElementById("anTitle");
+      const subEl = document.getElementById("anSubtitle");
+
+      titleEl.textContent = titleText;
+      subEl.textContent = subtitleText;
+
+      if (isPositive) {
+        iconBox.style.backgroundColor = "var(--emerald-soft)";
+        iconBox.style.color = "var(--emerald)";
+        iconBox.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>`;
+        subEl.style.color = "var(--emerald)";
+      } else {
+        iconBox.style.backgroundColor = "var(--crimson-soft)";
+        iconBox.style.color = "var(--crimson)";
+        iconBox.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>`;
+        subEl.style.color = "var(--crimson)";
+      }
+
+      document.getElementById("anTranscript").textContent = `"${call.prompt}"`;
+      document.getElementById("anNoteTR").textContent = call.analysis;
+      document.getElementById("nextCallBtnText").textContent =
+        currentIdx >= CALLS.length - 1 ? "Sonuçları Gör (Enter)" : "Sıradaki Çağrı (Enter / N)";
+
+      renderScoreboard();
+      renderOptions();
+
+      const panel = document.getElementById("analysisPanel");
+      panel.classList.remove("hidden");
+      panel.classList.add("flex");
+    }
+
+    function freeReplayTranscript() {
+      const prevFallback = fallbackSubtitle;
+      fallbackSubtitle = false;
+      speakPrompt(CALLS[currentIdx].prompt, null);
+      fallbackSubtitle = prevFallback;
+    }
+
+    function nextCall() {
+      cancelSpeech();
+      if (currentIdx >= CALLS.length - 1) {
+        showVictory();
+        return;
+      }
+      activeTeam = activeTeam === "A" ? "B" : "A";
+      loadCall(currentIdx + 1);
+    }
+
+    /* =========================================================================
+       TIMER LOOP
+       ========================================================================= */
+    function stopTimer() {
+      if (timerRaf) {
+        cancelAnimationFrame(timerRaf);
+        timerRaf = null;
+      }
+    }
+
+    function timerTick(now) {
+      if (phase !== "responding" && phase !== "steal") return;
+      const dt = (now - lastTs) / 1000;
+      lastTs = now;
+      timeLeft = Math.max(0, timeLeft - dt);
+      updateTimerUI();
+
+      if (timeLeft <= 0) {
+        handleTimeout();
+        return;
+      }
+      timerRaf = requestAnimationFrame(timerTick);
+    }
+
+    function updateTimerUI() {
+      const digits = document.getElementById("timerDigits");
+      const bar = document.getElementById("timerBar");
+      const pct = maxTime > 0 ? Math.max(0, Math.min(100, (timeLeft / maxTime) * 100)) : 0;
+
+      digits.textContent = `${timeLeft.toFixed(1)}s`;
+      bar.style.width = `${pct}%`;
+
+      if (phase === "steal") {
+        bar.style.backgroundColor = "var(--accent)";
+        document.getElementById("stealTimerBadge").textContent = `${timeLeft.toFixed(1)}s`;
+      } else if (timeLeft <= 4.0) {
+        bar.style.backgroundColor = "var(--crimson)";
+      } else if (timeLeft <= 8.0) {
+        bar.style.backgroundColor = "var(--amber)";
+      } else {
+        bar.style.backgroundColor = "var(--emerald)";
+      }
+    }
+
+    /* =========================================================================
+       SCOREBOARD, CONTROLS & VICTORY SCREEN
+       ========================================================================= */
+    function renderScoreboard() {
+      ["A", "B"].forEach(t => {
+        const team = teams[t];
+        const isActive = activeTeam === t;
+        document.getElementById(`scoreTeam${t}`).textContent = team.score;
+        if (!isEditingName) {
+          document.getElementById(`nameTeam${t}`).textContent = team.name;
+        }
+        const card = document.getElementById(`cardTeam${t}`);
+        const led = document.getElementById(`ledTeam${t}`);
+        const st = document.getElementById(`statusTeam${t}`);
+
+        if (isActive) {
+          card.style.borderColor = "var(--accent)";
+          led.style.backgroundColor = "var(--accent)";
+          st.textContent = "AKTİF HAT";
+          st.style.color = "var(--accent)";
+        } else {
+          card.style.borderColor = "transparent";
+          led.style.backgroundColor = "var(--border-strong)";
+          st.textContent = "BEKLEMEDE";
+          st.style.color = "var(--ink-muted)";
+        }
+      });
+    }
+
+    function setActiveTeam(t) {
+      activeTeam = t;
+      renderScoreboard();
+      if (phase === "incoming") {
+        document.getElementById("incomingHeadline").textContent = `${teams[activeTeam].name}: Hat güven seviyenizi seçin ve çağrıyı açın`;
+      }
+    }
+
+    function manualSwitchTeam() {
+      setActiveTeam(activeTeam === "A" ? "B" : "A");
+      showToast(`Aktif hat: ${teams[activeTeam].name}`);
+    }
+
+    function editTeamName(e, t) {
+      e.stopPropagation();
+      const span = document.getElementById(`nameTeam${t}`);
+      if (span.querySelector("input")) return;
+      isEditingName = true;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = teams[t].name;
+      input.maxLength = 18;
+      input.className = "hw-well rounded px-1.5 py-0.5 text-xs font-bold text-ink w-28 focus:outline-none";
+
+      const save = () => {
+        const val = input.value.trim();
+        teams[t].name = val || (t === "A" ? "Takım A" : "Takım B");
+        span.textContent = teams[t].name;
+        isEditingName = false;
+        renderScoreboard();
+        if (phase === "incoming") {
+          document.getElementById("incomingHeadline").textContent = `${teams[activeTeam].name}: Hat güven seviyenizi seçin ve çağrıyı açın`;
+        }
+      };
+
+      input.onblur = save;
+      input.onkeydown = (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); input.blur(); }
+        if (ev.key === "Escape") { input.value = teams[t].name; input.blur(); }
+      };
+
+      span.textContent = "";
+      span.appendChild(input);
+      input.focus();
+      input.select();
+    }
+
+    function setSpeed(rate) {
+      speechSpeed = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => {
+        const active = parseFloat(b.dataset.speed) === rate;
+        b.style.backgroundColor = active ? "var(--bg-card)" : "transparent";
+        b.style.color = active ? "var(--accent)" : "var(--ink-sub)";
+      });
+      showToast(`Konuşma hızı: ${rate}x`);
+    }
+
+    function toggleStealMode() {
+      stealMode = !stealMode;
+      document.getElementById("stealModeLabel").textContent = stealMode ? "Çalma Modu: Açık" : "Çalma Modu: Kapalı";
+      document.getElementById("stealDot").style.backgroundColor = stealMode ? "var(--accent)" : "var(--border-strong)";
+      showToast(stealMode ? "HATTI ÇAL modu aktif." : "HATTI ÇAL modu kapatıldı.");
+    }
+
+    function toggleFallbackMode() {
+      fallbackSubtitle = !fallbackSubtitle;
+      document.getElementById("fallbackLabel").textContent = fallbackSubtitle ? "Ses Yoksa Altyazı: Açık" : "Ses Yoksa Altyazı: Kapalı";
+      document.getElementById("fallbackDot").style.backgroundColor = fallbackSubtitle ? "var(--emerald)" : "var(--border-strong)";
+      showToast(fallbackSubtitle ? "4 saniyelik yedek altyazı modu açık." : "Normal sesli dinleme modu açık.");
+    }
+
+    function toggleSfx() {
+      sfxOn = !sfxOn;
+      document.getElementById("sfxOnIcon").classList.toggle("hidden", !sfxOn);
+      document.getElementById("sfxOffIcon").classList.toggle("hidden", sfxOn);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isLight = root.getAttribute("data-theme") === "light";
+      root.setAttribute("data-theme", isLight ? "dark" : "light");
+      document.getElementById("moonIcon").classList.toggle("hidden", isLight);
+      document.getElementById("sunIcon").classList.toggle("hidden", !isLight);
+    }
+
+    function showVictory() {
+      phase = "victory";
+      const winner = document.getElementById("vicWinner");
+      if (teams.A.score > teams.B.score) winner.textContent = `${teams.A.name} Kazandı`;
+      else if (teams.B.score > teams.A.score) winner.textContent = `${teams.B.name} Kazandı`;
+      else winner.textContent = "Berabere";
+
+      ["A", "B"].forEach(t => {
+        const tm = teams[t];
+        const acc = tm.attempts > 0 ? Math.round((tm.correct / tm.attempts) * 100) : 0;
+        document.getElementById(`vicName${t}`).textContent = tm.name;
+        document.getElementById(`vicScore${t}`).textContent = tm.score;
+        document.getElementById(`vicAcc${t}`).textContent = `${acc}%`;
+        document.getElementById(`vicSteals${t}`).textContent = tm.steals;
+        document.getElementById(`vicRisk${t}`).textContent = tm.riskWins;
+      });
+
+      const m = document.getElementById("victoryModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function restartGame() {
+      cancelSpeech();
+      stopTimer();
+      teams.A = { ...teams.A, score: 0, attempts: 0, correct: 0, steals: 0, riskWins: 0 };
+      teams.B = { ...teams.B, score: 0, attempts: 0, correct: 0, steals: 0, riskWins: 0 };
+      activeTeam = "A";
+      document.getElementById("victoryModal").classList.add("hidden");
+      document.getElementById("victoryModal").classList.remove("flex");
+      loadCall(0);
+      showToast("Oyun sıfırlandı.");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-2");
+      t.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add("opacity-0", "translate-y-2");
+        t.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS & INIT
+       ========================================================================= */
+    window.addEventListener("keydown", (e) => {
+      if (isEditingName || phase === "victory") return;
+      const k = e.key.toLowerCase();
+
+      if (phase === "incoming") {
+        if (e.code === "Space") {
+          e.preventDefault();
+          pickUpCall();
+        }
+        return;
+      }
+
+      if (phase === "responding" || phase === "steal") {
+        if (k === "1" || k === "a") handleOptionClick(0);
+        else if (k === "2" || k === "b") handleOptionClick(1);
+        else if (k === "3" || k === "c") handleOptionClick(2);
+        else if (k === "4" || k === "d") handleOptionClick(3);
+        else if (k === "r" && phase === "responding") {
+          e.preventDefault();
+          replayAudioPenalty();
+        }
+        return;
+      }
+
+      if (phase === "analysis") {
+        if (e.key === "Enter" || k === "n" || e.code === "Space") {
+          e.preventDefault();
+          nextCall();
+        }
+      }
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    }
+
+    window.addEventListener("resize", resizeLedCanvas);
+    window.onload = function () {
+      initVoices();
+      loadCall(0);
+      requestAnimationFrame(animateLedMeter);
+    };
+  </script>
+</body>
+</html>
