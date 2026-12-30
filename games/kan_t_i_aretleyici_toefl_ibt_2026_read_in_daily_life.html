@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanıt İşaretleyici: TOEFL iBT 2026 Read in Daily Life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-desk: #F4F5F7;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-hover: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #111827;
+      --ink-sub: #4B5563;
+      --ink-muted: #6B7280;
+      --hl-yellow: #FACC15;
+      --hl-soft: #FEF08A;
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --crimson: #EF4444;
+      --crimson-soft: rgba(239, 68, 68, 0.1);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --doc-bg: #FFFFFF;
+      --doc-subtle: #F8FAFC;
+      --doc-border: #E2E8F0;
+      --doc-ink: #111827;
+      --doc-sub: #475569;
+      --shadow-panel: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg-desk: #0D1015;
+      --bg-panel: #151921;
+      --bg-subtle: #1B212C;
+      --bg-hover: #212836;
+      --border: #232A36;
+      --border-strong: #333D4E;
+      --ink: #F1F5F9;
+      --ink-sub: #94A3B8;
+      --ink-muted: #64748B;
+      --hl-yellow: #FACC15;
+      --hl-soft: rgba(250, 204, 21, 0.28);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --crimson: #EF4444;
+      --crimson-soft: rgba(239, 68, 68, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --doc-bg: #181D26;
+      --doc-subtle: #1F2632;
+      --doc-border: #2B3444;
+      --doc-ink: #F1F5F9;
+      --doc-sub: #CBD5E1;
+      --shadow-panel: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-desk);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .font-doc {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .ui-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-panel);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ui-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .doc-surface {
+      background-color: var(--doc-bg);
+      border: 1px solid var(--doc-border);
+      color: var(--doc-ink);
+    }
+
+    /* Clickable Evidence Segment */
+    .evidence-seg {
+      position: relative;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, opacity 0.2s ease;
+    }
+    .evidence-seg:hover:not(.seg-locked):not(.seg-correct):not(.seg-timeout) {
+      border-color: rgba(250, 204, 21, 0.85);
+      background-color: rgba(254, 240, 138, 0.26);
+    }
+    [data-theme="dark"] .evidence-seg:hover:not(.seg-locked):not(.seg-correct):not(.seg-timeout) {
+      background-color: rgba(250, 204, 21, 0.12);
+    }
+
+    /* Fluorescent Highlighter Pen Sweep Animation */
+    .seg-correct,
+    .seg-timeout {
+      cursor: default;
+      overflow: hidden;
+      border-color: #EAB308 !important;
+    }
+    .seg-correct::before,
+    .seg-timeout::before {
+      content: "";
+      position: absolute;
+      inset: -2px -4px;
+      background: linear-gradient(96deg, rgba(254, 240, 138, 0.88) 0%, rgba(217, 249, 157, 0.88) 55%, rgba(250, 204, 21, 0.82) 100%);
+      transform-origin: left center;
+      transform: scaleX(0) skewX(-6deg);
+      animation: markerSweep 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 0;
+      border-radius: 6px;
+    }
+    [data-theme="dark"] .seg-correct::before,
+    [data-theme="dark"] .seg-timeout::before {
+      background: linear-gradient(96deg, rgba(250, 204, 21, 0.38) 0%, rgba(163, 230, 53, 0.34) 60%, rgba(250, 204, 21, 0.42) 100%);
+    }
+    .seg-timeout::before {
+      background: linear-gradient(96deg, rgba(253, 230, 138, 0.85) 0%, rgba(251, 191, 36, 0.65) 100%);
+    }
+    .seg-correct > *,
+    .seg-timeout > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes markerSweep {
+      0% { transform: scaleX(0) skewX(-6deg); }
+      100% { transform: scaleX(1) skewX(-6deg); }
+    }
+
+    /* Wrong / Eliminated Segment */
+    .seg-locked {
+      cursor: not-allowed;
+      background-color: var(--crimson-soft) !important;
+      border-color: rgba(239, 68, 68, 0.45) !important;
+      opacity: 0.68;
+    }
+    .seg-locked .seg-text-strike {
+      text-decoration: line-through;
+      text-decoration-color: rgba(239, 68, 68, 0.75);
+    }
+
+    .seg-hint-locked {
+      cursor: not-allowed;
+      opacity: 0.42;
+      border-color: var(--border) !important;
+      background-color: var(--bg-subtle) !important;
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-wrong {
+      animation: wrongShake 0.34s ease-in-out;
+    }
+
+    /* Timer Red Flash */
+    @keyframes timerFlashRed {
+      0% { background-color: rgba(239, 68, 68, 0.25); border-color: #EF4444; }
+      100% { background-color: var(--bg-subtle); border-color: var(--border); }
+    }
+    .timer-flash {
+      animation: timerFlashRed 0.55s ease-out;
+    }
+
+    /* Floating -5 sn Penalty */
+    @keyframes floatPenalty {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -36px) scale(1.15); }
+    }
+    .penalty-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatPenalty 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Warning pulse under 10s */
+    @keyframes urgentPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .timer-urgent {
+      animation: urgentPulse 0.8s ease-in-out infinite;
+    }
+
+    /* Tactile Button */
+    .btn-press {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-press:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    /* Clean Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-desk); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased">
+
+  <!-- Particle Celebration Canvas -->
+  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- COMPACT TOP HEADER BAR -->
+  <header class="w-full ui-panel border-x-0 border-t-0 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- App Title + Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background-color: #FEF08A; color: #111827; border: 1px solid #EAB308;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l-6 6v3h9l3-3" />
+            <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-none">Kanıt İşaretleyici</h1>
+            <span class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded ui-subtle" style="color: var(--ink-sub);">
+              Read in Daily Life
+            </span>
+          </div>
+          <p class="font-mono-tech text-[10px] font-semibold tracking-wider mt-1" style="color: var(--ink-muted);">
+            TOEFL iBT 2026 | HIZLI TARAMA (SCANNING)
+          </p>
+        </div>
+      </div>
+
+      <!-- Editable Team A vs Team B Score Cards -->
+      <div class="flex items-center gap-2">
+        <!-- Team A -->
+        <div id="teamACard" onclick="setActiveTeam('A')" class="cursor-pointer flex items-center gap-2.5 px-3 py-1.5 rounded-xl border-2 transition" style="border-color: var(--emerald); background-color: var(--emerald-soft);">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="teamAName" onclick="editTeamName(event, 'A')" title="İsmi düzenlemek için tıklayın" class="text-xs font-extrabold uppercase tracking-wider hover:underline cursor-text truncate">Takım A</span>
+              <span id="teamAStreak" class="hidden font-mono-tech text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#10B981] text-white">x1.25</span>
+            </div>
+            <div id="teamAScore" class="font-mono-tech text-lg font-extrabold leading-tight tabular-nums">0</div>
+          </div>
+        </div>
+
+        <span class="font-mono-tech text-[10px] font-bold" style="color: var(--ink-muted);">VS</span>
+
+        <!-- Team B -->
+        <div id="teamBCard" onclick="setActiveTeam('B')" class="cursor-pointer flex items-center gap-2.5 px-3 py-1.5 rounded-xl border-2 border-transparent ui-subtle hover:border-[var(--border-strong)] transition">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="teamBName" onclick="editTeamName(event, 'B')" title="İsmi düzenlemek için tıklayın" class="text-xs font-extrabold uppercase tracking-wider hover:underline cursor-text truncate">Takım B</span>
+              <span id="teamBStreak" class="hidden font-mono-tech text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#F59E0B] text-white">x1.25</span>
+            </div>
+            <div id="teamBScore" class="font-mono-tech text-lg font-extrabold leading-tight tabular-nums">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Document List, Timer Presets, Sound, Theme, Finish -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="openDocPicker()" class="btn-press px-3 py-1.5 rounded-lg ui-subtle hover:border-[var(--border-strong)] font-mono-tech text-xs font-bold flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" style="color: var(--ink-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span id="roundCounterText">1 / 12</span>
+        </button>
+
+        <!-- Timer Presets -->
+        <div class="inline-flex items-center p-0.5 rounded-lg ui-subtle font-mono-tech text-[11px] font-bold">
+          <button onclick="setTimerPreset(30)" data-sec="30" class="preset-btn px-2 py-1 rounded transition" style="color: var(--ink-sub);">30sn</button>
+          <button onclick="setTimerPreset(45)" data-sec="45" class="preset-btn px-2 py-1 rounded transition" style="background-color: var(--bg-panel); color: var(--ink);">45sn</button>
+          <button onclick="setTimerPreset(60)" data-sec="60" class="preset-btn px-2 py-1 rounded transition" style="color: var(--ink-sub);">60sn</button>
+        </div>
+
+        <button onclick="toggleSound()" title="Ses Efektleri" class="btn-press p-2 rounded-lg ui-subtle hover:border-[var(--border-strong)]">
+          <svg id="soundOnIcon" class="w-4 h-4 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="soundOffIcon" class="w-4 h-4 hidden" style="color: var(--ink-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button onclick="toggleTheme()" title="Tema Değiştir (Açık / Koyu)" class="btn-press p-2 rounded-lg ui-subtle hover:border-[var(--border-strong)]">
+          <svg id="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="sunIcon" class="w-4 h-4 hidden text-[#F59E0B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <button onclick="showVictoryScreen()" class="btn-press px-3 py-1.5 rounded-lg ui-subtle hover:border-[#EF4444] text-xs font-bold" style="color: var(--ink-sub);">
+          Oyunu Bitir
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN 16:9 SPLIT STAGE (62% Left Document / 38% Right Mission Panel) -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 lg:p-5 grid grid-cols-1 lg:grid-cols-[1.62fr_1fr] gap-5 items-start">
+
+    <!-- LEFT STAGE: REALISTIC DOCUMENT CONTAINER -->
+    <section class="ui-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b" style="border-color: var(--border);">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#EAB308]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span class="font-mono-tech text-[11px] font-bold uppercase tracking-wider" style="color: var(--ink-sub);">
+            BELGEYİ TARA VE KANIT SATIRINA TIKLA
+          </span>
+        </div>
+        <span id="docClickHint" class="font-mono-tech text-[11px] font-semibold" style="color: var(--ink-muted);">
+          Yanlış satır: -5 sn
+        </span>
+      </div>
+
+      <!-- Dynamic Document Mount -->
+      <div id="documentStage" class="font-doc w-full">
+        <!-- Rendered by template engine -->
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: MISSION / QUESTION CONTROL PANEL -->
+    <aside class="ui-panel rounded-2xl p-5 flex flex-col gap-4 lg:sticky lg:top-20">
+
+      <!-- Category & Difficulty Badges -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2">
+          <span id="categoryIconSlot" class="w-7 h-7 rounded-lg ui-subtle flex items-center justify-center" style="color: var(--ink);"></span>
+          <span id="categoryBadge" class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+            MESAJLAŞMA
+          </span>
+        </div>
+        <span id="difficultyBadge" class="font-mono-tech text-[11px] font-bold px-2.5 py-1 rounded-md ui-subtle" style="color: var(--ink-sub);">
+          B1
+        </span>
+      </div>
+
+      <!-- Large Question Box -->
+      <div class="p-4 sm:p-5 rounded-xl ui-subtle flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-tech text-[10px] font-extrabold uppercase tracking-widest text-[#10B981]">
+            TARAMA GÖREVİ (SORU)
+          </span>
+          <span id="turnIndicatorBadge" class="font-mono-tech text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#10B981]/15 text-[#10B981]">
+            SIRA: TAKIM A
+          </span>
+        </div>
+
+        <h2 id="questionText" class="text-lg sm:text-xl font-extrabold leading-snug">
+          <!-- Question loaded dynamically -->
+        </h2>
+
+        <!-- Optional Turkish Mini-Glossary Toggle -->
+        <div class="pt-2 border-t" style="border-color: var(--border);">
+          <button onclick="toggleGlossary()" class="text-xs font-bold flex items-center gap-1.5 hover:underline" style="color: var(--ink-sub);">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span id="glossaryToggleLabel">Soru İpucu (Kelime Desteği)</span>
+          </button>
+          <p id="glossaryText" class="hidden text-xs mt-1.5 leading-relaxed" style="color: var(--ink-sub);"></p>
+        </div>
+      </div>
+
+      <!-- Countdown Timer Box -->
+      <div id="timerBox" class="p-4 rounded-xl ui-subtle flex flex-col gap-2.5 transition-colors">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4" style="color: var(--ink-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span id="timerStatusLabel" class="font-mono-tech text-[11px] font-bold uppercase tracking-wider" style="color: var(--ink-sub);">
+              HAZIR
+            </span>
+          </div>
+          <span id="timerDisplay" class="font-mono-tech text-3xl font-extrabold tabular-nums leading-none">
+            45.0s
+          </span>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--border);">
+          <div id="timerBar" class="h-full bg-[#10B981] transition-none" style="width: 100%;"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="startPauseBtn" onclick="toggleTimer()" class="btn-press py-2.5 px-3 rounded-lg bg-[#111827] hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+            <svg id="playSvg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+            <svg id="pauseSvg" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+            <span id="startPauseLabel">Turu Başlat (Space)</span>
+          </button>
+
+          <button id="hintBtn" onclick="useEliminationHint()" class="btn-press py-2.5 px-3 rounded-lg ui-panel hover:border-[#F59E0B] font-bold text-xs flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-3.5 h-3.5 text-[#F59E0B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" /><path d="M9 21h6" />
+            </svg>
+            <span>Eleme İpucu (-25p)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Round Analysis Drawer (Revealed after Correct or Timeout) -->
+      <div id="analysisBox" class="hidden p-4 rounded-xl border-2 flex-col gap-3" style="border-color: var(--emerald); background-color: var(--bg-subtle);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="analysisIcon" class="w-7 h-7 rounded-lg bg-[#10B981]/15 text-[#10B981] flex items-center justify-center shrink-0"></span>
+            <div>
+              <h3 id="analysisTitle" class="text-sm font-extrabold leading-tight">Kanıt Bulundu!</h3>
+              <p id="analysisSub" class="font-mono-tech text-[11px] font-bold text-[#10B981]">Takım A +150 Puan</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="scoreBreakdown" class="flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px] font-bold"></div>
+
+        <div class="p-3 rounded-lg ui-panel border-l-4" style="border-left-color: #EAB308;">
+          <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider mb-1" style="color: var(--ink-muted);">
+            TOEFL TARAMA NOTU
+          </div>
+          <p id="analysisNoteTR" class="text-xs leading-relaxed"></p>
+        </div>
+
+        <button onclick="nextDocument()" class="btn-press w-full py-3 rounded-xl bg-[#10B981] hover:opacity-95 text-white font-extrabold text-sm flex items-center justify-center gap-2">
+          <span id="nextDocBtnText">Sonraki Belge (Enter / N)</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Footer Shortcuts -->
+      <div class="pt-2 border-t flex items-center justify-between font-mono-tech text-[10px]" style="border-color: var(--border); color: var(--ink-muted);">
+        <span>[Space] Süre | [H] İpucu | [N] Sonraki</span>
+        <button onclick="restartCurrentRound()" class="hover:underline font-bold">Turu Yenile</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- BELGE LİSTESİ (DOCUMENT PICKER MODAL) -->
+  <div id="docPickerModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/65 p-4">
+    <div class="ui-panel rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+        <div>
+          <h3 class="text-base font-extrabold">Belge Listesi (12 TOEFL Görevi)</h3>
+          <p class="text-xs" style="color: var(--ink-sub);">İstediğiniz belgeye tıklayarak doğrudan o tura geçebilirsiniz.</p>
+        </div>
+        <button onclick="closeDocPicker()" class="p-1.5 rounded-lg ui-subtle hover:border-[var(--border-strong)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div id="docPickerGrid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- VICTORY SUMMARY MODAL -->
+  <div id="victoryModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 p-4">
+    <div class="ui-panel rounded-2xl max-w-lg w-full p-6 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#FEF08A] text-[#111827] border border-[#EAB308] flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+      </div>
+      <div class="font-mono-tech text-xs font-bold uppercase tracking-widest" style="color: var(--ink-muted);">
+        TARAMA GÖREVİ TAMAMLANDI
+      </div>
+      <h2 id="vicWinner" class="text-2xl font-extrabold mt-1">Takım A Kazandı</h2>
+
+      <div class="grid grid-cols-2 gap-3 my-5 text-left">
+        <div class="p-4 rounded-xl ui-subtle">
+          <div id="vicNameA" class="font-mono-tech text-xs font-extrabold uppercase text-[#10B981]">Takım A</div>
+          <div id="vicScoreA" class="font-mono-tech text-3xl font-extrabold mt-1">0</div>
+          <div class="font-mono-tech text-[11px] mt-1.5" style="color: var(--ink-sub);">Doğruluk: <strong id="vicAccA">0%</strong></div>
+        </div>
+        <div class="p-4 rounded-xl ui-subtle">
+          <div id="vicNameB" class="font-mono-tech text-xs font-extrabold uppercase text-[#F59E0B]">Takım B</div>
+          <div id="vicScoreB" class="font-mono-tech text-3xl font-extrabold mt-1">0</div>
+          <div class="font-mono-tech text-[11px] mt-1.5" style="color: var(--ink-sub);">Doğruluk: <strong id="vicAccB">0%</strong></div>
+        </div>
+      </div>
+
+      <button onclick="resetFullGame()" class="btn-press w-full py-3 rounded-xl bg-[#111827] hover:opacity-90 text-white font-extrabold text-sm">
+        Yeni Oyun
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl ui-panel font-semibold text-xs shadow-xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"></div>
+
+  <script>
+    /* =========================================================================
+       CATEGORY SVG ICONS
+       ========================================================================= */
+    const CAT_ICONS = {
+      sms: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      email: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+      flyer: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>`,
+      schedule: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+      notice: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
+    };
+
+    /* =========================================================================
+       12 AUTHENTIC TOEFL iBT 2026 "READ IN DAILY LIFE" DOCUMENTS
+       ========================================================================= */
+    const DOCUMENTS = [
+      {
+        id: 1, type: "sms", categoryLabel: "MESAJLAŞMA", difficulty: "B1",
+        title: "Biology Lab Group Chat",
+        question: "Where will the group actually meet to work on their project?",
+        glossary: "actually = gerçekte / son karara göre, reserved = ayırttı",
+        correctId: "s3",
+        analysis: "Öğrenciler genellikle ilk geçen mekanı ('library') veya ikinci öneriyi ('cafeteria') işaretler; oysa TOEFL mesajlaşma sorularında kararın değiştiği son onay mesajı taranmalıdır.",
+        meta: { groupName: "Bio Lab Team (3)", subtitle: "Maya, Leo, Sam" },
+        segments: [
+          { id: "s0", sender: "Maya", side: "left", time: "14:02", text: "Hey everyone, are we still meeting at the main library at 3:00 PM today?" },
+          { id: "s1", sender: "Sam", side: "left", time: "14:04", text: "Bad news: all the library study rooms are booked for a debate tournament." },
+          { id: "s2", sender: "Maya", side: "left", time: "14:05", text: "Oh no! Should we just grab a big table in the cafeteria instead?" },
+          { id: "s3", sender: "Leo", side: "right", time: "14:07", text: "The cafeteria is way too loud. I just reserved Lab Room 204 for us at 4:15 PM instead." },
+          { id: "s4", sender: "Maya", side: "left", time: "14:08", text: "Awesome, thanks Leo! Do we all need to bring our laptops?" },
+          { id: "s5", sender: "Sam", side: "left", time: "14:10", text: "Only one laptop is needed since I already printed all the data charts." },
+          { id: "s6", sender: "Leo", side: "right", time: "14:11", text: "Sounds good. Please remember to bring your lab coats just in case." }
+        ]
+      },
+      {
+        id: 2, type: "email", categoryLabel: "KAMPÜS E-POSTASI", difficulty: "B1",
+        title: "Library Book Hold Notice",
+        question: "By what deadline must the student pick up the reserved book?",
+        glossary: "deadline = son tarih, pick up = teslim almak, high demand = yoğun talep",
+        correctId: "s2",
+        analysis: "'Normally held for 7 days' genel kuraldır; ancak 'however' bağlacıyla gelen istisna (Perşembe 17:00) gerçek son teslim tarihini verir.",
+        meta: {
+          from: "Central Campus Library <circulation@northwood.edu>",
+          to: "student.account@northwood.edu",
+          date: "Tuesday, Oct 14 | 09:15 AM",
+          subject: "Action Required: Reserved Item Ready",
+          attachment: "Hold_Receipt_408.pdf"
+        },
+        segments: [
+          { id: "s0", text: "Your requested book, Introduction to Modern Psychology, is now ready at the main front desk." },
+          { id: "s1", text: "Reserved items are normally held on the shelf for seven full days after notification." },
+          { id: "s2", text: "However, because of high demand during midterm week, this copy will only be held until Thursday at 5:00 PM." },
+          { id: "s3", text: "Please note that the Central Campus Library closes at 9:00 PM on weekdays." },
+          { id: "s4", text: "You must present your valid Student ID card at the desk to check out the item." },
+          { id: "s5", text: "Late returns are subject to a standard fine of $2 per day." },
+          { id: "s6", text: "Unfortunately, a digital e-book copy of this title is not currently available." }
+        ]
+      },
+      {
+        id: 3, type: "flyer", categoryLabel: "KULÜP AFİŞİ", difficulty: "B1",
+        title: "Autumn Photo Walk",
+        question: "Who does NOT have to pay the $5 fee for the photo walk?",
+        glossary: "fee = ücret, entry = giriş, joined = üye oldu",
+        correctId: "s3",
+        analysis: "Ücret satırında ($5) hemen durmak yerine, muafiyet veya indirim koşulunun yazıldığı alt satırı taramak gerekir.",
+        meta: {
+          club: "CAMPUS PHOTOGRAPHY CLUB",
+          headline: "AUTUMN PHOTO WALK",
+          ribbon: "SATURDAY, OCT 18 | 9:30 AM"
+        },
+        segments: [
+          { id: "s0", label: "LOCATION", text: "Meet at the Botanical Gardens East Entrance. Open to all university students." },
+          { id: "s1", label: "EQUIPMENT", text: "Professional DSLR cameras are NOT required; smartphones are completely welcome." },
+          { id: "s2", label: "ENTRY FEE", text: "A $5 entry fee covers round-trip charter bus transportation from campus." },
+          { id: "s3", label: "MEMBER DISCOUNT", text: "Admission is completely free for students who joined the club before October 1." },
+          { id: "s4", label: "FOOD & DRINK", text: "Lunch is not provided during the walk, so please pack your own water and snacks." },
+          { id: "s5", label: "WEATHER", text: "In case of heavy rain, the event will move to Sunday, October 19 at the same time." },
+          { id: "s6", label: "REGISTRATION", text: "Sign up in person at Student Center Desk B no later than Thursday afternoon." }
+        ]
+      },
+      {
+        id: 4, type: "schedule", categoryLabel: "SINAV TAKVİMİ", difficulty: "B1-B2",
+        title: "Midterm Exam Room Changes",
+        question: "Why was the History 101 exam moved to a different location?",
+        glossary: "location = yer/mekan, heating repair = ısıtma onarımı",
+        correctId: "s0",
+        analysis: "Tablo taramasında önce ders kodunu (HIST 101) sabitleyip satırın sonundaki neden ifadesine odaklanmak zaman kazandırır.",
+        meta: {
+          header: "OFFICE OF ACADEMIC AFFAIRS",
+          title: "MIDTERM EXAM ROOM UPDATES (WEEK 8)",
+          columns: ["Course", "Time", "Room & Status Notes"]
+        },
+        segments: [
+          { id: "s0", isRow: true, col1: "HIST 101", col2: "Mon 09:00", col3: "Moved from Hall A to Hall C due to heating repair" },
+          { id: "s1", isRow: true, col1: "MATH 202", col2: "Mon 11:00", col3: "Science Bldg 105 (No change; calculators allowed)" },
+          { id: "s2", isRow: true, col1: "CHEM 110", col2: "Tue 10:00", col3: "Moved from Lab 2 to Main Auditorium" },
+          { id: "s3", isRow: true, col1: "ENG 105", col2: "Tue 14:00", col3: "Arts Bldg 210 (Dictionaries NOT permitted)" },
+          { id: "s4", isRow: true, col1: "ECON 102", col2: "Wed 09:30", col3: "Moved from Room 12 to Business Center 301" },
+          { id: "s5", isRow: false, label: "NOTE 1", text: "Students arriving more than 15 minutes late will not be admitted to the exam room." },
+          { id: "s6", isRow: false, label: "NOTE 2", text: "Students taking CHEM 110 must bring a valid photo ID and a #2 pencil; pens are not accepted for answer sheets." }
+        ]
+      },
+      {
+        id: 5, type: "email", categoryLabel: "KAMPÜS E-POSTASI", difficulty: "B1-B2",
+        title: "River Ecology Field Trip",
+        question: "What must students turn in by Wednesday afternoon in order to join the trip?",
+        glossary: "turn in = teslim etmek, permission form = izin formu, board = binmek",
+        correctId: "s4",
+        analysis: "Soru 'Wednesday afternoon' zaman ifadesini işaret ediyor; metinde gün ve saat anahtar kelimesini hızlıca tarayarak doğru koşul bulunur.",
+        meta: {
+          from: "Dr. Elena Vance <evance@northwood.edu>",
+          to: "ENV-104 Environmental Science Class",
+          date: "Monday, Nov 3 | 11:40 AM",
+          subject: "Important Update: River Ecology Trip",
+          attachment: "Permission_Form_ENV104.pdf"
+        },
+        segments: [
+          { id: "s0", text: "Please note that our field trip bus will depart this Friday at 7:45 AM from the North Gate (not the South Gate as printed on the syllabus)." },
+          { id: "s1", text: "We expect to return to campus by 3:30 PM, right before evening traffic begins." },
+          { id: "s2", text: "Because the riverbanks can be muddy, waterproof boots are strongly recommended for all participants." },
+          { id: "s3", text: "The university will provide reusable water bottles and box lunches with sandwiches." },
+          { id: "s4", text: "Students who have not submitted their signed permission form by Wednesday at 4:00 PM will not be allowed to board the bus." },
+          { id: "s5", text: "Remember to bring a clipboard and a pencil for recording water temperature readings." },
+          { id: "s6", text: "The extra credit reflection worksheet posted online is completely optional." }
+        ]
+      },
+      {
+        id: 6, type: "sms", categoryLabel: "MESAJLAŞMA", difficulty: "B1-B2",
+        title: "Oak Hall Floor 3 Chat",
+        question: "Where can Floor 3 residents go right now if they need a working internet connection?",
+        glossary: "residents = yurt sakinleri, separate network = ayrı ağ",
+        correctId: "s6",
+        analysis: "Soruda 'right now' ve 'working internet' aranıyor; arıza bitiş saati (6:00 PM) yerine alternatif mekanı veren satır kanıttır.",
+        meta: { groupName: "Oak Hall - Floor 3", subtitle: "RA David, Alex, Priya + 18" },
+        segments: [
+          { id: "s0", sender: "Alex", side: "left", time: "15:12", text: "Hey guys, is the dorm Wi-Fi completely down on the 3rd floor?" },
+          { id: "s1", sender: "Priya", side: "left", time: "15:13", text: "Yes! Mine stopped working about 20 minutes ago right during my online quiz." },
+          { id: "s2", sender: "RA David", side: "right", time: "15:15", text: "Hi everyone, IT is upgrading the routers on Floors 3 and 4 until 6:00 PM today." },
+          { id: "s3", sender: "Alex", side: "left", time: "15:16", text: "Got it. Also, did maintenance fix the broken washing machine in the laundry room?" },
+          { id: "s4", sender: "RA David", side: "right", time: "15:18", text: "Yes, Washer #2 is fixed and running normally again." },
+          { id: "s5", sender: "Priya", side: "left", time: "15:19", text: "Where can we study with reliable Wi-Fi right now while the upgrade is happening?" },
+          { id: "s6", sender: "RA David", side: "right", time: "15:20", text: "Head down to the first-floor study lounge; it uses a separate network that is still working fine." },
+          { id: "s7", sender: "Alex", side: "left", time: "15:21", text: "Thanks David, heading downstairs now!" }
+        ]
+      },
+      {
+        id: 7, type: "notice", categoryLabel: "YURT & KAMPÜS DUYURUSU", difficulty: "B1",
+        title: "Cafeteria Meal Plan Policy",
+        question: "What happens to meal swipes that a student does not use during the week?",
+        glossary: "meal swipes = yemek hakları, expire = süresi dolmak, roll over = devretmek",
+        correctId: "s3",
+        analysis: "'Do not use' ifadesi metinde 'unused' olarak paraphrase edilmiştir; TOEFL günlük metinlerinde bu eş anlamlı geçişi yakalamak kritiktir.",
+        meta: {
+          dept: "DINING SERVICES OFFICE",
+          stamp: "POLICY 2026",
+          title: "CAMPUS CAFETERIA MEAL PLAN GUIDELINES"
+        },
+        segments: [
+          { id: "s0", num: "01", text: "Breakfast is served daily from 7:00 AM to 9:30 AM in the Main Dining Hall." },
+          { id: "s1", num: "02", text: "Lunch hours run from 11:30 AM to 2:30 PM, and hot dinner is available from 5:30 PM to 8:30 PM." },
+          { id: "s2", num: "03", text: "Students must tap their physical or mobile Student ID card at the entrance desk." },
+          { id: "s3", num: "04", text: "Unused weekly meal swipes expire every Sunday at midnight and do not roll over to the next week." },
+          { id: "s4", num: "05", text: "Guest passes for visiting friends or family can be purchased for $8 at the front register." },
+          { id: "s5", num: "06", text: "Reusable green takeaway boxes require a one-time refundable $5 deposit." },
+          { id: "s6", num: "07", text: "Students with severe food allergies should contact the head chef at least 48 hours in advance." }
+        ]
+      },
+      {
+        id: 8, type: "flyer", categoryLabel: "KULÜP AFİŞİ", difficulty: "B1-B2",
+        title: "Robotics Workshop",
+        question: "What are participants required to prepare before attending the workshop?",
+        glossary: "participants = katılımcılar, supplied = sağlanır, installed = kurulmuş",
+        correctId: "s4",
+        analysis: "'No coding experience needed' ve 'kits are supplied' cümleleri çeldiricidir; katılımcının önceden hazırlaması gereken şart yazılım kurulu bilgisayardır.",
+        meta: {
+          club: "TECH INNOVATION HUB",
+          headline: "BUILD YOUR FIRST SENSOR",
+          ribbon: "ROBOTICS WORKSHOP | FREE"
+        },
+        segments: [
+          { id: "s0", label: "SKILL LEVEL", text: "Open to complete beginners; no prior coding or electronics experience is needed." },
+          { id: "s1", label: "DATE & VENUE", text: "Next Wednesday, 4:00 PM to 6:00 PM in Engineering Building, Lab 3B." },
+          { id: "s2", label: "CAPACITY", text: "Limited to 20 participants on a first-come, first-served basis." },
+          { id: "s3", label: "HARDWARE", text: "All electronic sensor kits, microcontrollers, and wires are supplied by the department." },
+          { id: "s4", label: "REQUIREMENT", text: "Participants must bring their own laptop with the free Arduino software already installed." },
+          { id: "s5", label: "REFRESHMENTS", text: "Free pizza and cold drinks will be served in the hallway right after the session." },
+          { id: "s6", label: "CERTIFICATE", text: "Students who complete the build will receive a digital workshop badge by email." }
+        ]
+      },
+      {
+        id: 9, type: "schedule", categoryLabel: "SERVİS TAKVİMİ", difficulty: "B1-B2",
+        title: "Weekend Campus Shuttle",
+        question: "Which shuttle route does NOT operate on Sundays?",
+        glossary: "operate = çalışmak/hizmet vermek, suspended = askıya alındı / çalışmıyor",
+        correctId: "s2",
+        analysis: "'Does NOT operate' ifadesinin metindeki karşılığı 'Suspended' kelimesidir. Tablolarda olumsuz sorularda bu tür durum kelimelerine dikkat edilmelidir.",
+        meta: {
+          header: "CAMPUS TRANSIT SERVICES",
+          title: "WEEKEND SHUTTLE TIMETABLE",
+          columns: ["Route", "Schedule", "Service Details"]
+        },
+        segments: [
+          { id: "s0", isRow: true, col1: "Route A", col2: "08:00 - 22:00", col3: "Main Campus to Downtown | Every 30 minutes (Sat & Sun)" },
+          { id: "s1", isRow: true, col1: "Route B", col2: "07:00 - 21:15", col3: "Main Campus to Train Station | Every 45 minutes (Sat & Sun)" },
+          { id: "s2", isRow: true, col1: "Route C", col2: "09:00 - 18:00", col3: "North Dorms to Sports Complex | Suspended on Sundays; Saturday only" },
+          { id: "s3", isRow: true, col1: "Night Express", col2: "22:30 - 01:00", col3: "Library to All Dorms | Runs Friday and Saturday nights" },
+          { id: "s4", isRow: false, label: "NOTE 1", text: "All campus shuttle routes are completely free when you show a valid Student ID card." },
+          { id: "s5", isRow: false, label: "NOTE 2", text: "Because of the street marathon this Saturday morning, Route A will skip the City Park stop until 1:00 PM." },
+          { id: "s6", isRow: false, label: "NOTE 3", text: "Live GPS bus locations can be tracked anytime in the Northwood Mobile App." }
+        ]
+      },
+      {
+        id: 10, type: "email", categoryLabel: "KAMPÜS E-POSTASI", difficulty: "B1-B2",
+        title: "Part-Time Job Interview",
+        question: "What item does the manager ask the student to bring to the interview?",
+        glossary: "printed copy = basılı kopya/çıktı, class schedule = ders programı, resume = özgeçmiş",
+        correctId: "s4",
+        analysis: "Parantez içindeki 'a resume is not needed again' ifadesi tuzaktır; istenen belge güncel ders programının basılı çıktısıdır.",
+        meta: {
+          from: "Campus Bookstore Manager <jobs@northwoodbooks.edu>",
+          to: "applicant@northwood.edu",
+          date: "Friday, Sep 19 | 02:10 PM",
+          subject: "Interview Invitation - Student Assistant",
+          attachment: "Campus_Map_Office104.png"
+        },
+        segments: [
+          { id: "s0", text: "Thank you for applying for the part-time Student Assistant position at the Campus Bookstore." },
+          { id: "s1", text: "We received over 40 applications for just 3 open spots this semester, and your profile stood out." },
+          { id: "s2", text: "We would like to invite you for a brief 20-minute interview on Tuesday at 2:30 PM in Office 104." },
+          { id: "s3", text: "If Tuesday afternoon does not work with your classes, please reply by Monday at noon to reschedule." },
+          { id: "s4", text: "Please bring a printed copy of your current class schedule to the meeting (a resume is not needed again)." },
+          { id: "s5", text: "As a reminder, the position pays $14 per hour and offers flexible 10-hour weekly shifts." },
+          { id: "s6", text: "Selected candidates will begin paid training during the first week of next month." }
+        ]
+      },
+      {
+        id: 11, type: "notice", categoryLabel: "KAMPÜS DUYURUSU", difficulty: "B1-B2",
+        title: "Student ID Card Replacement",
+        question: "Under what condition can a student get a replacement ID card without paying a fee?",
+        glossary: "without paying a fee = ücret ödemeden (free of charge), faulty chip = arızalı çip",
+        correctId: "s3",
+        analysis: "'Without paying a fee' ifadesi metinde 'free of charge' olarak geçer; ayrıca eski kartın teslim edilmesi koşuluna dikkat çekilir.",
+        meta: {
+          dept: "REGISTRAR'S OFFICE",
+          stamp: "OFFICIAL NOTICE",
+          title: "STUDENT ID CARD REPLACEMENT RULES"
+        },
+        segments: [
+          { id: "s0", num: "01", text: "Lost or stolen ID cards should be reported online immediately to freeze your dining meal funds." },
+          { id: "s1", num: "02", text: "Replacement cards are printed at the Administration Building, Room 102, Monday to Friday, 9:00 AM to 4:00 PM." },
+          { id: "s2", num: "03", text: "The standard replacement fee for a lost card is $15, payable by debit card only (no cash accepted)." },
+          { id: "s3", num: "04", text: "If a card stops working due to normal wear or a faulty chip, it will be replaced free of charge when you turn in the old card." },
+          { id: "s4", num: "05", text: "Students must show a government photo ID, such as a passport or driver's license, to verify identity." },
+          { id: "s5", num: "06", text: "Temporary paper passes for library access are valid for 48 hours only." },
+          { id: "s6", num: "07", text: "Found cards turned in by other students are held at the front desk for 30 days." }
+        ]
+      },
+      {
+        id: 12, type: "sms", categoryLabel: "MESAJLAŞMA", difficulty: "B1-B2",
+        title: "Concert Tickets & Ride Share",
+        question: "How much will Ben need to pay Tara for his concert ticket?",
+        glossary: "pay back = parasını geri ödemek, at the door = kapıda",
+        correctId: "s3",
+        analysis: "Kapıdaki fiyat ($15) bir çeldiricidir; Tara biletleri internetten 12 dolara aldığını doğrudan kendi mesajında belirtmektedir.",
+        meta: { groupName: "Indie Night Crew", subtitle: "Chloe, Ben, Tara" },
+        segments: [
+          { id: "s0", sender: "Chloe", side: "left", time: "18:20", text: "Guys! Indie Night tickets at the Student Union are almost sold out." },
+          { id: "s1", sender: "Ben", side: "left", time: "18:21", text: "Oh no, how much are they charging this year?" },
+          { id: "s2", sender: "Chloe", side: "left", time: "18:22", text: "The poster says $15 if you buy at the door tonight." },
+          { id: "s3", sender: "Tara", side: "right", time: "18:24", text: "Good news! I just bought 3 online tickets for $12 each, so you guys can just pay me back later." },
+          { id: "s4", sender: "Ben", side: "left", time: "18:25", text: "You're a lifesaver, Tara! Should we catch the 7:00 PM campus bus?" },
+          { id: "s5", sender: "Chloe", side: "left", time: "18:26", text: "Doors do not open until 7:30 PM, and the opening band starts at 8:00 PM." },
+          { id: "s6", sender: "Tara", side: "right", time: "18:27", text: "I can drive everyone at 7:15 PM if you meet me outside West Hall." },
+          { id: "s7", sender: "Ben", side: "left", time: "18:28", text: "Perfect, see you both outside West Hall at 7:15!" }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       STATE
+       ========================================================================= */
+    let currentIdx = 0;
+    let solvedDocIds = new Set();
+    let timerPreset = 45;
+    let timeLeft = 45.0;
+    let timerState = "ready"; // 'ready' | 'running' | 'paused' | 'done'
+    let lastTs = null;
+    let timerRaf = null;
+
+    let teams = {
+      A: { name: "Takım A", score: 0, streak: 0, attempts: 0, correct: 0 },
+      B: { name: "Takım B", score: 0, streak: 0, attempts: 0, correct: 0 }
+    };
+    let activeTeam = "A";
+    let isEditingName = false;
+
+    let lockedSegs = new Set();
+    let hintLockedSegs = new Set();
+    let wrongClicksThisRound = 0;
+    let hintUsedThisRound = false;
+    let roundOutcome = null; // null | 'correct' | 'timeout'
+
+    let soundEnabled = true;
+
+    /* =========================================================================
+       WEB AUDIO API SYNTHESIZER
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, type = "sine", vol = 0.15, delay = 0, endFreq = null) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + delay + dur);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      markerAndChime: () => {
+        if (!soundEnabled) return;
+        try {
+          const ctx = getAudio();
+          if (!ctx) return;
+          // Crisp marker sweep (bandpass filtered short noise)
+          const len = Math.floor(ctx.sampleRate * 0.22);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(1400, ctx.currentTime);
+          bp.frequency.exponentialRampToValueAtTime(2800, ctx.currentTime + 0.22);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.18, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+          src.connect(bp);
+          bp.connect(g);
+          g.connect(ctx.destination);
+          src.start();
+        } catch (e) {}
+        // Bright chime
+        playTone(587.33, 0.14, "triangle", 0.16, 0.08);
+        playTone(880, 0.2, "sine", 0.18, 0.16);
+        playTone(1174.66, 0.3, "sine", 0.16, 0.24);
+      },
+      wrongBuzz: () => {
+        playTone(170, 0.2, "sawtooth", 0.18, 0, 115);
+        playTone(130, 0.22, "square", 0.12, 0.06, 90);
+      },
+      hintPop: () => {
+        playTone(523.25, 0.08, "sine", 0.12, 0);
+        playTone(659.25, 0.12, "sine", 0.12, 0.06);
+      },
+      timeout: () => {
+        playTone(320, 0.18, "triangle", 0.16, 0, 220);
+        playTone(220, 0.3, "triangle", 0.16, 0.16, 150);
+      }
+    };
+
+    /* =========================================================================
+       CANVAS CELEBRATION PARTICLES
+       ========================================================================= */
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let particles = [];
+    let fxRunning = false;
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+
+    function spawnParticles(x, y) {
+      const colors = ["#FACC15", "#10B981", "#A3E635", "#38BDF8"];
+      for (let i = 0; i < 42; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2 + Math.random() * 8;
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 2.5,
+          size: 3 + Math.random() * 3.5,
+          color: colors[i % colors.length],
+          life: 1,
+          decay: 0.022 + Math.random() * 0.015,
+          g: 0.18
+        });
+      }
+      if (!fxRunning) {
+        fxRunning = true;
+        requestAnimationFrame(loopFx);
+      }
+    }
+
+    function loopFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.life -= p.decay;
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      }
+      fxCtx.globalAlpha = 1;
+      if (particles.length > 0) requestAnimationFrame(loopFx);
+      else {
+        fxRunning = false;
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      }
+    }
+
+    /* =========================================================================
+       LOAD DOCUMENT & RENDER 5 DISTINCT TEMPLATES
+       ========================================================================= */
+    function loadDocument(idx) {
+      stopTimer();
+      currentIdx = ((idx % DOCUMENTS.length) + DOCUMENTS.length) % DOCUMENTS.length;
+      const doc = DOCUMENTS[currentIdx];
+
+      timeLeft = timerPreset;
+      timerState = "ready";
+      lockedSegs.clear();
+      hintLockedSegs.clear();
+      wrongClicksThisRound = 0;
+      hintUsedThisRound = false;
+      roundOutcome = null;
+
+      document.getElementById("roundCounterText").textContent = `${currentIdx + 1} / ${DOCUMENTS.length}`;
+      document.getElementById("categoryIconSlot").innerHTML = CAT_ICONS[doc.type];
+      document.getElementById("categoryBadge").textContent = doc.categoryLabel;
+      document.getElementById("difficultyBadge").textContent = doc.difficulty;
+      document.getElementById("questionText").textContent = doc.question;
+
+      // Reset glossary
+      document.getElementById("glossaryText").textContent = doc.glossary;
+      document.getElementById("glossaryText").classList.add("hidden");
+      document.getElementById("glossaryToggleLabel").textContent = "Soru İpucu (Kelime Desteği)";
+
+      // Reset analysis
+      document.getElementById("analysisBox").classList.add("hidden");
+      document.getElementById("analysisBox").classList.remove("flex");
+      document.getElementById("hintBtn").disabled = false;
+
+      renderScoreboard();
+      updateTimerUI();
+      renderDocumentStage();
+    }
+
+    function getSegClasses(segId, extra = "") {
+      const doc = DOCUMENTS[currentIdx];
+      let cls = `evidence-seg ${extra} `;
+      if (roundOutcome === "correct" && segId === doc.correctId) cls += "seg-correct ";
+      else if (roundOutcome === "timeout" && segId === doc.correctId) cls += "seg-timeout ";
+      else if (lockedSegs.has(segId)) cls += "seg-locked ";
+      else if (hintLockedSegs.has(segId)) cls += "seg-hint-locked ";
+      return cls;
+    }
+
+    function getElimBadge(segId) {
+      if (lockedSegs.has(segId)) {
+        return `<span class="ml-2 inline-block font-mono-tech text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#EF4444] text-white align-middle">ELENDİ</span>`;
+      }
+      return "";
+    }
+
+    function renderDocumentStage() {
+      const doc = DOCUMENTS[currentIdx];
+      const stage = document.getElementById("documentStage");
+
+      if (doc.type === "sms") {
+        stage.innerHTML = `
+          <div class="doc-surface rounded-2xl overflow-hidden max-w-2xl mx-auto">
+            <!-- Chat Header -->
+            <div class="px-4 py-3 border-b flex items-center justify-between" style="background-color: var(--doc-subtle); border-color: var(--doc-border);">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-[#111827] text-white flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-bold leading-tight">${doc.meta.groupName}</div>
+                  <div class="text-[11px] flex items-center gap-1.5" style="color: var(--doc-sub);">
+                    <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                    <span>${doc.meta.subtitle}</span>
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono-tech text-[10px] font-semibold" style="color: var(--ink-muted);">TODAY</span>
+            </div>
+            <!-- Chat Messages -->
+            <div class="p-4 space-y-2.5">
+              ${doc.segments.map(s => `
+                <div class="flex ${s.side === "right" ? "justify-end" : "justify-start"}">
+                  <div id="seg-${s.id}" onclick="handleSegmentClick('${s.id}', event)" class="${getSegClasses(s.id, "max-w-[86%] px-3.5 py-2.5")} " style="background-color: ${s.side === "right" ? "rgba(16,185,129,0.1)" : "var(--doc-subtle)"};">
+                    <div class="flex items-center justify-between gap-4 mb-0.5">
+                      <span class="text-[11px] font-bold" style="color: ${s.side === "right" ? "#10B981" : "var(--doc-sub)"};">${s.sender}</span>
+                      <span class="font-mono-tech text-[10px]" style="color: var(--ink-muted);">${s.time}</span>
+                    </div>
+                    <p class="seg-text-strike text-sm sm:text-[15px] leading-snug">${s.text}${getElimBadge(s.id)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (doc.type === "email") {
+        stage.innerHTML = `
+          <div class="doc-surface rounded-2xl overflow-hidden">
+            <!-- Email Header -->
+            <div class="px-5 py-4 border-b space-y-1.5" style="background-color: var(--doc-subtle); border-color: var(--doc-border);">
+              <div class="text-base sm:text-lg font-extrabold">${doc.meta.subject}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs" style="color: var(--doc-sub);">
+                <div><strong>From:</strong> ${doc.meta.from}</div>
+                <div class="sm:text-right font-mono-tech text-[11px]">${doc.meta.date}</div>
+                <div><strong>To:</strong> ${doc.meta.to}</div>
+                ${doc.meta.attachment ? `
+                  <div class="sm:text-right">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border font-mono-tech text-[10px] font-semibold" style="border-color: var(--doc-border); background-color: var(--doc-bg);">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      ${doc.meta.attachment}
+                    </span>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+            <!-- Email Body -->
+            <div class="p-5 space-y-2">
+              <div class="text-sm font-medium mb-2" style="color: var(--doc-sub);">Dear Student,</div>
+              ${doc.segments.map(s => `
+                <div id="seg-${s.id}" onclick="handleSegmentClick('${s.id}', event)" class="${getSegClasses(s.id, "px-3 py-2")}">
+                  <p class="seg-text-strike text-sm sm:text-[15px] leading-relaxed">${s.text}${getElimBadge(s.id)}</p>
+                </div>
+              `).join("")}
+              <div class="text-sm font-medium pt-2" style="color: var(--doc-sub);">Best regards,<br/>Northwood University Services</div>
+            </div>
+          </div>
+        `;
+      } else if (doc.type === "flyer") {
+        stage.innerHTML = `
+          <div class="doc-surface rounded-2xl overflow-hidden border-2" style="border-color: var(--doc-border);">
+            <!-- Editorial Poster Header -->
+            <div class="px-6 py-5 bg-[#111827] text-white flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-mono-tech text-[11px] font-bold tracking-widest text-[#FACC15] uppercase">${doc.meta.club}</div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">${doc.meta.headline}</h3>
+              </div>
+              <span class="font-mono-tech text-xs font-extrabold px-3 py-1.5 rounded-lg bg-[#FACC15] text-[#111827]">
+                ${doc.meta.ribbon}
+              </span>
+            </div>
+            <!-- Poster Info Grid -->
+            <div class="p-5 grid grid-cols-1 gap-2">
+              ${doc.segments.map(s => `
+                <div id="seg-${s.id}" onclick="handleSegmentClick('${s.id}', event)" class="${getSegClasses(s.id, "px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3")}" style="background-color: var(--doc-subtle);">
+                  <span class="font-mono-tech text-[10px] font-extrabold uppercase tracking-wider shrink-0 sm:w-32" style="color: var(--ink-muted);">${s.label}</span>
+                  <p class="seg-text-strike text-sm sm:text-[15px] font-medium leading-snug flex-1">${s.text}${getElimBadge(s.id)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (doc.type === "schedule") {
+        const rows = doc.segments.filter(s => s.isRow);
+        const notes = doc.segments.filter(s => !s.isRow);
+        stage.innerHTML = `
+          <div class="doc-surface rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b flex flex-wrap items-center justify-between gap-2" style="background-color: var(--doc-subtle); border-color: var(--doc-border);">
+              <div>
+                <div class="font-mono-tech text-[10px] font-bold tracking-widest uppercase" style="color: var(--ink-muted);">${doc.meta.header}</div>
+                <div class="text-base sm:text-lg font-extrabold mt-0.5">${doc.meta.title}</div>
+              </div>
+              <span class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded border" style="border-color: var(--doc-border);">OFFICIAL SCHEDULE</span>
+            </div>
+            <div class="p-4 space-y-2">
+              <!-- Column Headers -->
+              <div class="grid grid-cols-12 gap-2 px-3 py-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-wider" style="color: var(--ink-muted);">
+                <div class="col-span-3">${doc.meta.columns[0]}</div>
+                <div class="col-span-3">${doc.meta.columns[1]}</div>
+                <div class="col-span-6">${doc.meta.columns[2]}</div>
+              </div>
+              <!-- Rows -->
+              ${rows.map(r => `
+                <div id="seg-${r.id}" onclick="handleSegmentClick('${r.id}', event)" class="${getSegClasses(r.id, "grid grid-cols-12 gap-2 items-center px-3 py-2.5")}" style="background-color: var(--doc-subtle);">
+                  <div class="col-span-3 font-mono-tech text-xs sm:text-sm font-extrabold seg-text-strike">${r.col1}</div>
+                  <div class="col-span-3 font-mono-tech text-xs font-semibold seg-text-strike" style="color: var(--doc-sub);">${r.col2}</div>
+                  <div class="col-span-6 text-xs sm:text-sm font-medium seg-text-strike">${r.col3}${getElimBadge(r.id)}</div>
+                </div>
+              `).join("")}
+              <!-- Footnotes -->
+              <div class="pt-3 mt-2 border-t space-y-1.5" style="border-color: var(--doc-border);">
+                ${notes.map(n => `
+                  <div id="seg-${n.id}" onclick="handleSegmentClick('${n.id}', event)" class="${getSegClasses(n.id, "px-3 py-2 flex items-baseline gap-2.5")}">
+                    <span class="font-mono-tech text-[10px] font-extrabold shrink-0" style="color: var(--ink-muted);">${n.label}:</span>
+                    <p class="seg-text-strike text-xs sm:text-sm leading-snug">${n.text}${getElimBadge(n.id)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (doc.type === "notice") {
+        stage.innerHTML = `
+          <div class="doc-surface rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b flex flex-wrap items-center justify-between gap-2" style="background-color: var(--doc-subtle); border-color: var(--doc-border);">
+              <div>
+                <div class="font-mono-tech text-[10px] font-bold tracking-widest uppercase" style="color: var(--ink-muted);">${doc.meta.dept}</div>
+                <div class="text-base sm:text-lg font-extrabold mt-0.5">${doc.meta.title}</div>
+              </div>
+              <span class="font-mono-tech text-[10px] font-extrabold px-2.5 py-1 rounded border-2 border-[#111827] dark:border-[#94A3B8]">
+                ${doc.meta.stamp}
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              ${doc.segments.map(s => `
+                <div id="seg-${s.id}" onclick="handleSegmentClick('${s.id}', event)" class="${getSegClasses(s.id, "px-3.5 py-2.5 flex items-baseline gap-3")}" style="background-color: var(--doc-subtle);">
+                  <span class="font-mono-tech text-xs font-extrabold shrink-0" style="color: var(--ink-muted);">${s.num}</span>
+                  <p class="seg-text-strike text-sm sm:text-[15px] leading-snug flex-1">${s.text}${getElimBadge(s.id)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       INTERACTION: CLICKING EVIDENCE LINES & HINT
+       ========================================================================= */
+    function getStreakMult(streak) {
+      if (streak >= 4) return 2.0;
+      if (streak >= 3) return 1.5;
+      if (streak >= 2) return 1.25;
+      return 1.0;
+    }
+
+    function handleSegmentClick(segId, event) {
+      if (roundOutcome !== null) return;
+      if (lockedSegs.has(segId) || hintLockedSegs.has(segId)) return;
+
+      // Auto-start timer on first click if ready
+      if (timerState === "ready") {
+        toggleTimer();
+      }
+
+      const doc = DOCUMENTS[currentIdx];
+      const team = teams[activeTeam];
+
+      if (segId === doc.correctId) {
+        // CORRECT EVIDENCE
+        stopTimer();
+        timerState = "done";
+        roundOutcome = "correct";
+        solvedDocIds.add(doc.id);
+
+        team.attempts++;
+        team.correct++;
+        team.streak++;
+
+        const basePts = 100;
+        const speedPts = Math.round((timeLeft / timerPreset) * 50);
+        const perfectPts = wrongClicksThisRound === 0 ? 30 : 0;
+        const hintDeduct = hintUsedThisRound ? 25 : 0;
+        const mult = getStreakMult(team.streak);
+        const totalPts = Math.max(20, Math.round((basePts + speedPts + perfectPts - hintDeduct) * mult));
+
+        team.score += totalPts;
+        SFX.markerAndChime();
+
+        let px = window.innerWidth * 0.35, py = window.innerHeight * 0.45;
+        if (event && event.clientX) { px = event.clientX; py = event.clientY; }
+        spawnParticles(px, py);
+
+        renderDocumentStage();
+        renderScoreboard();
+        updateTimerUI();
+        showAnalysis(true, totalPts, { basePts, speedPts, perfectPts, hintDeduct, mult });
+      } else {
+        // WRONG EVIDENCE -> LOCK & -5s PENALTY
+        lockedSegs.add(segId);
+        wrongClicksThisRound++;
+        team.attempts++;
+        team.streak = 0;
+
+        timeLeft = Math.max(0, timeLeft - 5.0);
+        SFX.wrongBuzz();
+        flashTimerPenalty();
+
+        renderDocumentStage();
+        renderScoreboard();
+        updateTimerUI();
+
+        const el = document.getElementById(`seg-${segId}`);
+        if (el) el.classList.add("shake-wrong");
+
+        if (timeLeft <= 0) {
+          handleTimeout();
+        }
+      }
+    }
+
+    function flashTimerPenalty() {
+      const box = document.getElementById("timerBox");
+      box.classList.remove("timer-flash");
+      void box.offsetWidth;
+      box.classList.add("timer-flash");
+
+      const rect = box.getBoundingClientRect();
+      const badge = document.createElement("div");
+      badge.className = "penalty-float font-mono-tech text-base font-extrabold text-[#EF4444]";
+      badge.style.left = `${rect.right - 48}px`;
+      badge.style.top = `${rect.top + 8}px`;
+      badge.textContent = "-5 sn";
+      document.body.appendChild(badge);
+      setTimeout(() => badge.remove(), 900);
+    }
+
+    function useEliminationHint() {
+      if (roundOutcome !== null || hintUsedThisRound) return;
+      const doc = DOCUMENTS[currentIdx];
+      const candidates = doc.segments
+        .map(s => s.id)
+        .filter(id => id !== doc.correctId && !lockedSegs.has(id) && !hintLockedSegs.has(id));
+
+      if (candidates.length === 0) return;
+
+      hintUsedThisRound = true;
+      document.getElementById("hintBtn").disabled = true;
+
+      // Shuffle and eliminate up to 2 wrong lines
+      candidates.sort(() => Math.random() - 0.5);
+      candidates.slice(0, 2).forEach(id => hintLockedSegs.add(id));
+
+      SFX.hintPop();
+      renderDocumentStage();
+      showToast("Eleme İpucu: 2 yanlış satır elendi (-25p).");
+    }
+
+    function handleTimeout() {
+      stopTimer();
+      timerState = "done";
+      roundOutcome = "timeout";
+      teams[activeTeam].streak = 0;
+      SFX.timeout();
+
+      renderDocumentStage();
+      renderScoreboard();
+      updateTimerUI();
+      showAnalysis(false, 0, null);
+    }
+
+    function showAnalysis(isCorrect, totalPts, bd) {
+      const doc = DOCUMENTS[currentIdx];
+      const box = document.getElementById("analysisBox");
+      const icon = document.getElementById("analysisIcon");
+      const title = document.getElementById("analysisTitle");
+      const sub = document.getElementById("analysisSub");
+      const bdEl = document.getElementById("scoreBreakdown");
+
+      document.getElementById("analysisNoteTR").textContent = doc.analysis;
+      document.getElementById("hintBtn").disabled = true;
+
+      if (isCorrect) {
+        box.style.borderColor = "var(--emerald)";
+        icon.className = "w-7 h-7 rounded-lg bg-[#10B981]/15 text-[#10B981] flex items-center justify-center shrink-0";
+        icon.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`;
+        title.textContent = "Kanıt İşaretlendi!";
+        sub.textContent = `${teams[activeTeam].name} +${totalPts} Puan Kazandı`;
+        sub.className = "font-mono-tech text-[11px] font-bold text-[#10B981]";
+
+        let html = `<span class="px-2 py-0.5 rounded ui-panel">Temel +${bd.basePts}</span>`;
+        if (bd.speedPts > 0) html += `<span class="px-2 py-0.5 rounded ui-panel">Hız +${bd.speedPts}</span>`;
+        if (bd.perfectPts > 0) html += `<span class="px-2 py-0.5 rounded bg-[#10B981]/15 text-[#10B981]">İlk Deneme +${bd.perfectPts}</span>`;
+        if (bd.hintDeduct > 0) html += `<span class="px-2 py-0.5 rounded bg-[#EF4444]/15 text-[#EF4444]">İpucu -${bd.hintDeduct}</span>`;
+        if (bd.mult > 1) html += `<span class="px-2 py-0.5 rounded bg-[#FEF08A] text-[#111827]">Seri x${bd.mult}</span>`;
+        bdEl.innerHTML = html;
+      } else {
+        box.style.borderColor = "var(--amber)";
+        icon.className = "w-7 h-7 rounded-lg bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center shrink-0";
+        icon.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+        title.textContent = "Süre Doldu";
+        sub.textContent = "Doğru kanıt belgede sarı ile işaretlendi (0 Puan)";
+        sub.className = "font-mono-tech text-[11px] font-bold text-[#F59E0B]";
+        bdEl.innerHTML = "";
+      }
+
+      document.getElementById("nextDocBtnText").textContent =
+        solvedDocIds.size >= DOCUMENTS.length ? "Sonuçları Gör (Enter)" : "Sonraki Belge (Enter / N)";
+
+      box.classList.remove("hidden");
+      box.classList.add("flex");
+    }
+
+    function nextDocument() {
+      if (solvedDocIds.size >= DOCUMENTS.length) {
+        showVictoryScreen();
+        return;
+      }
+      activeTeam = activeTeam === "A" ? "B" : "A";
+      loadDocument((currentIdx + 1) % DOCUMENTS.length);
+    }
+
+    function restartCurrentRound() {
+      loadDocument(currentIdx);
+    }
+
+    /* =========================================================================
+       TIMER ENGINE
+       ========================================================================= */
+    function toggleTimer() {
+      if (roundOutcome !== null) return;
+      if (timerState === "ready" || timerState === "paused") {
+        timerState = "running";
+        lastTs = performance.now();
+        timerRaf = requestAnimationFrame(timerTick);
+      } else if (timerState === "running") {
+        timerState = "paused";
+        stopTimer();
+      }
+      updateTimerUI();
+    }
+
+    function stopTimer() {
+      if (timerRaf) {
+        cancelAnimationFrame(timerRaf);
+        timerRaf = null;
+      }
+    }
+
+    function timerTick(now) {
+      if (timerState !== "running") return;
+      const dt = (now - lastTs) / 1000;
+      lastTs = now;
+      timeLeft = Math.max(0, timeLeft - dt);
+      updateTimerUI();
+      if (timeLeft <= 0) {
+        handleTimeout();
+        return;
+      }
+      timerRaf = requestAnimationFrame(timerTick);
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById("timerDisplay");
+      const bar = document.getElementById("timerBar");
+      const lbl = document.getElementById("timerStatusLabel");
+      const playSvg = document.getElementById("playSvg");
+      const pauseSvg = document.getElementById("pauseSvg");
+      const btnLbl = document.getElementById("startPauseLabel");
+
+      disp.textContent = `${timeLeft.toFixed(1)}s`;
+      const pct = Math.max(0, Math.min(100, (timeLeft / timerPreset) * 100));
+      bar.style.width = `${pct}%`;
+
+      if (timeLeft <= 10.0 && timerState === "running") {
+        bar.className = "h-full bg-[#EF4444] transition-none";
+        disp.className = "font-mono-tech text-3xl font-extrabold tabular-nums leading-none text-[#EF4444] timer-urgent";
+      } else if (timeLeft <= timerPreset * 0.45) {
+        bar.className = "h-full bg-[#F59E0B] transition-none";
+        disp.className = "font-mono-tech text-3xl font-extrabold tabular-nums leading-none text-[#F59E0B]";
+      } else {
+        bar.className = "h-full bg-[#10B981] transition-none";
+        disp.className = "font-mono-tech text-3xl font-extrabold tabular-nums leading-none";
+      }
+
+      if (timerState === "running") {
+        lbl.textContent = "SÜRE İŞLİYOR";
+        playSvg.classList.add("hidden");
+        pauseSvg.classList.remove("hidden");
+        btnLbl.textContent = "Duraklat (Space)";
+      } else if (timerState === "paused") {
+        lbl.textContent = "DURAKLATILDI";
+        playSvg.classList.remove("hidden");
+        pauseSvg.classList.add("hidden");
+        btnLbl.textContent = "Devam Et (Space)";
+      } else {
+        lbl.textContent = timerState === "done" ? "TAMAMLANDI" : "HAZIR";
+        playSvg.classList.remove("hidden");
+        pauseSvg.classList.add("hidden");
+        btnLbl.textContent = "Turu Başlat (Space)";
+      }
+    }
+
+    /* =========================================================================
+       SCOREBOARD, CONTROLS, MODALS & THEME
+       ========================================================================= */
+    function renderScoreboard() {
+      ["A", "B"].forEach(t => {
+        const tm = teams[t];
+        const isActive = activeTeam === t;
+        document.getElementById(`team${t}Score`).textContent = tm.score;
+        if (!isEditingName) document.getElementById(`team${t}Name`).textContent = tm.name;
+
+        const mult = getStreakMult(tm.streak);
+        const stBadge = document.getElementById(`team${t}Streak`);
+        if (mult > 1) {
+          stBadge.textContent = `x${mult}`;
+          stBadge.classList.remove("hidden");
+        } else {
+          stBadge.classList.add("hidden");
+        }
+
+        const card = document.getElementById(`team${t}Card`);
+        if (isActive) {
+          const c = t === "A" ? "var(--emerald)" : "var(--amber)";
+          const bg = t === "A" ? "var(--emerald-soft)" : "var(--amber-soft)";
+          card.style.borderColor = c;
+          card.style.backgroundColor = bg;
+        } else {
+          card.style.borderColor = "transparent";
+          card.style.backgroundColor = "var(--bg-subtle)";
+        }
+      });
+
+      const turnBadge = document.getElementById("turnIndicatorBadge");
+      turnBadge.textContent = `SIRA: ${teams[activeTeam].name.toUpperCase()}`;
+    }
+
+    function setActiveTeam(t) {
+      activeTeam = t;
+      renderScoreboard();
+    }
+
+    function editTeamName(e, t) {
+      e.stopPropagation();
+      const span = document.getElementById(`team${t}Name`);
+      if (span.querySelector("input")) return;
+      isEditingName = true;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = teams[t].name;
+      input.maxLength = 16;
+      input.className = "ui-panel rounded px-1.5 py-0.5 text-xs font-bold w-24 focus:outline-none";
+
+      const save = () => {
+        teams[t].name = input.value.trim() || (t === "A" ? "Takım A" : "Takım B");
+        span.textContent = teams[t].name;
+        isEditingName = false;
+        renderScoreboard();
+      };
+
+      input.onblur = save;
+      input.onkeydown = (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); input.blur(); }
+        if (ev.key === "Escape") { input.value = teams[t].name; input.blur(); }
+      };
+
+      span.textContent = "";
+      span.appendChild(input);
+      input.focus();
+      input.select();
+    }
+
+    function setTimerPreset(sec) {
+      timerPreset = sec;
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        const active = parseInt(b.dataset.sec, 10) === sec;
+        b.style.backgroundColor = active ? "var(--bg-panel)" : "transparent";
+        b.style.color = active ? "var(--ink)" : "var(--ink-sub)";
+      });
+      if (timerState === "ready") {
+        timeLeft = timerPreset;
+        updateTimerUI();
+      }
+    }
+
+    function toggleGlossary() {
+      const el = document.getElementById("glossaryText");
+      const hidden = el.classList.toggle("hidden");
+      document.getElementById("glossaryToggleLabel").textContent = hidden ? "Soru İpucu (Kelime Desteği)" : "İpucunu Gizle";
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundOnIcon").classList.toggle("hidden", !soundEnabled);
+      document.getElementById("soundOffIcon").classList.toggle("hidden", soundEnabled);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isLight = root.getAttribute("data-theme") === "light";
+      root.setAttribute("data-theme", isLight ? "dark" : "light");
+      document.getElementById("moonIcon").classList.toggle("hidden", isLight);
+      document.getElementById("sunIcon").classList.toggle("hidden", !isLight);
+    }
+
+    function openDocPicker() {
+      const grid = document.getElementById("docPickerGrid");
+      grid.innerHTML = "";
+      DOCUMENTS.forEach((d, i) => {
+        const solved = solvedDocIds.has(d.id);
+        const cur = i === currentIdx;
+        const btn = document.createElement("button");
+        btn.onclick = () => { closeDocPicker(); loadDocument(i); };
+        btn.className = `text-left p-3 rounded-xl border transition flex items-start gap-3 ${
+          cur ? "border-[#EAB308] bg-[#FEF08A]/20" : "ui-subtle hover:border-[var(--border-strong)]"
+        }`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg ui-panel flex items-center justify-center shrink-0">${CAT_ICONS[d.type]}</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-tech text-[10px] font-bold" style="color: var(--ink-muted);">#${String(i + 1).padStart(2, "0")} | ${d.categoryLabel}</span>
+              ${solved ? '<span class="font-mono-tech text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#10B981]/15 text-[#10B981]">ÇÖZÜLDÜ</span>' : `<span class="font-mono-tech text-[9px] font-bold" style="color: var(--ink-muted);">${d.difficulty}</span>`}
+            </div>
+            <div class="text-xs font-extrabold truncate mt-0.5">${d.title}</div>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+      const m = document.getElementById("docPickerModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeDocPicker() {
+      const m = document.getElementById("docPickerModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function showVictoryScreen() {
+      stopTimer();
+      const w = document.getElementById("vicWinner");
+      if (teams.A.score > teams.B.score) w.textContent = `${teams.A.name} Kazandı!`;
+      else if (teams.B.score > teams.A.score) w.textContent = `${teams.B.name} Kazandı!`;
+      else w.textContent = "Berabere!";
+
+      ["A", "B"].forEach(t => {
+        const tm = teams[t];
+        const acc = tm.attempts > 0 ? Math.round((tm.correct / tm.attempts) * 100) : 0;
+        document.getElementById(`vicName${t}`).textContent = tm.name;
+        document.getElementById(`vicScore${t}`).textContent = tm.score;
+        document.getElementById(`vicAcc${t}`).textContent = `${acc}%`;
+      });
+
+      spawnParticles(window.innerWidth / 2, window.innerHeight * 0.35);
+      const m = document.getElementById("victoryModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function resetFullGame() {
+      stopTimer();
+      solvedDocIds.clear();
+      teams.A = { ...teams.A, score: 0, streak: 0, attempts: 0, correct: 0 };
+      teams.B = { ...teams.B, score: 0, streak: 0, attempts: 0, correct: 0 };
+      activeTeam = "A";
+      document.getElementById("victoryModal").classList.add("hidden");
+      document.getElementById("victoryModal").classList.remove("flex");
+      loadDocument(0);
+      showToast("Yeni oyun başlatıldı!");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-2");
+      t.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add("opacity-0", "translate-y-2");
+        t.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS & INIT
+       ========================================================================= */
+    window.addEventListener("keydown", (e) => {
+      if (isEditingName) return;
+      if (!document.getElementById("docPickerModal").classList.contains("hidden")) {
+        if (e.key === "Escape") closeDocPicker();
+        return;
+      }
+      if (!document.getElementById("victoryModal").classList.contains("hidden")) return;
+
+      if (roundOutcome !== null) {
+        if (e.key === "Enter" || e.key.toLowerCase() === "n") {
+          e.preventDefault();
+          nextDocument();
+        }
+        return;
+      }
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        toggleTimer();
+      } else if (e.key.toLowerCase() === "h") {
+        useEliminationHint();
+      }
+    });
+
+    window.addEventListener("resize", resizeFx);
+    window.onload = function () {
+      resizeFx();
+      loadDocument(0);
+    };
+  </script>
+</body>
+</html>
