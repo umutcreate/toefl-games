@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="tr" data-scene="sunset">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekspres Ray Hattı: TOEFL iBT 2026 Build a Sentence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ui: #12161F;
+      --bg-deck: #181E2A;
+      --bg-card: #1F2736;
+      --border: #2C364A;
+      --border-strong: #3E4C66;
+      --text-main: #F8FAFC;
+      --text-sub: #94A3B8;
+      --text-dim: #64748B;
+      --amber: #F59E0B;
+      --amber-glow: rgba(245, 158, 11, 0.25);
+      --crimson: #EF4444;
+      --emerald: #10B981;
+      --team-a: #38BDF8;
+      --team-b: #FB923C;
+      --brass: #D97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-ui);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-title { font-family: 'Outfit', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Main 100vh Smartboard Layout */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-height: 640px;
+      width: 100%;
+    }
+
+    /* 1. COMPACT TOP HEADER (~56px) */
+    .top-bar {
+      height: 56px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #161C27 0%, #11161F 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #B91C1C, #D97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FEF3C7;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 8px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: #F8FAFC;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #94A3B8;
+      letter-spacing: 0.04em;
+    }
+
+    /* Team Scoreboard Strip */
+    .teams-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .team-pill.active-a {
+      border-color: var(--team-a);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.16);
+    }
+    .team-pill.active-b {
+      border-color: var(--team-b);
+      background: rgba(251, 146, 60, 0.12);
+      box-shadow: 0 0 14px rgba(251, 146, 60, 0.16);
+    }
+
+    .team-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .team-name {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: text;
+    }
+    .team-name:hover { text-decoration: underline; }
+
+    .team-score {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: #F8FAFC;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .combo-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .icon-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: #263042;
+    }
+    .icon-btn:active { transform: translateY(1px); }
+
+    .seg-group {
+      display: inline-flex;
+      background: #0E121A;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: #FBBF24;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 2. SCENIC RAILWAY CANVAS STAGE (~46vh) */
+    .canvas-stage {
+      position: relative;
+      height: 46vh;
+      min-height: 270px;
+      width: 100%;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-bottom: 2px solid #2A3447;
+      background: #1B2333;
+    }
+
+    #railwayCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Red Warning Vignette on Trap */
+    .warning-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: inset 0 0 110px 30px rgba(239, 68, 68, 0.85);
+      transition: opacity 0.12s ease;
+    }
+    .warning-vignette.flash {
+      opacity: 1;
+    }
+
+    /* Floating Canvas HUD Overlay (Top-Left & Top-Right subtle pills) */
+    .canvas-hud {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 20, 30, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .hud-dot.danger { background: #EF4444; box-shadow: 0 0 8px #EF4444; }
+    .hud-dot.warn { background: #F59E0B; box-shadow: 0 0 8px #F59E0B; }
+
+    /* 3. BOTTOM INTERACTIVE CONTROL DECK (~44vh) */
+    .control-deck {
+      flex: 1;
+      background: linear-gradient(180deg, #151B26 0%, #10141D 100%);
+      padding: 14px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .deck-inner {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    /* Dialogue & Live Sentence Strip */
+    .dialogue-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .prompt-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .speaker-a-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speaker-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .speaker-a-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.35;
+    }
+
+    .speaker-b-preview {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #CBD5E1;
+      padding-top: 2px;
+    }
+
+    .preview-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+      font-size: 13px;
+    }
+    .preview-blank {
+      display: inline-block;
+      min-width: 44px;
+      height: 22px;
+      border-bottom: 2px dashed #475569;
+      vertical-align: middle;
+    }
+    .preview-blank.next {
+      border-bottom-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.12);
+      border-radius: 4px 4px 0 0;
+    }
+
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #052E16;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #047857, 0 4px 12px rgba(16, 185, 129, 0.25);
+      transition: all 0.12s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #047857; }
+    .btn-primary.paused-state {
+      background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+      color: #1C1917;
+      box-shadow: 0 3px 0 #B45309;
+    }
+
+    .btn-hint {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: #232C3D;
+      border: 1px solid #3B4963;
+      color: #FBBF24;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn-hint:hover:not(:disabled) {
+      border-color: #F59E0B;
+      background: #2A3548;
+    }
+    .btn-hint:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* TACTILE TIMBER-AND-STEEL RAIL BLOCKS */
+    .rail-tray {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 4px;
+    }
+
+    .rail-block {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px 11px 12px;
+      border-radius: 10px;
+      /* Timber & riveted steel aesthetic */
+      background: linear-gradient(180deg, #333E52 0%, #242D3D 55%, #1D2533 100%);
+      border: 1.5px solid #4B5B78;
+      border-top-color: #64789C;
+      border-bottom: 4px solid #111620;
+      color: #F8FAFC;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 10px rgba(0,0,0,0.35);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.14s ease,
+                  box-shadow 0.14s ease,
+                  opacity 0.18s ease;
+      user-select: none;
+    }
+
+    /* Decorative steel rivets on left and right edges */
+    .rail-block::before,
+    .rail-block::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 16px;
+      transform: translateY(-50%);
+      border-radius: 2px;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 3px,
+        transparent 3px,
+        transparent 10px
+      );
+    }
+    .rail-block::before { left: 4px; }
+    .rail-block::after { right: 4px; }
+
+    .rail-block:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: #F59E0B;
+      background: linear-gradient(180deg, #3D4A62 0%, #2B3548 55%, #222B3B 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 7px 16px rgba(0,0,0,0.45);
+    }
+    .rail-block:active:not(:disabled) {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+
+    .rail-block .key-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #121722;
+      border: 1px solid #3B4963;
+      color: #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rail-block.used {
+      opacity: 0.24;
+      transform: scale(0.95);
+      cursor: not-allowed;
+      border-bottom-width: 1.5px;
+      text-decoration: line-through;
+    }
+
+    .rail-block.trap-locked {
+      background: linear-gradient(180deg, rgba(127, 29, 29, 0.55) 0%, rgba(69, 10, 10, 0.7) 100%);
+      border-color: #EF4444;
+      border-bottom-color: #7F1D1D;
+      color: #FCA5A5;
+      cursor: not-allowed;
+    }
+
+    .trap-stamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #EF4444;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes hintRing {
+      0%, 100% { box-shadow: 0 0 0 2px #F59E0B, 0 0 18px rgba(245, 158, 11, 0.6); border-color: #FBBF24; }
+      50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.35), 0 0 26px rgba(245, 158, 11, 0.85); border-color: #FDE68A; }
+    }
+    .rail-block.hint-glow {
+      animation: hintRing 0.85s ease-in-out infinite;
+    }
+
+    @keyframes amberShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); border-color: #F59E0B; }
+      40% { transform: translateX(6px); border-color: #F59E0B; }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-amber { animation: amberShake 0.34s ease-in-out; }
+
+    /* Footer Shortcut Hint */
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      padding-top: 4px;
+      border-top: 1px solid rgba(44, 54, 74, 0.6);
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 11, 17, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #161C27;
+      border: 1px solid #2E3A50;
+      border-radius: 16px;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #121721;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #121721;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .bd-item {
+      background: #1E2636;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .bd-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-sub);
+    }
+    .bd-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .q-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .q-drawer-item {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #1C2331;
+      border: 1px solid var(--border);
+      color: #F8FAFC;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+    .q-drawer-item:hover { border-color: #F59E0B; background: #232C3D; }
+    .q-drawer-item.current { border-color: #10B981; background: rgba(16, 185, 129, 0.12); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #1E2636;
+      border: 1px solid #3B4963;
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .app-shell { height: auto; min-height: 100vh; }
+      .top-bar { height: auto; padding: 10px 12px; flex-wrap: wrap; }
+      .canvas-stage { height: 320px; }
+      .dialogue-bar { grid-template-columns: 1fr; }
+      .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- 1. COMPACT TOP HEADER -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="14" rx="2" />
+            <path d="M4 11h16" />
+            <path d="M12 3v8" />
+            <path d="m8 19-2 3" />
+            <path d="m18 22-2-3" />
+            <circle cx="8" cy="14" r="1" fill="currentColor" />
+            <circle cx="16" cy="14" r="1" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Ekspres Ray Hattı</h1>
+          <span>TOEFL iBT 2026 / BUILD A SENTENCE</span>
+        </div>
+      </div>
+
+      <!-- Team Scorecards -->
+      <div class="teams-strip">
+        <div id="teamAPill" class="team-pill active-a" onclick="setActiveTeam('A')">
+          <span class="team-dot" style="background: var(--team-a);"></span>
+          <div>
+            <div id="teamAName" class="team-name" style="color: var(--team-a);" onclick="editTeamName(event, 'A')" title="İsmi düzenlemek için tıklayın">Takım A</div>
+            <div id="teamAScore" class="team-score">0</div>
+          </div>
+          <span id="teamACombo" class="combo-tag" style="display:none;">x1.25</span>
+        </div>
+
+        <button class="icon-btn" onclick="toggleAutoTurn()" title="Otomatik / Manuel Takım Sırası" style="padding: 0 8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" />
+            <polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" />
+          </svg>
+          <span id="autoTurnLabel" class="font-mono" style="font-size:10px; color:#10B981;">OTO</span>
+        </button>
+
+        <div id="teamBPill" class="team-pill" onclick="setActiveTeam('B')">
+          <span class="team-dot" style="background: var(--team-b);"></span>
+          <div>
+            <div id="teamBName" class="team-name" style="color: var(--team-b);" onclick="editTeamName(event, 'B')" title="İsmi düzenlemek için tıklayın">Takım B</div>
+            <div id="teamBScore" class="team-score">0</div>
+          </div>
+          <span id="teamBCombo" class="combo-tag" style="display:none;">x1.25</span>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="controls-right">
+        <div class="seg-group" title="Tren Hızı">
+          <button class="seg-btn active" data-speed="normal" onclick="setTrainSpeed('normal')">Normal</button>
+          <button class="seg-btn" data-speed="fast" onclick="setTrainSpeed('fast')">Hızlı</button>
+          <button class="seg-btn" data-speed="express" onclick="setTrainSpeed('express')">Ekspres</button>
+        </div>
+
+        <button id="sceneToggleBtn" class="icon-btn" onclick="toggleSceneTheme()" title="Altın Saat / Gece Ekspresi">
+          <svg id="sunSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="moonSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="sceneLabel">Altın Saat</span>
+        </button>
+
+        <button class="icon-btn" onclick="openQuestionDrawer()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span>18 Soru</span>
+        </button>
+
+        <button class="icon-btn" onclick="toggleSound()" title="Ses Efektleri">
+          <svg id="soundOnSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+          <svg id="soundOffSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. HIGH-DPI SCENIC RAILWAY CANVAS -->
+    <section class="canvas-stage" id="canvasStage">
+      <canvas id="railwayCanvas"></canvas>
+      <div id="warningVignette" class="warning-vignette"></div>
+
+      <div class="canvas-hud">
+        <div class="hud-pill">
+          <span id="hudStatusDot" class="hud-dot"></span>
+          <span id="hudRoundBadge">TUR 01 / 18</span>
+          <span style="opacity:0.4;">|</span>
+          <span id="hudGrammarTag" style="color:#FBBF24;">Indirect Questions</span>
+        </div>
+
+        <div class="hud-pill">
+          <span id="hudSpeedReadout">HIZ: 1.0x</span>
+          <span style="opacity:0.4;">|</span>
+          <span id="hudRailProgress" style="color:#6EE7B7;">RAY: 0 / 6</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE CONTROL DECK -->
+    <main class="control-deck">
+      <div class="deck-inner">
+
+        <!-- Dialogue Prompt + Controls -->
+        <div class="dialogue-bar">
+          <div class="prompt-col">
+            <div class="speaker-a-row">
+              <span class="speaker-tag">Konuşmacı A</span>
+              <div id="speakerAText" class="speaker-a-text"></div>
+            </div>
+            <div id="speakerBPreview" class="speaker-b-preview"></div>
+          </div>
+
+          <div class="deck-actions">
+            <button id="hintBtn" class="btn-hint" onclick="useHint()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6" /><path d="M10 22h4" />
+                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+              </svg>
+              <span>İpucu (-25p)</span>
+            </button>
+
+            <button id="playPauseBtn" class="btn-primary" onclick="togglePlayPause()">
+              <svg id="playSvg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <svg id="pauseSvg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                <rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" />
+              </svg>
+              <span id="playPauseText">Treni Başlat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tactile Rail Block Buttons -->
+        <div id="railTray" class="rail-tray"></div>
+
+        <!-- Footer Shortcuts -->
+        <div class="deck-footer">
+          <span>[1-9, 0] Ray Yerleştir &nbsp;|&nbsp; [Space] Başlat / Duraklat &nbsp;|&nbsp; [H] İpucu &nbsp;|&nbsp; [Enter] Sonraki Tur</span>
+          <span id="activeTurnFooter" style="color: var(--team-a); font-weight: 700;">SIRA: TAKIM A</span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ROUND SUMMARY MODAL -->
+  <div id="summaryModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div id="sumIcon" style="width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;"></div>
+          <div>
+            <h2 id="sumTitle" class="font-title" style="font-size:19px; font-weight:800;">Köprü Tamamlandı!</h2>
+            <p id="sumSub" class="font-mono" style="font-size:12px; font-weight:700; color:#10B981;"></p>
+          </div>
+        </div>
+        <span id="sumTag" class="font-mono" style="font-size:11px; padding:4px 8px; border-radius:6px; background:#1E2636; color:#94A3B8;"></span>
+      </div>
+
+      <div class="modal-body">
+        <div style="background:#0E121A; border:1px solid var(--border); border-radius:10px; padding:14px;">
+          <div class="font-mono" style="font-size:10px; color:#94A3B8; margin-bottom:4px;">TAMAMLANAN CÜMLE</div>
+          <div id="sumFullSentence" style="font-size:17px; font-weight:700; color:#F8FAFC; line-height:1.45;"></div>
+        </div>
+
+        <div id="sumBreakdown" class="breakdown-grid">
+          <div class="bd-item"><div class="bd-label">TEMEL</div><div id="bdBase" class="bd-val">+100</div></div>
+          <div class="bd-item"><div class="bd-label">MESAFE</div><div id="bdDist" class="bd-val" style="color:#38BDF8;">+40</div></div>
+          <div class="bd-item"><div class="bd-label">HATASIZ</div><div id="bdClean" class="bd-val" style="color:#10B981;">+30</div></div>
+          <div class="bd-item"><div class="bd-label">COMBO</div><div id="bdCombo" class="bd-val" style="color:#FBBF24;">x1.0</div></div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="font-mono" style="font-size:11px; font-weight:700; color:#94A3B8;">TUZAK KELİMELER:</span>
+          <div id="sumTraps" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+
+        <div style="background:#1B2230; border-left:3px solid #F59E0B; border-radius:8px; padding:12px 14px;">
+          <div class="font-mono" style="font-size:10px; font-weight:800; color:#FBBF24; margin-bottom:4px;">DİLBİLGİSİ NOTU</div>
+          <p id="sumGrammarNote" style="font-size:13px; color:#CBD5E1; line-height:1.55;"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="icon-btn" onclick="retryCurrentRound()">Turu Tekrarla</button>
+        <button class="btn-primary" onclick="nextRoundFromModal()">
+          <span id="sumNextBtnText">Sonraki Tur (Enter)</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18 QUESTIONS DRAWER MODAL -->
+  <div id="drawerModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-title" style="font-size:18px; font-weight:800;">18 Soruluk Ray Hattı Havuzu</h3>
+          <p class="font-mono" style="font-size:11px; color:#94A3B8;">İstediğiniz tura tıklayarak doğrudan geçebilirsiniz.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="icon-btn" onclick="resetFullGame()" style="color:#FCA5A5; border-color:rgba(239,68,68,0.4);">Oyunu Sıfırla</button>
+          <button class="icon-btn" onclick="closeQuestionDrawer()">Kapat</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="drawerGrid" class="q-drawer-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL VICTORY PODIUM MODAL -->
+  <div id="podiumModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:500px; text-align:center;">
+      <div class="modal-body" style="padding:28px 24px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.45); color:#FBBF24; display:flex; align-items:center; justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+        </div>
+        <div class="font-mono" style="font-size:11px; color:#94A3B8; letter-spacing:0.1em;">TÜM 18 HAT TAMAMLANDI</div>
+        <h2 id="podiumWinner" class="font-title" style="font-size:26px; font-weight:800;">Takım A Kazandı!</h2>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; margin:8px 0;">
+          <div style="background:#1C2433; border:1px solid rgba(56,189,248,0.4); border-radius:12px; padding:16px;">
+            <div id="podNameA" class="font-mono" style="font-size:11px; font-weight:700; color:var(--team-a);">Takım A</div>
+            <div id="podScoreA" class="font-mono" style="font-size:30px; font-weight:800; margin-top:4px;">0</div>
+          </div>
+          <div style="background:#1C2433; border:1px solid rgba(251,146,60,0.4); border-radius:12px; padding:16px;">
+            <div id="podNameB" class="font-mono" style="font-size:11px; font-weight:700; color:var(--team-b);">Takım B</div>
+            <div id="podScoreB" class="font-mono" style="font-size:30px; font-weight:800; margin-top:4px;">0</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="width:100%; justify-content:center; height:44px;" onclick="resetFullGame()">
+          Yeni Sefer Başlat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       18 ORIGINAL, UNAMBIGUOUS B1-B2 TOEFL iBT 2026 BUILD A SENTENCE QUESTIONS
+       Every round has unique chunks (no duplicates between chunks or traps).
+       ========================================================================= */
+    const QUESTIONS = [
+      {
+        id: 1, grammarTag: "Indirect Questions",
+        context: "Excuse me, do you know what time the campus bookstore closes?",
+        prefix: "I was wondering", suffix: ".",
+        correctChunks: ["when", "it", "closes", "on", "Friday", "afternoons"],
+        traps: ["does", "closing"],
+        grammarNoteTR: "Dolaylı sorularda (I was wondering when...) 'does' yardımcı fiili kullanılmaz; özne + fiil (it closes) düz sırayla gelir."
+      },
+      {
+        id: 2, grammarTag: "Passive Voice",
+        context: "This new robotics workshop looks really impressive!",
+        prefix: "Yes, it", suffix: ".",
+        correctChunks: ["was", "built", "by", "senior", "engineering", "students"],
+        traps: ["building", "from"],
+        grammarNoteTR: "Geçmiş edilgen çatıda 'was + V3' (was built) kullanılır ve eylemi yapan kişi 'by' edatıyla belirtilir."
+      },
+      {
+        id: 3, grammarTag: "Second Conditional",
+        context: "Would you join the school theater club if your schedule were lighter?",
+        prefix: "If I", suffix: ".",
+        correctChunks: ["had", "more", "free", "time,", "I", "would join"],
+        traps: ["will join", "have"],
+        grammarNoteTR: "Şimdiki hayali durumlarda (Type 2) 'If + Past Simple (had), would + V1 (would join)' yapısı kullanılır."
+      },
+      {
+        id: 4, grammarTag: "Relative Clauses",
+        context: "Who is the person standing next to the principal?",
+        prefix: "That is", suffix: ".",
+        correctChunks: ["the", "coach", "who", "leads", "our", "debate team"],
+        traps: ["which", "leading"],
+        grammarNoteTR: "İnsanları tanımlarken 'which' değil 'who' kullanılır ve ardından çekimli fiil (leads) gelir."
+      },
+      {
+        id: 5, grammarTag: "Present Perfect",
+        context: "Your Spanish pronunciation is great! How long have you studied it?",
+        prefix: "I", suffix: ".",
+        correctChunks: ["have", "practiced", "almost", "every", "day", "since 2022"],
+        traps: ["for", "practicing"],
+        grammarNoteTR: "Belirli bir başlangıç yılı (2022) verildiğinde süre belirten 'for' yerine 'since' kullanılır."
+      },
+      {
+        id: 6, grammarTag: "Be Used To",
+        context: "Is it tough getting up at six for morning swim practice?",
+        prefix: "Not anymore, I am", suffix: ".",
+        correctChunks: ["used", "to", "waking", "up", "very", "early"],
+        traps: ["wake", "use"],
+        grammarNoteTR: "'Be used to' (alışkın olmak) kalıbındaki 'to' edat olduğu için ardından gelen fiil '-ing' (waking) alır."
+      },
+      {
+        id: 7, grammarTag: "Causative",
+        context: "Your laptop screen looks brand new! Did you fix it yourself?",
+        prefix: "No, I", suffix: ".",
+        correctChunks: ["got", "it", "repaired", "at", "a local", "shop"],
+        traps: ["repair", "repairing"],
+        grammarNoteTR: "Bir işi başkasına yaptırmayı anlatan ettirgen (Causative) yapıda 'get + nesne + V3 (repaired)' kullanılır."
+      },
+      {
+        id: 8, grammarTag: "Reported Speech",
+        context: "What did Mr. Clark ask when you met him after class?",
+        prefix: "He asked", suffix: ".",
+        correctChunks: ["if", "I", "had", "finished", "my", "lab report"],
+        traps: ["did", "finish"],
+        grammarNoteTR: "Evet/Hayır sorularını aktarırken 'did' atılır; 'if' + düz cümle sırası (I had finished) kullanılır."
+      },
+      {
+        id: 9, grammarTag: "Modals of Deduction",
+        context: "Where is Maya? She never misses photography club.",
+        prefix: "She", suffix: ".",
+        correctChunks: ["must", "have", "forgotten", "about", "today's", "meeting"],
+        traps: ["must forget", "forgetting"],
+        grammarNoteTR: "Geçmişe yönelik güçlü tahmin yürütürken 'must have + V3 (forgotten)' yapısı kullanılır."
+      },
+      {
+        id: 10, grammarTag: "Gerund vs Infinitive",
+        context: "How do you avoid getting distracted while studying for exams?",
+        prefix: "I always", suffix: ".",
+        correctChunks: ["avoid", "checking", "my", "phone", "during", "study hours"],
+        traps: ["to check", "checked"],
+        grammarNoteTR: "'Avoid' fiilinden sonra gelen ikinci fiil mutlaka '-ing' (Gerund: checking) alır."
+      },
+      {
+        id: 11, grammarTag: "First Conditional",
+        context: "Are we still holding the charity concert outdoors tomorrow?",
+        prefix: "If", suffix: ".",
+        correctChunks: ["it", "rains,", "we", "will", "move", "inside"],
+        traps: ["will rain", "moved"],
+        grammarNoteTR: "First Conditional yapısında 'If' cümleciği gelecek anlamı taşısa bile geniş zaman (rains) alır."
+      },
+      {
+        id: 12, grammarTag: "Comparatives",
+        context: "How was the physics quiz compared to last month's test?",
+        prefix: "Honestly, it was", suffix: ".",
+        correctChunks: ["much", "more", "challenging", "than", "I", "expected"],
+        traps: ["very", "that"],
+        grammarNoteTR: "Karşılaştırma sıfatları (more challenging) 'very' ile değil 'much' ile güçlendirilir ve 'than' ile bağlanır."
+      },
+      {
+        id: 13, grammarTag: "Too ... To",
+        context: "Why didn't you finish reading the history chapter last night?",
+        prefix: "I was", suffix: ".",
+        correctChunks: ["too", "tired", "to", "focus", "on", "the text"],
+        traps: ["enough", "focusing"],
+        grammarNoteTR: "'Too + sıfat + to + yalın fiil' (too tired to focus) bir eylemi yapamayacak kadar aşırılık bildirir."
+      },
+      {
+        id: 14, grammarTag: "Although vs Despite",
+        context: "Did the rain stop students from coming to the art fair?",
+        prefix: "Surprisingly,", suffix: ".",
+        correctChunks: ["although", "it", "rained,", "many", "people", "still came"],
+        traps: ["despite", "but"],
+        grammarNoteTR: "'Although' tam cümle alır ve aynı cümlede 'but' ile birlikte kullanılmaz; 'despite' ise isim ister."
+      },
+      {
+        id: 15, grammarTag: "Should Have",
+        context: "You look worried about tomorrow's math presentation.",
+        prefix: "I really", suffix: ".",
+        correctChunks: ["should", "have", "practiced", "my", "slides", "earlier"],
+        traps: ["should practice", "practicing"],
+        grammarNoteTR: "Geçmişte yapılmamış bir görev veya pişmanlık için 'should have + V3 (practiced)' kullanılır."
+      },
+      {
+        id: 16, grammarTag: "Polite Requests",
+        context: "How can I help you at the library desk today?",
+        prefix: "Would you mind", suffix: "?",
+        correctChunks: ["showing", "me", "where", "the", "science", "journals are"],
+        traps: ["to show", "are journals"],
+        grammarNoteTR: "'Would you mind' ardından '-ing' (showing) alır; içindeki dolaylı soru düz sırayla (journals are) kurulur."
+      },
+      {
+        id: 17, grammarTag: "So ... That",
+        context: "Was the astronomy guest lecture really that good?",
+        prefix: "The speaker was", suffix: ".",
+        correctChunks: ["so", "engaging", "that", "nobody", "wanted", "to leave"],
+        traps: ["such", "which"],
+        grammarNoteTR: "Tek başına bir sıfatın önünde 'so + sıfat + that' (so engaging that) kullanılır; 'such' isim gerektirir."
+      },
+      {
+        id: 18, grammarTag: "Past Perfect",
+        context: "Did you catch the opening scene of the school play?",
+        prefix: "By the time we arrived,", suffix: ".",
+        correctChunks: ["the", "first", "act", "had", "already", "started"],
+        traps: ["has started", "starting"],
+        grammarNoteTR: "Geçmişteki bir olaydan (arrived) daha önce tamamlanmış eylem için Past Perfect (had already started) kullanılır."
+      }
+    ];
+
+    /* =========================================================================
+       GAME STATE
+       ========================================================================= */
+    const BASE_SPEEDS = { normal: 0.022, fast: 0.031, express: 0.042 }; // fraction of canvas width per second
+    let speedPreset = "normal";
+    let sceneTheme = "sunset"; // 'sunset' | 'night'
+    let soundOn = true;
+
+    let currentIdx = 0;
+    let solvedRounds = new Set();
+    let activeTeam = "A";
+    let autoTurn = true;
+    let teams = {
+      A: { name: "Takım A", score: 0, combo: 0 },
+      B: { name: "Takım B", score: 0, combo: 0 }
+    };
+    let isEditingName = false;
+
+    // Round runtime state
+    let roundState = "ready"; // 'ready' | 'running' | 'paused' | 'victory_anim' | 'derailed' | 'summary'
+    let currentSlot = 0;
+    let tiles = []; // { id, text, isTrap, used, lockedTrap }
+    let placedSlots = []; // { text, bounce: 0..1 }
+    let speedMult = 1.0;
+    let roundErrors = 0;
+    let hintPenalty = 0;
+
+    // Train & World Physics (normalized X: 0.0 left edge -> 1.0 right edge)
+    // Left cliff: 0.00 -> 0.20, Bridge canyon: 0.20 -> 0.80, Right cliff & tunnel: 0.80 -> 1.00
+    const BRIDGE_START = 0.20;
+    const BRIDGE_END = 0.80;
+    let trainX = 0.14; // front bumper X in normalized 0..1 coords
+    let wheelAngle = 0;
+    let worldTime = 0;
+    let shakeTime = 0;
+    let shakeMag = 0;
+    let boilerOverpressure = 0; // >0 emits orange embers
+
+    // Particles & Animated Objects
+    let clouds = [];
+    let stars = [];
+    let steamPuffs = [];
+    let sparks = [];
+    let boulders = [];
+    let confetti = [];
+    let chugTimer = 0;
+
+    /* =========================================================================
+       WEB AUDIO API PROCEDURAL SOUND ENGINE
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playOsc(freq, dur, type = "sine", vol = 0.15, delay = 0, endFreq = null) {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + delay + dur);
+        g.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function playNoiseBurst(dur, filterFreq, filterType = "bandpass", vol = 0.12, delay = 0) {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const len = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * dur * 0.45));
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filt = ctx.createBiquadFilter();
+        filt.type = filterType;
+        filt.frequency.value = filterFreq;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        src.connect(filt);
+        filt.connect(g);
+        g.connect(ctx.destination);
+        src.start(ctx.currentTime + delay);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      chug: () => playNoiseBurst(0.075, 520, "bandpass", 0.065),
+      railClank: (step) => {
+        const pitch = Math.min(980, 420 + step * 55);
+        playOsc(pitch, 0.07, "triangle", 0.2, 0, pitch * 1.15);
+        playOsc(pitch * 1.5, 0.1, "sine", 0.12, 0.02);
+        playNoiseBurst(0.06, 2200, "highpass", 0.1);
+      },
+      rockSmash: () => {
+        playOsc(115, 0.34, "sine", 0.32, 0, 32);
+        playNoiseBurst(0.38, 380, "lowpass", 0.28, 0);
+        playNoiseBurst(0.25, 1800, "bandpass", 0.16, 0.08);
+      },
+      wrongOrder: () => {
+        playOsc(210, 0.12, "sawtooth", 0.14, 0, 150);
+      },
+      brakeScreech: () => {
+        playOsc(1450, 0.45, "sawtooth", 0.12, 0, 720);
+        playNoiseBurst(0.45, 2400, "bandpass", 0.18, 0);
+      },
+      steamWhistle: () => {
+        // Rich harmonic dual-tone train whistle
+        playOsc(493.88, 0.55, "triangle", 0.16, 0, 488);
+        playOsc(587.33, 0.55, "triangle", 0.15, 0, 582);
+        playOsc(739.99, 0.52, "sine", 0.1, 0.02);
+        playNoiseBurst(0.45, 1600, "bandpass", 0.07, 0);
+        // Victory chime
+        playOsc(523.25, 0.14, "sine", 0.14, 0.32);
+        playOsc(659.25, 0.14, "sine", 0.14, 0.42);
+        playOsc(783.99, 0.28, "sine", 0.16, 0.52);
+      }
+    };
+
+    /* =========================================================================
+       CANVAS INITIALIZATION & SCENIC RENDERING ENGINE
+       ========================================================================= */
+    const canvas = document.getElementById("railwayCanvas");
+    const ctx = canvas.getContext("2d");
+    let cw = 1200, ch = 360;
+
+    function initScenery() {
+      clouds = [];
+      for (let i = 0; i < 6; i++) {
+        clouds.push({
+          x: Math.random(),
+          y: 0.1 + Math.random() * 0.22,
+          w: 0.09 + Math.random() * 0.08,
+          speed: 0.004 + Math.random() * 0.005
+        });
+      }
+      stars = [];
+      for (let i = 0; i < 70; i++) {
+        stars.push({
+          x: Math.random(),
+          y: Math.random() * 0.52,
+          r: 0.8 + Math.random() * 1.5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      cw = Math.max(320, rect.width);
+      ch = Math.max(240, rect.height);
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function getPalette() {
+      if (sceneTheme === "night") {
+        return {
+          skyTop: "#0B1021", skyMid: "#151F3B", skyLow: "#263159",
+          mtnFar: "#1A2442", mtnMid: "#131C35", mtnNear: "#0D1528",
+          cliff: "#1A202E", cliffHighlight: "#2A3347",
+          riverTop: "#13294B", riverLow: "#0A1931", riverGlint: "rgba(186, 230, 253, 0.35)",
+          pine: "#0A1221", cloud: "rgba(148, 163, 184, 0.12)",
+          pier: "#252E42", blueprint: "rgba(56, 189, 248, 0.7)",
+          plaqueBg: "rgba(15, 23, 42, 0.92)", plaqueBorder: "#38BDF8"
+        };
+      }
+      return {
+        skyTop: "#354F73", skyMid: "#C96A5B", skyLow: "#F4B47B",
+        mtnFar: "#6D6A8A", mtnMid: "#4F5373", mtnNear: "#333D54",
+        cliff: "#3A323A", cliffHighlight: "#5C4B4E",
+        riverTop: "#4B799E", riverLow: "#2B4C6B", riverGlint: "rgba(254, 240, 138, 0.48)",
+        pine: "#1F2A38", cloud: "rgba(255, 232, 205, 0.42)",
+        pier: "#3B3740", blueprint: "rgba(253, 224, 71, 0.78)",
+        plaqueBg: "rgba(22, 28, 39, 0.92)", plaqueBorder: "#F59E0B"
+      };
+    }
+
+    function drawPineTree(x, y, scale, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y - 28 * scale);
+      ctx.lineTo(x - 10 * scale, y - 8 * scale);
+      ctx.lineTo(x - 5 * scale, y - 8 * scale);
+      ctx.lineTo(x - 13 * scale, y + 4 * scale);
+      ctx.lineTo(x + 13 * scale, y + 4 * scale);
+      ctx.lineTo(x + 5 * scale, y - 8 * scale);
+      ctx.lineTo(x + 10 * scale, y - 8 * scale);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawScene(dt) {
+      const pal = getPalette();
+      const trackY = ch * 0.64;
+
+      ctx.save();
+      if (shakeTime > 0) {
+        const dx = (Math.random() - 0.5) * shakeMag;
+        const dy = (Math.random() - 0.5) * shakeMag;
+        ctx.translate(dx, dy);
+      }
+
+      // 1. Sky Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, ch * 0.75);
+      skyGrad.addColorStop(0, pal.skyTop);
+      skyGrad.addColorStop(0.55, pal.skyMid);
+      skyGrad.addColorStop(1, pal.skyLow);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Sun or Moon + Stars
+      if (sceneTheme === "night") {
+        stars.forEach(s => {
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(worldTime * 1.4 + s.phase));
+          ctx.fillStyle = `rgba(248, 250, 252, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x * cw, s.y * ch, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        // Glowing Moon
+        const mx = cw * 0.76, my = ch * 0.2;
+        const halo = ctx.createRadialGradient(mx, my, 8, mx, my, 52);
+        halo.addColorStop(0, "rgba(224, 242, 254, 0.35)");
+        halo.addColorStop(1, "rgba(224, 242, 254, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(mx, my, 52, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#F0F9FF";
+        ctx.beginPath();
+        ctx.arc(mx, my, 16, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Warm Golden Hour Sun
+        const sx = cw * 0.62, sy = ch * 0.42;
+        const sunHalo = ctx.createRadialGradient(sx, sy, 12, sx, sy, 110);
+        sunHalo.addColorStop(0, "rgba(254, 240, 138, 0.65)");
+        sunHalo.addColorStop(0.45, "rgba(251, 146, 60, 0.25)");
+        sunHalo.addColorStop(1, "rgba(251, 146, 60, 0)");
+        ctx.fillStyle = sunHalo;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 110, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FEF3C7";
+        ctx.beginPath();
+        ctx.arc(sx, sy, 24, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Parallax Clouds
+      ctx.fillStyle = pal.cloud;
+      clouds.forEach(c => {
+        c.x += c.speed * dt;
+        if (c.x > 1.15) c.x = -0.15;
+        const cx = c.x * cw, cy = c.y * ch, w = c.w * cw;
+        ctx.beginPath();
+        ctx.roundRect(cx, cy, w, 14, 7);
+        ctx.roundRect(cx + w * 0.18, cy - 9, w * 0.55, 14, 7);
+        ctx.fill();
+      });
+
+      // 3. Layered Alpine Mountains
+      drawMountainRange(pal.mtnFar, ch * 0.58, [
+        [0, 0.46], [0.15, 0.28], [0.32, 0.44], [0.5, 0.22], [0.68, 0.42], [0.84, 0.26], [1, 0.4]
+      ]);
+      drawMountainRange(pal.mtnMid, ch * 0.68, [
+        [0, 0.54], [0.18, 0.38], [0.38, 0.56], [0.58, 0.36], [0.78, 0.52], [1, 0.38]
+      ]);
+
+      // 4. Shimmering Canyon River at Bottom
+      const riverY = ch * 0.85;
+      const rGrad = ctx.createLinearGradient(0, riverY, 0, ch);
+      rGrad.addColorStop(0, pal.riverTop);
+      rGrad.addColorStop(1, pal.riverLow);
+      ctx.fillStyle = rGrad;
+      ctx.fillRect(0, riverY, cw, ch - riverY);
+
+      ctx.fillStyle = pal.riverGlint;
+      for (let i = 0; i < 14; i++) {
+        const gx = ((i * 0.085 + worldTime * 0.018) % 1) * cw;
+        const gy = riverY + 6 + (i % 3) * 10;
+        ctx.fillRect(gx, gy, 28 + (i % 4) * 10, 2);
+      }
+
+      // 5. Left & Right Canyon Cliffs
+      const leftEdge = cw * BRIDGE_START;
+      const rightEdge = cw * BRIDGE_END;
+
+      // Left cliff
+      ctx.fillStyle = pal.cliff;
+      ctx.beginPath();
+      ctx.moveTo(0, trackY);
+      ctx.lineTo(leftEdge, trackY);
+      ctx.lineTo(leftEdge - 18, ch);
+      ctx.lineTo(0, ch);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right cliff
+      ctx.beginPath();
+      ctx.moveTo(rightEdge, trackY);
+      ctx.lineTo(cw, trackY);
+      ctx.lineTo(cw, ch);
+      ctx.lineTo(rightEdge + 18, ch);
+      ctx.closePath();
+      ctx.fill();
+
+      // Pine silhouettes on cliffs
+      drawPineTree(cw * 0.04, trackY - 2, 1.1, pal.pine);
+      drawPineTree(cw * 0.08, trackY - 2, 0.85, pal.pine);
+      drawPineTree(cw * 0.85, trackY - 46, 0.9, pal.pine);
+      drawPineTree(cw * 0.94, trackY - 54, 1.15, pal.pine);
+
+      // Left Departure Platform & Semaphore Signal
+      ctx.fillStyle = pal.cliffHighlight;
+      ctx.fillRect(0, trackY - 4, leftEdge, 6);
+      drawSemaphore(leftEdge - 24, trackY, roundState === "running" || roundState === "victory_anim");
+
+      // 6. Bridge Piers & Slots (Viaduct)
+      const q = QUESTIONS[currentIdx];
+      const numSlots = q.correctChunks.length;
+      const bridgeW = rightEdge - leftEdge;
+      const slotW = bridgeW / numSlots;
+
+      // Vertical Steel/Stone Piers
+      ctx.fillStyle = pal.pier;
+      for (let i = 1; i < numSlots; i++) {
+        const px = leftEdge + i * slotW;
+        ctx.fillRect(px - 4, trackY + 6, 8, ch - trackY);
+        // Cross bracing
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px - 4, trackY + 14);
+        ctx.lineTo(px + 4, trackY + 34);
+        ctx.stroke();
+      }
+
+      // Draw Each Bridge Slot (Built or Blueprint)
+      for (let i = 0; i < numSlots; i++) {
+        const sx = leftEdge + i * slotW;
+        const placed = placedSlots[i];
+
+        if (placed) {
+          // Bounce offset when newly snapped
+          const bounceY = Math.sin(placed.bounce * Math.PI) * -8;
+          const ry = trackY + bounceY;
+
+          // Steel girder
+          ctx.fillStyle = "#334155";
+          ctx.fillRect(sx + 1, ry + 3, slotW - 2, 7);
+          // Timber ties
+          ctx.fillStyle = "#78350F";
+          for (let t = sx + 5; t < sx + slotW - 6; t += 11) {
+            ctx.fillRect(t, ry, 5, 4);
+          }
+          // Bright steel rail top
+          ctx.fillStyle = "#E2E8F0";
+          ctx.fillRect(sx, ry - 2, slotW, 2.5);
+
+          // Word Plaque directly under track segment
+          const plaqueW = Math.min(slotW - 6, Math.max(54, placed.text.length * 8.5 + 16));
+          const px = sx + (slotW - plaqueW) / 2;
+          const py = ry + 16;
+          ctx.fillStyle = pal.plaqueBg;
+          ctx.strokeStyle = pal.plaqueBorder;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(px, py, plaqueW, 24, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#F8FAFC";
+          ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(placed.text, sx + slotW / 2, py + 12.5, plaqueW - 8);
+        } else {
+          // Unbuilt dashed blueprint guide
+          ctx.save();
+          ctx.strokeStyle = i === currentSlot ? pal.blueprint : "rgba(148, 163, 184, 0.28)";
+          ctx.lineWidth = i === currentSlot ? 2.5 : 1.5;
+          ctx.setLineDash([6, 5]);
+          ctx.beginPath();
+          ctx.moveTo(sx + 4, trackY);
+          ctx.lineTo(sx + slotW - 4, trackY);
+          ctx.stroke();
+          ctx.restore();
+
+          // Slot index pill
+          ctx.fillStyle = i === currentSlot ? "rgba(245, 158, 11, 0.25)" : "rgba(15, 23, 42, 0.55)";
+          ctx.beginPath();
+          ctx.roundRect(sx + slotW / 2 - 12, trackY + 14, 24, 18, 4);
+          ctx.fill();
+          ctx.fillStyle = i === currentSlot ? "#FBBF24" : "#94A3B8";
+          ctx.font = "700 10px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(i + 1), sx + slotW / 2, trackY + 23);
+        }
+      }
+
+      // Solid rails on left & right cliffs
+      ctx.fillStyle = "#CBD5E1";
+      ctx.fillRect(0, trackY - 2, leftEdge, 2.5);
+      ctx.fillRect(rightEdge, trackY - 2, cw - rightEdge, 2.5);
+
+      // 7. Express Train (Locomotive + Tender + Coach)
+      const trainPixelX = trainX * cw;
+      drawExpressTrain(trainPixelX, trackY - 2);
+
+      // 8. Right Cliff Arched Stone Mountain Tunnel (drawn AFTER train so train enters inside!)
+      drawMountainTunnel(rightEdge + 12, trackY, currentSlot >= numSlots);
+
+      // 9. Falling Boulders (Trap Effect)
+      boulders.forEach(b => {
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillStyle = "#57534E";
+        ctx.strokeStyle = "#292524";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-18, -12);
+        ctx.lineTo(4, -20);
+        ctx.lineTo(20, -6);
+        ctx.lineTo(14, 16);
+        ctx.lineTo(-10, 18);
+        ctx.lineTo(-20, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 10. Steam Puffs, Sparks & Confetti
+      steamPuffs.forEach(p => {
+        ctx.fillStyle = p.isEmber
+          ? `rgba(251, 146, 60, ${p.life.toFixed(2)})`
+          : `rgba(241, 245, 249, ${(p.life * 0.65).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      sparks.forEach(s => {
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.fillRect(s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
+      });
+      ctx.globalAlpha = 1;
+
+      confetti.forEach(c => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, c.life);
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function drawMountainRange(color, baseY, pts) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, ch);
+      pts.forEach(([px, py]) => ctx.lineTo(px * cw, py * ch));
+      ctx.lineTo(cw, ch);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawSemaphore(x, y, isGo) {
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y - 48);
+      ctx.stroke();
+
+      // Signal arm
+      ctx.save();
+      ctx.translate(x, y - 42);
+      ctx.rotate(isGo ? -0.6 : 0);
+      ctx.fillStyle = isGo ? "#10B981" : "#EF4444";
+      ctx.fillRect(0, -3, 18, 6);
+      ctx.restore();
+
+      // Lamp
+      ctx.fillStyle = isGo ? "#10B981" : "#EF4444";
+      ctx.beginPath();
+      ctx.arc(x, y - 42, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawMountainTunnel(x, y, isGreen) {
+      // Mountain rock mass over tunnel
+      ctx.fillStyle = sceneTheme === "night" ? "#151C2C" : "#2F2A33";
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 22, y - 82);
+      ctx.lineTo(cw, y - 96);
+      ctx.lineTo(cw, y + 6);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dark tunnel interior arch
+      ctx.fillStyle = "#090D16";
+      ctx.beginPath();
+      ctx.arc(x + 14, y - 22, 22, Math.PI, 0);
+      ctx.lineTo(x + 36, y);
+      ctx.lineTo(x - 8, y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Stone arch border
+      ctx.strokeStyle = "#64748B";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(x + 14, y - 22, 22, Math.PI, 0);
+      ctx.stroke();
+
+      // Signal Light above tunnel
+      const sigColor = isGreen ? "#10B981" : "#EF4444";
+      ctx.fillStyle = sigColor;
+      ctx.shadowColor = sigColor;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(x + 14, y - 54, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    function drawExpressTrain(frontX, railY) {
+      // Dimensions
+      const locoW = 78, tenderW = 42, coachW = 68, gap = 6;
+      const locoX = frontX - locoW;
+      const tenderX = locoX - gap - tenderW;
+      const coachX = tenderX - gap - coachW;
+
+      // Headlight beam (dramatic at night, subtle at sunset)
+      const beamGrad = ctx.createLinearGradient(frontX, railY - 20, frontX + 160, railY - 20);
+      if (sceneTheme === "night") {
+        beamGrad.addColorStop(0, "rgba(254, 240, 138, 0.45)");
+        beamGrad.addColorStop(1, "rgba(254, 240, 138, 0)");
+      } else {
+        beamGrad.addColorStop(0, "rgba(254, 240, 138, 0.16)");
+        beamGrad.addColorStop(1, "rgba(254, 240, 138, 0)");
+      }
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(frontX - 2, railY - 24);
+      ctx.lineTo(frontX + 155, railY - 48);
+      ctx.lineTo(frontX + 155, railY + 4);
+      ctx.lineTo(frontX - 2, railY - 14);
+      ctx.closePath();
+      ctx.fill();
+
+      // --- PASSENGER COACH ---
+      ctx.fillStyle = "#991B1B";
+      ctx.beginPath();
+      ctx.roundRect(coachX, railY - 34, coachW, 25, 4);
+      ctx.fill();
+      ctx.fillStyle = "#F59E0B";
+      ctx.fillRect(coachX, railY - 15, coachW, 3);
+      // Warm illuminated windows
+      ctx.fillStyle = sceneTheme === "night" ? "#FDE047" : "#FEF3C7";
+      for (let w = 0; w < 4; w++) {
+        ctx.fillRect(coachX + 7 + w * 15, railY - 28, 10, 9);
+      }
+      drawSpokedWheel(coachX + 14, railY - 6, 6);
+      drawSpokedWheel(coachX + coachW - 14, railY - 6, 6);
+
+      // Couplers
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(coachX + coachW, railY - 14, gap, 4);
+      ctx.fillRect(tenderX + tenderW, railY - 14, gap, 4);
+
+      // --- COAL TENDER ---
+      ctx.fillStyle = "#7F1D1D";
+      ctx.fillRect(tenderX, railY - 28, tenderW, 19);
+      ctx.fillStyle = "#1E293B";
+      ctx.beginPath();
+      ctx.arc(tenderX + tenderW / 2, railY - 28, 14, Math.PI, 0);
+      ctx.fill();
+      drawSpokedWheel(tenderX + 10, railY - 6, 6);
+      drawSpokedWheel(tenderX + tenderW - 10, railY - 6, 6);
+
+      // --- CLASSIC EXPRESS LOCOMOTIVE ---
+      // Cab
+      ctx.fillStyle = "#B91C1C";
+      ctx.fillRect(locoX, railY - 40, 26, 31);
+      ctx.fillStyle = "#D97706";
+      ctx.fillRect(locoX - 3, railY - 43, 32, 4); // roof
+      ctx.fillStyle = sceneTheme === "night" ? "#FDE047" : "#FEF3C7";
+      ctx.fillRect(locoX + 6, railY - 34, 14, 11); // cab window
+
+      // Boiler
+      ctx.fillStyle = "#1E293B";
+      ctx.beginPath();
+      ctx.roundRect(locoX + 24, railY - 32, 48, 22, 4);
+      ctx.fill();
+      // Brass bands
+      ctx.fillStyle = "#F59E0B";
+      ctx.fillRect(locoX + 34, railY - 32, 3, 22);
+      ctx.fillRect(locoX + 52, railY - 32, 3, 22);
+      // Smokestack
+      ctx.fillStyle = "#0F172A";
+      ctx.fillRect(locoX + 57, railY - 45, 9, 14);
+      ctx.fillStyle = "#F59E0B";
+      ctx.fillRect(locoX + 55, railY - 47, 13, 3);
+
+      // Cowcatcher
+      ctx.fillStyle = "#B91C1C";
+      ctx.beginPath();
+      ctx.moveTo(frontX - 6, railY - 12);
+      ctx.lineTo(frontX + 4, railY - 2);
+      ctx.lineTo(frontX - 6, railY - 2);
+      ctx.closePath();
+      ctx.fill();
+
+      // Glowing firebox under cab
+      ctx.fillStyle = boilerOverpressure > 0 ? "#EF4444" : "#F97316";
+      ctx.fillRect(locoX + 6, railY - 12, 14, 4);
+
+      // Drive Wheels + Animated Piston Connecting Rod
+      const w1x = locoX + 18, w2x = locoX + 38, w3x = locoX + 58;
+      drawSpokedWheel(w1x, railY - 8, 8);
+      drawSpokedWheel(w2x, railY - 8, 8);
+      drawSpokedWheel(w3x, railY - 6, 6);
+
+      const rodOffX = Math.cos(wheelAngle) * 4;
+      const rodOffY = Math.sin(wheelAngle) * 4;
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(w1x + rodOffX, railY - 8 + rodOffY);
+      ctx.lineTo(w2x + rodOffX, railY - 8 + rodOffY);
+      ctx.lineTo(locoX + 62, railY - 10);
+      ctx.stroke();
+
+      // Derailment red warning beacon
+      if (roundState === "derailed") {
+        const pulse = 0.5 + 0.5 * Math.sin(worldTime * 12);
+        ctx.fillStyle = `rgba(239, 68, 68, ${pulse.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(frontX - 8, railY - 36, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawSpokedWheel(x, y, r) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(wheelAngle);
+      ctx.fillStyle = "#1E293B";
+      ctx.strokeStyle = "#D97706";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * -r, Math.sin(a) * -r);
+        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       ANIMATION & PHYSICS LOOP
+       ========================================================================= */
+    let lastFrameTime = performance.now();
+
+    function gameLoop(now) {
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+      worldTime += dt;
+
+      if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+      if (boilerOverpressure > 0) boilerOverpressure = Math.max(0, boilerOverpressure - dt);
+
+      // Animate placed slot bounces
+      placedSlots.forEach(s => {
+        if (s && s.bounce > 0) s.bounce = Math.max(0, s.bounce - dt * 3.8);
+      });
+
+      // Train motion
+      const q = QUESTIONS[currentIdx];
+      const numSlots = q.correctChunks.length;
+      const safeLimitX = BRIDGE_START + (currentSlot / numSlots) * (BRIDGE_END - BRIDGE_START);
+
+      if (roundState === "running") {
+        const vel = BASE_SPEEDS[speedPreset] * speedMult;
+        trainX += vel * dt;
+        wheelAngle += vel * dt * 55;
+
+        // Rhythmic chug-chug sound
+        chugTimer -= dt * speedMult;
+        if (chugTimer <= 0) {
+          SFX.chug();
+          chugTimer = 0.28 / (BASE_SPEEDS[speedPreset] / 0.022);
+        }
+
+        // Emit chimney steam puffs
+        if (Math.random() < 0.35) {
+          const chimX = trainX * cw - 16;
+          const chimY = ch * 0.64 - 48;
+          steamPuffs.push({
+            x: chimX, y: chimY,
+            vx: -18 - Math.random() * 14,
+            vy: -24 - Math.random() * 20,
+            r: 4 + Math.random() * 4,
+            life: 1,
+            isEmber: boilerOverpressure > 0 && Math.random() < 0.45
+          });
+        }
+
+        // Check derailment at unbuilt canyon gap
+        if (currentSlot < numSlots && trainX >= safeLimitX - 0.004) {
+          trainX = safeLimitX - 0.004;
+          triggerDerailment();
+        }
+      } else if (roundState === "victory_anim") {
+        const vel = 0.22;
+        trainX += vel * dt;
+        wheelAngle += vel * dt * 55;
+
+        if (Math.random() < 0.6) {
+          steamPuffs.push({
+            x: trainX * cw - 16, y: ch * 0.64 - 48,
+            vx: -30, vy: -35 - Math.random() * 25,
+            r: 5 + Math.random() * 5, life: 1, isEmber: false
+          });
+        }
+
+        if (trainX > 1.15) {
+          roundState = "summary";
+          openSummaryModal(true);
+        }
+      }
+
+      // Update falling boulders
+      boulders.forEach(b => {
+        b.vy += 950 * dt;
+        b.y += b.vy * dt;
+        b.rot += b.vRot * dt;
+        if (!b.hit && b.y >= ch * 0.62) {
+          b.hit = true;
+          b.life = 0;
+          shakeTime = 0.42;
+          shakeMag = 10;
+          SFX.rockSmash();
+          spawnSparks(b.x, ch * 0.63, ["#78716C", "#EF4444", "#F59E0B", "#D6D3D1"], 36);
+        }
+      });
+      boulders = boulders.filter(b => b.life > 0);
+
+      // Update steam, sparks, confetti
+      steamPuffs.forEach(p => {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.r += 14 * dt;
+        p.life -= 0.9 * dt;
+      });
+      steamPuffs = steamPuffs.filter(p => p.life > 0);
+
+      sparks.forEach(s => {
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.vy += 420 * dt;
+        s.life -= 1.8 * dt;
+      });
+      sparks = sparks.filter(s => s.life > 0);
+
+      confetti.forEach(c => {
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.vy += 260 * dt;
+        c.rot += c.vRot * dt;
+        c.life -= 0.45 * dt;
+      });
+      confetti = confetti.filter(c => c.life > 0);
+
+      drawScene(dt);
+      requestAnimationFrame(gameLoop);
+    }
+
+    function spawnSparks(x, y, colors, count = 24) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 60 + Math.random() * 210;
+        sparks.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 90,
+          size: 3 + Math.random() * 3.5,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+    }
+
+    function spawnVictoryConfetti() {
+      const colors = ["#F59E0B", "#10B981", "#38BDF8", "#FDE047", "#F8FAFC"];
+      for (let i = 0; i < 65; i++) {
+        confetti.push({
+          x: cw * (0.25 + Math.random() * 0.55),
+          y: ch * 0.25,
+          vx: (Math.random() - 0.5) * 180,
+          vy: -80 - Math.random() * 140,
+          w: 6 + Math.random() * 5,
+          h: 3 + Math.random() * 3,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 10,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+    }
+
+    /* =========================================================================
+       ROUND FLOW & TILE INTERACTION
+       ========================================================================= */
+    function loadRound(idx) {
+      currentIdx = ((idx % QUESTIONS.length) + QUESTIONS.length) % QUESTIONS.length;
+      const q = QUESTIONS[currentIdx];
+
+      roundState = "ready";
+      currentSlot = 0;
+      placedSlots = Array(q.correctChunks.length).fill(null);
+      speedMult = 1.0;
+      roundErrors = 0;
+      hintPenalty = 0;
+      trainX = 0.14;
+      boilerOverpressure = 0;
+      boulders = [];
+      confetti = [];
+
+      // Shuffle chunks + traps
+      const pool = [
+        ...q.correctChunks.map((t, i) => ({ id: `c${i}`, text: t, isTrap: false, used: false, lockedTrap: false })),
+        ...q.traps.map((t, i) => ({ id: `x${i}`, text: t, isTrap: true, used: false, lockedTrap: false }))
+      ];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      tiles = pool;
+
+      document.getElementById("speakerAText").textContent = `"${q.context}"`;
+      document.getElementById("hudRoundBadge").textContent = `TUR ${String(currentIdx + 1).padStart(2, "0")} / ${QUESTIONS.length}`;
+      document.getElementById("hudGrammarTag").textContent = q.grammarTag;
+
+      updateHudAndButtons();
+      renderPreviewBar();
+      renderRailTray();
+      renderTeamsUI();
+    }
+
+    function updateHudAndButtons() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("hudSpeedReadout").textContent = `HIZ: ${speedMult.toFixed(2)}x`;
+      document.getElementById("hudRailProgress").textContent = `RAY: ${currentSlot} / ${q.correctChunks.length}`;
+
+      const dot = document.getElementById("hudStatusDot");
+      dot.className = "hud-dot" + (speedMult >= 1.35 ? " danger" : speedMult > 1.0 ? " warn" : "");
+
+      const btn = document.getElementById("playPauseBtn");
+      const playSvg = document.getElementById("playSvg");
+      const pauseSvg = document.getElementById("pauseSvg");
+      const txt = document.getElementById("playPauseText");
+
+      if (roundState === "running") {
+        btn.classList.add("paused-state");
+        playSvg.style.display = "none";
+        pauseSvg.style.display = "block";
+        txt.textContent = "Duraklat";
+      } else {
+        btn.classList.remove("paused-state");
+        playSvg.style.display = "block";
+        pauseSvg.style.display = "none";
+        txt.textContent = roundState === "paused" ? "Devam Et" : "Treni Başlat";
+      }
+      document.getElementById("hintBtn").disabled = (roundState === "victory_anim" || roundState === "derailed" || roundState === "summary");
+    }
+
+    function renderPreviewBar() {
+      const q = QUESTIONS[currentIdx];
+      const bar = document.getElementById("speakerBPreview");
+      let html = `<span class="speaker-tag" style="background:rgba(16,185,129,0.14); color:#10B981; border-color:rgba(16,185,129,0.3);">Yanıt</span>`;
+      if (q.prefix) html += `<span style="font-weight:700; color:#F8FAFC;">${q.prefix}</span>`;
+
+      q.correctChunks.forEach((w, i) => {
+        if (i < currentSlot) {
+          html += `<span class="preview-chip">${w}</span>`;
+        } else {
+          html += `<span class="preview-blank ${i === currentSlot ? "next" : ""}"></span>`;
+        }
+      });
+
+      if (q.suffix) html += `<span style="font-weight:800; color:#94A3B8;">${q.suffix}</span>`;
+      bar.innerHTML = html;
+    }
+
+    function renderRailTray() {
+      const tray = document.getElementById("railTray");
+      tray.innerHTML = "";
+      const locked = (roundState === "victory_anim" || roundState === "derailed" || roundState === "summary");
+
+      tiles.forEach((tile, idx) => {
+        const keyNum = idx < 9 ? String(idx + 1) : (idx === 9 ? "0" : "");
+        const btn = document.createElement("button");
+        btn.id = `rail-${tile.id}`;
+        btn.disabled = tile.used || tile.lockedTrap || locked;
+        btn.className = "rail-block" + (tile.used ? " used" : "") + (tile.lockedTrap ? " trap-locked" : "");
+        btn.onclick = () => handleRailClick(tile, btn);
+
+        btn.innerHTML = `
+          ${keyNum ? `<span class="key-badge">${keyNum}</span>` : ""}
+          <span>${tile.text}</span>
+          ${tile.lockedTrap ? `<span class="trap-stamp">TUZAK</span>` : ""}
+        `;
+        tray.appendChild(btn);
+      });
+    }
+
+    function togglePlayPause() {
+      if (roundState === "ready" || roundState === "paused") {
+        roundState = "running";
+      } else if (roundState === "running") {
+        roundState = "paused";
+      }
+      updateHudAndButtons();
+    }
+
+    function handleRailClick(tile, btnEl) {
+      if (tile.used || tile.lockedTrap) return;
+      if (roundState === "victory_anim" || roundState === "derailed" || roundState === "summary") return;
+
+      if (roundState === "ready" || roundState === "paused") {
+        roundState = "running";
+      }
+
+      const q = QUESTIONS[currentIdx];
+      const expected = q.correctChunks[currentSlot];
+
+      if (tile.isTrap) {
+        // TRAP WORD: Boulder falls, train accelerates +35%, combo resets
+        tile.lockedTrap = true;
+        roundErrors++;
+        teams[activeTeam].combo = 0;
+        speedMult = Math.min(2.6, speedMult + 0.35);
+        boilerOverpressure = 3.0;
+
+        // Spawn falling boulder aimed at next unbuilt slot
+        const numSlots = q.correctChunks.length;
+        const slotCenter = BRIDGE_START + ((currentSlot + 0.5) / numSlots) * (BRIDGE_END - BRIDGE_START);
+        boulders.push({ x: slotCenter * cw, y: -24, vy: 120, rot: 0, vRot: 6, hit: false, life: 1 });
+
+        // Red warning vignette flash
+        const vig = document.getElementById("warningVignette");
+        vig.classList.add("flash");
+        setTimeout(() => vig.classList.remove("flash"), 380);
+
+        showToast("Tuzak kelime! Kaya düştü ve tren hızlandı (+35%).");
+        renderTeamsUI();
+        renderRailTray();
+        updateHudAndButtons();
+        return;
+      }
+
+      if (tile.text === expected) {
+        // CORRECT RAIL SEGMENT
+        tile.used = true;
+        placedSlots[currentSlot] = { text: tile.text, bounce: 1.0 };
+
+        const numSlots = q.correctChunks.length;
+        const sx = (BRIDGE_START + ((currentSlot + 0.5) / numSlots) * (BRIDGE_END - BRIDGE_START)) * cw;
+        spawnSparks(sx, ch * 0.64, ["#FEF08A", "#F59E0B", "#FFFFFF"], 26);
+
+        currentSlot++;
+        teams[activeTeam].combo++;
+        SFX.railClank(currentSlot);
+
+        renderPreviewBar();
+        renderRailTray();
+        renderTeamsUI();
+        updateHudAndButtons();
+
+        if (currentSlot >= numSlots) {
+          triggerVictory();
+        }
+      } else {
+        // WRONG ORDER (non-trap): amber shake + +10% speed nudge
+        roundErrors++;
+        teams[activeTeam].combo = 0;
+        speedMult = Math.min(2.6, speedMult + 0.1);
+        SFX.wrongOrder();
+        btnEl.classList.remove("shake-amber");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("shake-amber");
+        showToast("Yanlış sıra! Tren biraz hızlandı (+10%).");
+        renderTeamsUI();
+        updateHudAndButtons();
+      }
+    }
+
+    function useHint() {
+      if (roundState === "victory_anim" || roundState === "derailed" || roundState === "summary") return;
+      const q = QUESTIONS[currentIdx];
+      const expected = q.correctChunks[currentSlot];
+      const target = tiles.find(t => !t.isTrap && !t.used && t.text === expected);
+      if (!target) return;
+
+      hintPenalty += 25;
+      const btn = document.getElementById(`rail-${target.id}`);
+      if (btn) {
+        btn.classList.add("hint-glow");
+        setTimeout(() => btn.classList.remove("hint-glow"), 2200);
+      }
+      showToast("İpucu: Sıradaki doğru ray bloğu vurgulandı (-25p).");
+    }
+
+    function getComboMult(combo) {
+      if (combo >= 8) return 2.0;
+      if (combo >= 5) return 1.5;
+      if (combo >= 3) return 1.25;
+      return 1.0;
+    }
+
+    let lastRoundBreakdown = null;
+
+    function triggerVictory() {
+      roundState = "victory_anim";
+      solvedRounds.add(QUESTIONS[currentIdx].id);
+      SFX.steamWhistle();
+      spawnVictoryConfetti();
+
+      const base = 100;
+      const distRatio = Math.max(0, Math.min(1, (BRIDGE_END - trainX) / (BRIDGE_END - 0.14)));
+      const distBonus = Math.round(distRatio * 60);
+      const cleanBonus = roundErrors === 0 ? 30 : 0;
+      const mult = getComboMult(teams[activeTeam].combo);
+      const total = Math.max(25, Math.round((base + distBonus + cleanBonus - hintPenalty) * mult));
+
+      teams[activeTeam].score += total;
+      lastRoundBreakdown = { base, distBonus, cleanBonus, mult, total };
+      renderTeamsUI();
+      updateHudAndButtons();
+    }
+
+    function triggerDerailment() {
+      roundState = "derailed";
+      teams[activeTeam].combo = 0;
+      shakeTime = 0.5;
+      shakeMag = 12;
+      SFX.brakeScreech();
+      spawnSparks(trainX * cw, ch * 0.64, ["#EF4444", "#F59E0B", "#FEF08A"], 45);
+      renderTeamsUI();
+      updateHudAndButtons();
+      setTimeout(() => {
+        if (roundState === "derailed") {
+          roundState = "summary";
+          openSummaryModal(false);
+        }
+      }, 950);
+    }
+
+    /* =========================================================================
+       MODALS, TEAMS & CONTROLS
+       ========================================================================= */
+    function openSummaryModal(isWin) {
+      const q = QUESTIONS[currentIdx];
+      const icon = document.getElementById("sumIcon");
+      const title = document.getElementById("sumTitle");
+      const sub = document.getElementById("sumSub");
+      const bd = document.getElementById("sumBreakdown");
+
+      document.getElementById("sumTag").textContent = q.grammarTag;
+      document.getElementById("sumFullSentence").textContent =
+        `${q.prefix ? q.prefix + " " : ""}${q.correctChunks.join(" ")}${q.suffix}`;
+      document.getElementById("sumGrammarNote").textContent = q.grammarNoteTR;
+
+      document.getElementById("sumTraps").innerHTML = q.traps.map(t =>
+        `<span class="font-mono" style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:rgba(239,68,68,0.16); color:#FCA5A5; border:1px solid rgba(239,68,68,0.4);">${t}</span>`
+      ).join("");
+
+      if (isWin && lastRoundBreakdown) {
+        icon.style.background = "rgba(16,185,129,0.16)";
+        icon.style.color = "#10B981";
+        icon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`;
+        title.textContent = "Köprü Tamamlandı!";
+        sub.textContent = `${teams[activeTeam].name} +${lastRoundBreakdown.total} Puan Kazandı`;
+        sub.style.color = "#10B981";
+        bd.style.display = "grid";
+        document.getElementById("bdBase").textContent = `+${lastRoundBreakdown.base}`;
+        document.getElementById("bdDist").textContent = `+${lastRoundBreakdown.distBonus}`;
+        document.getElementById("bdClean").textContent = `+${lastRoundBreakdown.cleanBonus}`;
+        document.getElementById("bdCombo").textContent = `x${lastRoundBreakdown.mult}`;
+      } else {
+        icon.style.background = "rgba(239,68,68,0.16)";
+        icon.style.color = "#EF4444";
+        icon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+        title.textContent = "Acil Fren! Ray Tamamlanamadı";
+        sub.textContent = `${teams[activeTeam].name} bu turdan 0 puan aldı`;
+        sub.style.color = "#EF4444";
+        bd.style.display = "none";
+      }
+
+      document.getElementById("sumNextBtnText").textContent =
+        solvedRounds.size >= QUESTIONS.length ? "Podyumu Gör (Enter)" : "Sonraki Tur (Enter)";
+      document.getElementById("summaryModal").classList.add("open");
+    }
+
+    function retryCurrentRound() {
+      document.getElementById("summaryModal").classList.remove("open");
+      loadRound(currentIdx);
+    }
+
+    function nextRoundFromModal() {
+      document.getElementById("summaryModal").classList.remove("open");
+      if (solvedRounds.size >= QUESTIONS.length) {
+        openPodiumModal();
+        return;
+      }
+      if (autoTurn) {
+        setActiveTeam(activeTeam === "A" ? "B" : "A");
+      }
+      loadRound((currentIdx + 1) % QUESTIONS.length);
+    }
+
+    function openPodiumModal() {
+      const w = document.getElementById("podiumWinner");
+      if (teams.A.score > teams.B.score) w.textContent = `${teams.A.name} Kazandı!`;
+      else if (teams.B.score > teams.A.score) w.textContent = `${teams.B.name} Kazandı!`;
+      else w.textContent = "Berabere!";
+      document.getElementById("podNameA").textContent = teams.A.name;
+      document.getElementById("podScoreA").textContent = teams.A.score;
+      document.getElementById("podNameB").textContent = teams.B.name;
+      document.getElementById("podScoreB").textContent = teams.B.score;
+      document.getElementById("podiumModal").classList.add("open");
+    }
+
+    function openQuestionDrawer() {
+      const grid = document.getElementById("drawerGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, i) => {
+        const done = solvedRounds.has(q.id);
+        const btn = document.createElement("button");
+        btn.className = "q-drawer-item" + (i === currentIdx ? " current" : "");
+        btn.onclick = () => { closeQuestionDrawer(); loadRound(i); };
+        btn.innerHTML = `
+          <span class="font-mono" style="font-size:11px; font-weight:800; padding:3px 7px; border-radius:6px; background:#0E121A; color:${i === currentIdx ? "#10B981" : "#94A3B8"};">${String(i + 1).padStart(2, "0")}</span>
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; justify-content:space-between; gap:6px;">
+              <span class="font-mono" style="font-size:10px; color:#FBBF24;">${q.grammarTag}</span>
+              ${done ? `<span class="font-mono" style="font-size:10px; color:#10B981;">TAMAM</span>` : ""}
+            </div>
+            <div style="font-size:12px; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">${q.context}</div>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+      document.getElementById("drawerModal").classList.add("open");
+    }
+
+    function closeQuestionDrawer() {
+      document.getElementById("drawerModal").classList.remove("open");
+    }
+
+    function renderTeamsUI() {
+      ["A", "B"].forEach(t => {
+        const tm = teams[t];
+        document.getElementById(`team${t}Score`).textContent = tm.score;
+        if (!isEditingName) document.getElementById(`team${t}Name`).textContent = tm.name;
+        const mult = getComboMult(tm.combo);
+        const cEl = document.getElementById(`team${t}Combo`);
+        if (mult > 1) {
+          cEl.style.display = "inline-block";
+          cEl.textContent = `x${mult}`;
+        } else {
+          cEl.style.display = "none";
+        }
+      });
+      document.getElementById("teamAPill").className = "team-pill" + (activeTeam === "A" ? " active-a" : "");
+      document.getElementById("teamBPill").className = "team-pill" + (activeTeam === "B" ? " active-b" : "");
+      const foot = document.getElementById("activeTurnFooter");
+      foot.textContent = `SIRA: ${teams[activeTeam].name.toUpperCase()}`;
+      foot.style.color = activeTeam === "A" ? "var(--team-a)" : "var(--team-b)";
+    }
+
+    function setActiveTeam(t) {
+      activeTeam = t;
+      renderTeamsUI();
+    }
+
+    function toggleAutoTurn() {
+      autoTurn = !autoTurn;
+      const lbl = document.getElementById("autoTurnLabel");
+      lbl.textContent = autoTurn ? "OTO" : "MAN";
+      lbl.style.color = autoTurn ? "#10B981" : "#94A3B8";
+      showToast(autoTurn ? "Otomatik takım sırası açık." : "Manuel takım sırası aktif.");
+    }
+
+    function editTeamName(e, t) {
+      e.stopPropagation();
+      const el = document.getElementById(`team${t}Name`);
+      if (el.querySelector("input")) return;
+      isEditingName = true;
+      const input = document.createElement("input");
+      input.value = teams[t].name;
+      input.maxLength = 14;
+      input.style.cssText = "width:78px; background:#0E121A; border:1px solid #38BDF8; border-radius:4px; color:#fff; font-size:11px; font-weight:700; padding:1px 4px; outline:none;";
+      const save = () => {
+        teams[t].name = input.value.trim() || (t === "A" ? "Takım A" : "Takım B");
+        isEditingName = false;
+        renderTeamsUI();
+      };
+      input.onblur = save;
+      input.onkeydown = (ev) => {
+        if (ev.key === "Enter") input.blur();
+        if (ev.key === "Escape") { input.value = teams[t].name; input.blur(); }
+      };
+      el.textContent = "";
+      el.appendChild(input);
+      input.focus();
+      input.select();
+    }
+
+    function setTrainSpeed(preset) {
+      speedPreset = preset;
+      document.querySelectorAll(".seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.speed === preset);
+      });
+    }
+
+    function toggleSceneTheme() {
+      sceneTheme = sceneTheme === "sunset" ? "night" : "sunset";
+      document.getElementById("sunSvg").style.display = sceneTheme === "sunset" ? "block" : "none";
+      document.getElementById("moonSvg").style.display = sceneTheme === "night" ? "block" : "none";
+      document.getElementById("sceneLabel").textContent = sceneTheme === "sunset" ? "Altın Saat" : "Gece Ekspresi";
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundOnSvg").style.display = soundOn ? "block" : "none";
+      document.getElementById("soundOffSvg").style.display = soundOn ? "none" : "block";
+    }
+
+    function resetFullGame() {
+      solvedRounds.clear();
+      teams.A.score = 0; teams.A.combo = 0;
+      teams.B.score = 0; teams.B.combo = 0;
+      activeTeam = "A";
+      document.getElementById("summaryModal").classList.remove("open");
+      document.getElementById("drawerModal").classList.remove("open");
+      document.getElementById("podiumModal").classList.remove("open");
+      loadRound(0);
+      showToast("Yeni sefer başlatıldı!");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS & INIT
+       ========================================================================= */
+    window.addEventListener("keydown", (e) => {
+      if (isEditingName) return;
+      if (document.getElementById("drawerModal").classList.contains("open")) {
+        if (e.key === "Escape") closeQuestionDrawer();
+        return;
+      }
+      if (document.getElementById("podiumModal").classList.contains("open")) return;
+
+      if (document.getElementById("summaryModal").classList.contains("open")) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          nextRoundFromModal();
+        }
+        return;
+      }
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.key.toLowerCase() === "h") {
+        useHint();
+      } else if (e.key >= "0" && e.key <= "9") {
+        const idx = e.key === "0" ? 9 : parseInt(e.key, 10) - 1;
+        if (tiles[idx] && !tiles[idx].used && !tiles[idx].lockedTrap) {
+          const btn = document.getElementById(`rail-${tiles[idx].id}`);
+          if (btn) handleRailClick(tiles[idx], btn);
+        }
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    window.onload = function () {
+      initScenery();
+      resizeCanvas();
+      loadRound(0);
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
