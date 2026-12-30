@@ -43,13 +43,14 @@
         </h1>
       </div>
       <span id="gameCount" class="font-mono-tech text-xs font-bold px-3 py-1.5 rounded-lg bg-[#10151C] border border-[#1E2631] text-[#8B949E]">
-        3 OYUN
+        YÜKLENİYOR...
       </span>
     </div>
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-8">
     <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    <div id="statusBox" class="hidden text-center py-12 font-mono-tech text-sm text-[#8B949E]"></div>
   </main>
 
   <footer class="border-t border-[#1E2631] py-4 text-center font-mono-tech text-[11px] text-[#5F697A]">
@@ -57,66 +58,79 @@
   </footer>
 
   <script>
-    // Yeni oyun eklemek istediğinde bu listeye 1 blok daha eklemen yeterli
-    const GAMES = [
-      {
-        title: "Frekans Avcısı",
-        category: "LISTENING // CHOOSE A RESPONSE",
-        description: "18 adet B1-B2 kampüs ve günlük yaşam ses sinyali. Hızlı tepki bonusu ve 2 takımlı skor tablosu.",
-        file: "frekans_avc_s_toefl_ibt_2026_listening.html",
-        badge: "18 Soru",
-        accent: "#22D3EE"
-      },
-      {
-        title: "Sabotaj Hattı",
-        category: "WRITING // BUILD A SENTENCE",
-        description: "20 özgün B1-B2 cümle kurma görevi. 2/2 seri yapan takım Sabotaj Çarkı çevirir ve rakibe kart atar.",
-        file: "sabotaj_hatt_toefl_ibt_2026_build_a_sentence.html",
-        badge: "20 Soru",
-        accent: "#F43F5E"
-      },
-      {
-        title: "Siber Sızma",
-        category: "READING // COMPLETE THE WORDS",
-        description: "8 bozuk veri dosyası, her dosyada 10 eksik kelime. Güvenlik duvarını kır, 3 alarmdan kaçın.",
-        file: "siber_s_zma_toefl_ibt_2026_complete_the_words.html",
-        badge: "8 Dosya",
-        accent: "#10B981"
+    const GITHUB_USER = "umutcreate";
+    const GITHUB_REPO = "toefl-games";
+    const GAMES_FOLDER = "games";
+
+    const ACCENTS = ["#22D3EE", "#F43F5E", "#10B981", "#F59E0B", "#A855F7", "#38BDF8"];
+
+    function formatTitle(filename) {
+      return filename
+        .replace(/\.html$/i, "")
+        .replace(/\(\d+\)/g, "")
+        .replace(/[_-]+/g, " ")
+        .trim()
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    async function loadGames() {
+      const grid = document.getElementById("gamesGrid");
+      const countEl = document.getElementById("gameCount");
+      const statusBox = document.getElementById("statusBox");
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GAMES_FOLDER}`);
+        if (!res.ok) throw new Error("Klasör bulunamadı");
+
+        const files = await res.json();
+        const htmlFiles = files.filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html"));
+
+        countEl.textContent = `${htmlFiles.length} OYUN`;
+
+        if (htmlFiles.length === 0) {
+          statusBox.textContent = `"${GAMES_FOLDER}" klasöründe henüz HTML oyunu yok.`;
+          statusBox.classList.remove("hidden");
+          return;
+        }
+
+        grid.innerHTML = htmlFiles.map((file, i) => {
+          const accent = ACCENTS[i % ACCENTS.length];
+          const title = formatTitle(file.name);
+          const safeUrl = `./${GAMES_FOLDER}/${encodeURIComponent(file.name)}`;
+
+          return `
+            <a href="${safeUrl}" style="--accent: ${accent}" class="game-card rounded-2xl p-6 flex flex-col justify-between gap-6 group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-md border" style="color: ${accent}; border-color: ${accent}40; background: ${accent}15;">
+                    OYUN #${String(i + 1).padStart(2, "0")}
+                  </span>
+                  <svg class="w-4 h-4 text-[#5F697A] group-hover:text-white transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </div>
+                <h2 class="text-lg font-extrabold text-white tracking-tight leading-snug">
+                  ${title}
+                </h2>
+              </div>
+
+              <div class="pt-4 border-t border-[#1E2631] flex items-center justify-between font-mono-tech text-xs font-bold" style="color: ${accent}">
+                <span>OYUNU AÇ</span>
+                <span class="text-[#5F697A] text-[10px] truncate max-w-[140px]">${file.name}</span>
+              </div>
+            </a>
+          `;
+        }).join("");
+
+      } catch (err) {
+        countEl.textContent = "0 OYUN";
+        statusBox.innerHTML = `"<b>${GAMES_FOLDER}</b>" klasörü bulunamadı. GitHub reposunda bu isimle klasör oluşturup HTML dosyalarını içine yükleyin.`;
+        statusBox.classList.remove("hidden");
       }
-    ];
+    }
 
-    const grid = document.getElementById("gamesGrid");
-    document.getElementById("gameCount").textContent = `${GAMES.length} OYUN`;
-
-    grid.innerHTML = GAMES.map(g => `
-      <a href="${g.file}" style="--accent: ${g.accent}" class="game-card rounded-2xl p-6 flex flex-col justify-between gap-6 group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-md border" style="color: ${g.accent}; border-color: ${g.accent}40; background: ${g.accent}15;">
-              ${g.badge}
-            </span>
-            <svg class="w-4 h-4 text-[#5F697A] group-hover:text-white transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </div>
-          <div class="font-mono-tech text-[10px] font-bold tracking-wider text-[#8B949E] mb-1.5">
-            ${g.category}
-          </div>
-          <h2 class="text-xl font-extrabold text-white tracking-tight">
-            ${g.title}
-          </h2>
-          <p class="text-sm text-[#8B949E] leading-relaxed mt-2.5">
-            ${g.description}
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-[#1E2631] flex items-center justify-between font-mono-tech text-xs font-bold" style="color: ${g.accent}">
-          <span>OYUNU AÇ</span>
-          <span class="text-[#5F697A] text-[10px] truncate max-w-[140px]">${g.file}</span>
-        </div>
-      </a>
-    `).join("");
+    loadGames();
   </script>
 </body>
 </html>
