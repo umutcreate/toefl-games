@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEFL iBT 2026 | İnteraktif Oyun Merkezi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090C10;
+      color: #F3F5F8;
+      min-height: 100vh;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .game-card {
+      background-color: #10151C;
+      border: 1px solid #1E2631;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      background-color: #141B24;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <header class="border-b border-[#1E2631] bg-[#090C10]/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <div>
+        <div class="font-mono-tech text-[11px] font-bold tracking-widest text-[#22D3EE] uppercase">
+          TOEFL iBT 2026 // SMARTBOARD HUB
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
+          Sınıf İçi Oyun Merkezi
+        </h1>
+      </div>
+      <span id="gameCount" class="font-mono-tech text-xs font-bold px-3 py-1.5 rounded-lg bg-[#10151C] border border-[#1E2631] text-[#8B949E]">
+        3 OYUN
+      </span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-8">
+    <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </main>
+
+  <footer class="border-t border-[#1E2631] py-4 text-center font-mono-tech text-[11px] text-[#5F697A]">
+    Oynamak istediğiniz aktiviteye tıklayın.
+  </footer>
+
+  <script>
+    // Yeni oyun eklemek istediğinde bu listeye 1 blok daha eklemen yeterli
+    const GAMES = [
+      {
+        title: "Frekans Avcısı",
+        category: "LISTENING // CHOOSE A RESPONSE",
+        description: "18 adet B1-B2 kampüs ve günlük yaşam ses sinyali. Hızlı tepki bonusu ve 2 takımlı skor tablosu.",
+        file: "frekans_avc_s_toefl_ibt_2026_listening.html",
+        badge: "18 Soru",
+        accent: "#22D3EE"
+      },
+      {
+        title: "Sabotaj Hattı",
+        category: "WRITING // BUILD A SENTENCE",
+        description: "20 özgün B1-B2 cümle kurma görevi. 2/2 seri yapan takım Sabotaj Çarkı çevirir ve rakibe kart atar.",
+        file: "sabotaj_hatt_toefl_ibt_2026_build_a_sentence.html",
+        badge: "20 Soru",
+        accent: "#F43F5E"
+      },
+      {
+        title: "Siber Sızma",
+        category: "READING // COMPLETE THE WORDS",
+        description: "8 bozuk veri dosyası, her dosyada 10 eksik kelime. Güvenlik duvarını kır, 3 alarmdan kaçın.",
+        file: "siber_s_zma_toefl_ibt_2026_complete_the_words.html",
+        badge: "8 Dosya",
+        accent: "#10B981"
+      }
+    ];
+
+    const grid = document.getElementById("gamesGrid");
+    document.getElementById("gameCount").textContent = `${GAMES.length} OYUN`;
+
+    grid.innerHTML = GAMES.map(g => `
+      <a href="${g.file}" style="--accent: ${g.accent}" class="game-card rounded-2xl p-6 flex flex-col justify-between gap-6 group">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-md border" style="color: ${g.accent}; border-color: ${g.accent}40; background: ${g.accent}15;">
+              ${g.badge}
+            </span>
+            <svg class="w-4 h-4 text-[#5F697A] group-hover:text-white transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </div>
+          <div class="font-mono-tech text-[10px] font-bold tracking-wider text-[#8B949E] mb-1.5">
+            ${g.category}
+          </div>
+          <h2 class="text-xl font-extrabold text-white tracking-tight">
+            ${g.title}
+          </h2>
+          <p class="text-sm text-[#8B949E] leading-relaxed mt-2.5">
+            ${g.description}
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-[#1E2631] flex items-center justify-between font-mono-tech text-xs font-bold" style="color: ${g.accent}">
+          <span>OYUNU AÇ</span>
+          <span class="text-[#5F697A] text-[10px] truncate max-w-[140px]">${g.file}</span>
+        </div>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>
